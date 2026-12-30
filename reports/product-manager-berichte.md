@@ -169,3 +169,80 @@ Keine Tests ausgeführt. Der Auftrag betrifft die Produktspezifikation und die D
 - Nur die neue Spezifikationsdatei und die eigene Berichtsdatei geändert: erfüllt.
 - Keine Implementierung, keine Freigabe und kein Merge durchgeführt: erfüllt.
 - PR #1 wird mit der neuen Stage-2-Datei und dem aktualisierten Bericht zur Prüfung vorgelegt; Merge und Freigabe bleiben dem Projektinhaber vorbehalten.
+
+
+## 2026-12-30_18-08_product-manager_konsolidierung-stufe-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+„Arbeitsauftrag: Produktspezifikation für Ausbaustufe 1 überarbeiten und neu erstellen“. Der vollständige Auftrag wurde aus der vom Projektinhaber angehängten Textdatei gelesen. Adressat: Product Manager; Projekt: DriveSim / SSM; Branch: `agent/product-manager`. Neue Zieldatei: `specs/product-stufe-1-entwurf2.md`; fortzuschreiben: `reports/product-manager-berichte.md`. Die Ausgangsfassung `specs/product-stufe-1-entwurf.md` bleibt unverändert. D1–D14 sind verbindlich. Die neue Datei bleibt Entwurf und ist nicht freigegeben. Weitere bestehende Dateien bleiben unverändert. Der Auftrag verlangt die Konsolidierung, die Prüfung der geometrischen 2-Meter-Regel, überarbeitete Abnahmekriterien, aktualisierte offene Punkte, Konsistenzprüfung mit README und den benannten Rollen sowie die Aktualisierung des bestehenden PR.
+
+### Erledigt
+
+- Den vollständigen angehängten Arbeitsauftrag gelesen.
+- README auf `main`, die Product-Manager-Rollenanweisung, die Rollen des Simulations-Agenten, UI-Agenten und QA-Agenten sowie die relevanten Spezifikationen und Dokumentationsdateien geprüft.
+- Die Ausgangsdatei `specs/product-stufe-1-entwurf.md` vollständig als Grundlage gelesen. Die Datei wurde nicht verändert.
+- `specs/product-stufe-1-entwurf2.md` neu erstellt und als **ENTWURF – NICHT FREIGEGEBEN** gekennzeichnet.
+- D1–D14 in die fachlich passenden Abschnitte integriert: Umfang/Muss-Anforderungen, Nutzerinteraktionen, Straßen- und Fahrzeugverhalten, Fahrphysik, Straßenverlassen, 2-Meter-Abbruch, Statusdarstellung, Steuerungszustände, Browser-/UI-Anforderungen und Abnahmekriterien.
+- Den Entscheidungsnachweis in Abschnitt 12 auf eine Rückverfolgbarkeitstabelle beschränkt. Die verbindlichen Anforderungen stehen in den jeweiligen Anforderungsabschnitten und werden nicht durch die Tabelle ersetzt.
+- Abschnitt 9 neu gegliedert: zuerst Produktanforderungen mit beobachtbarem Sollverhalten, danach davon abgeleitete konkrete QA-Prüfschritte mit Anforderungsbezug.
+- Die früheren offenen Fragen D1–D14 aus dem offenen Entscheidungsbestand entfernt. Als offene Produktentscheidung verbleibt die geometrische Präzisierung der 2-Meter-Abstandsmessung für gedrehte Fahrzeugrechtecke.
+- Technische Konkretisierungen, die keine neue Produktentscheidung darstellen, gesondert benannt: Fahrzeug-/Straßenabmessungen, Fahrphysikformeln, Lenkfunktion, Zustandsübergänge, Schnittstellenfelder, Fokusbehandlung und erforderliche Mess-/Toleranzfestlegungen.
+- Die 2-Meter-Geometrie nicht eigenmächtig präzisiert. Die konkrete Unklarheit und die betroffenen Spezifikationen stehen in Abschnitt 5.6 und 11.1.
+- Die Berichtsdatei um diesen neuen Eintrag ergänzt. Die beiden vorherigen Berichtseinträge wurden nicht rückwirkend geändert.
+- Keine Produktimplementierung und keine QA-Tests ausgeführt.
+
+### Besprochen und entschieden
+
+- **Entscheidung des Projektinhabers – D1 bis D14:** Alle zuvor im Gespräch getroffenen Festlegungen sind als verbindliche Vorgaben in die neue Stage-1-Entwurfsfassung übernommen. Sie wurden nicht verändert oder abgeschwächt.
+- **Entscheidung des Projektinhabers – Zielpfad:** Die angehängte korrigierte Auftragsfassung verlangt ausdrücklich die neue Datei `specs/product-stufe-1-entwurf2.md`; die ursprüngliche Stage-1-Datei bleibt unverändert.
+- **Keine neue Produktentscheidung:** Für die mathematische Definition der 2-Meter-Abstandsmessung bei gedrehtem Fahrzeugrechteck liegt keine zusätzliche Entscheidung vor. Der Product Manager hat keine Variante ausgewählt.
+
+### Annahmen und Vorschläge
+
+- **Konsolidierungsentscheidung zur Dokumentstruktur:** D1–D14 werden in den Anforderungsabschnitten geführt. Abschnitt 12 dient nur als Index zur Rückverfolgbarkeit und enthält keine konkurrierenden Anforderungen.
+- **Vorschlag:** Die geometrische Rückfrage O1-001 sollte vor einer vollständigen technischen Spezifikation der Fahrbahnüberschreitung beantwortet werden, weil Simulation und QA sonst die 2-Meter-Grenze unterschiedlich interpretieren könnten.
+- **Keine zusätzlichen Produktwerte:** Es wurden keine Fahrzeugabmessungen, Spurbreiten, numerischen Toleranzen oder mathematischen Fahr-/Lenkformeln erfunden.
+- **Abgrenzung:** Die fünfminütigen Vorwärts- und Rückwärtsprüfungen sind die vom Projektinhaber festgelegten QA-Mindesttests; sie werden nicht als mathematischer Beweis einer unendlichen Straße bezeichnet.
+
+### Offene Punkte
+
+- **O1-001 – Geometrie der 2-Meter-Grenze:** Bei gedrehtem Fahrzeugrechteck ist nicht festgelegt, welche mathematische Distanz zwischen einem außerhalb liegenden Punkt und der äußeren Fahrbahngrenze maßgeblich ist. Ebenso ist die Aggregation über mehrere außerhalb liegende Punkte und gegebenenfalls beide Fahrbahngrenzen nicht abschließend definiert. Der Grenztest QA-20 bleibt bis zur Entscheidung nicht vollständig ausführbar.
+- **Technische Konkretisierung:** Die zuständigen Schnittstellenspezifikationen müssen die in Abschnitt 11.2 genannten technischen Details festlegen, ohne D1–D14 fachlich zu verändern.
+- Die neue Spezifikation ist weiterhin ein Entwurf und nicht freigegeben. Sie darf nicht als alleinige Grundlage für Implementierung oder QA verwendet werden.
+- Der Product Manager hat keine Tests ausgeführt. QA-Prüfschritte sind vorgeschlagene Testableitungen, keine Testergebnisse.
+- Der bestehende PR #1 ist offen und nicht gemergt. Sein aktuell gespeicherter Titel und Beschreibungstext beziehen sich laut zuletzt abgerufenem PR-Metadatum noch auf Ausbaustufe 2 und müssen auf den tatsächlichen Inhalt dieser PR aktualisiert werden.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie genau ist bei einem gedrehten Fahrzeugrechteck die größte Entfernung zwischen äußerer Fahrbahngrenze und äußerstem Fahrzeugpunkt zu messen? Soll der Abstand als kürzester senkrechter Abstand zur jeweiligen äußeren Grenzlinie bestimmt werden, oder gilt eine andere Distanzdefinition? Wie wird das Maximum über alle außerhalb liegenden Punkte und gegebenenfalls beide Fahrbahngrenzen gebildet? Der Product Manager trifft diese Entscheidung nicht.
+2. **Zu klären – `specs/car.md`, `specs/road.md`:** Welche konkreten Fahrzeugabmessungen sowie Straßen- und Spurbreiten sollen in den technischen Spezifikationen gelten? D4 legt Rechteckmodell und Grenzen fest, aber keine Maße.
+3. **Zu klären – `specs/car.md`:** Welche mathematische Lenkfunktion setzt die beschlossene geschwindigkeitsrelative Lenkempfindlichkeit um? Die Produktregel ist beschlossen; die Formel ist technische Konkretisierung.
+4. **Zu klären – `specs/simulation.md`, `specs/ui.md`:** Welche konkreten Zustandsnamen und Schnittstellenfelder repräsentieren Bereitschaft, Lauf, reguläre Pause, Abbruchhalt, Neustart, Geschwindigkeit, Ausrichtung, Fahrtrichtung und `offRoad`? Die technische Ausgestaltung muss die beschlossenen Zustandsunterschiede erhalten.
+
+### Änderungsbedarf an bestehenden Dateien
+
+- **Vorschlag an den Projektinhaber:** Die geometrische Messregel O1-001 in `specs/road.md`, `specs/car.md` und/oder `specs/simulation.md` nach Entscheidung eindeutig festhalten.
+- **Vorschlag an den Projektinhaber:** Fahrzeug- und Straßenabmessungen in `specs/car.md` und `specs/road.md` festlegen.
+- **Vorschlag an den Projektinhaber:** Fahrphysik, Lenkfunktion und erforderliche numerische Prüfverfahren in `specs/car.md` konkretisieren.
+- **Vorschlag an den Projektinhaber:** Simulationszustände, Zustandsübergänge und UI-Schnittstellenwerte in `specs/simulation.md` und `specs/ui.md` definieren.
+- Es wurden keine dieser bestehenden Dateien verändert.
+
+### Testergebnisse
+
+Keine Produkt- oder QA-Tests ausgeführt. Die Tätigkeit umfasste Spezifikationskonsolidierung und Repository-Konsistenzprüfung. Die QA-Schritte in Abschnitt 9.2 sind abgeleitete Prüfschritte und keine ausgeführten Tests. Der 2-Meter-Grenztest ist wegen O1-001 noch nicht vollständig spezifiziert.
+
+### Selbstprüfung
+
+- Vollständiger Arbeitsauftrag und Definition of Session Done berücksichtigt: erfüllt.
+- Neue Datei `specs/product-stufe-1-entwurf2.md` erstellt und als nicht freigegeben gekennzeichnet: erfüllt.
+- Ausgangsfassung `specs/product-stufe-1-entwurf.md` unverändert: erfüllt.
+- D1–D14 in passende Anforderungen integriert und im Entscheidungsindex rückverfolgbar gemacht: erfüllt.
+- Erledigte Entscheidungen nicht mehr als offene Fragen geführt: erfüllt.
+- Geometrische 2-Meter-Unklarheit konkret benannt und nicht eigenmächtig entschieden: erfüllt.
+- Produkt-Sollverhalten und QA-Prüfschritte getrennt sowie mit Anforderungsbezug versehen: erfüllt.
+- Keine zusätzlichen Produktwerte, Toleranzen oder Messverfahren eingeführt: erfüllt.
+- README- und Rollen-Konsistenz geprüft: erfüllt. Der Entwurf ist ausdrücklich nicht freigegeben; die Agenten dürfen ihn nicht als alleinige Implementierungsgrundlage verwenden.
+- Nur die neue Spezifikationsdatei und die eigene Berichtsdatei geändert: erfüllt.
+- Keine Implementierung, Freigabe oder Merge durchgeführt: erfüllt.
+- PR #1 muss noch auf den tatsächlichen Inhalt dieser PR ausgerichtet werden; der Projektinhaber bleibt für Prüfung, Übernahme und Freigabe zuständig.
