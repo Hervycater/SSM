@@ -56,7 +56,7 @@ Es werden nur die Spezifikationen freigegeben, die die aktuelle Stufe braucht. W
 1. Diese Datei (`README.md`)
 2. `specs/product.md`: Produktrahmen, Umfang, Nicht-Ziele und Querschnittsregeln
 3. Die für die eigene Aufgabe relevanten Schnittstellenspezifikationen in `specs/`
-4. Die eigene Rollenanweisung in `agents/`
+4. Die eigene Rollenanweisung im Ordner Agents/. Die genauen Dateipfade stehen im Abschnitt „Rollen und Rollenanweisungen“ weiter unten. Jeder Agent liest ausschließlich die eigene Rollenanweisung.`
 5. `docs/decisions.md`: fachliche und technische Entscheidungen; für den Product Manager immer, für die anderen Rollen, soweit ihre Aufgabe betroffen ist. `docs/architecture.md` bei technischen Fragen.
 6. **Bei der Übernahme bestehender Arbeit:** zuerst die letzten Einträge der eigenen Berichtsdatei in `reports/`, danach die relevanten Einträge der Berichtsdateien der anderen Agenten und, falls vorhanden, der letzte Abschlussbericht
 
