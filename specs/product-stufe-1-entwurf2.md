@@ -60,7 +60,7 @@ Die README enthält kein zahlenbasiertes Erfolgskriterium für Stufe 1. Das dort
 | P1-004 | README-VORGABE; D1–D3 | Das Fahrzeug kann manuell vorwärts und rückwärts fahren. Die Tastenbelegung und Eingaberegeln sind in Abschnitt 4 festgelegt. |
 | P1-005 | README-VORGABE; D3 | Das Fahrzeug beschleunigt und erreicht die festgelegten Höchstgeschwindigkeiten nicht augenblicklich. |
 | P1-006 | README-VORGABE; D2–D3 | Das Fahrzeug kann mit der Leertaste bremsen; die Bremswirkung folgt der festgelegten Bremsverzögerung. |
-| P1-007 | README-VORGABE; D3, D13 | Das Fahrzeug kann während der Fahrt gelenkt werden. Die Lenkreaktion hängt von Geschwindigkeit und konfigurierte(r) Höchstgeschwindigkeit ab. |
+| P1-007 | README-VORGABE; D3, D13 | Das Fahrzeug kann während der Fahrt gelenkt werden. Die Lenkreaktion hängt von der Geschwindigkeit relativ zur jeweils konfigurierten Höchstgeschwindigkeit ab. |
 | P1-008 | README-VORGABE; D4–D7 | Das Verlassen der äußeren Fahrbahngrenzen wird anhand des Fahrzeugrechtecks als fortlaufender Simulationszustand erkannt. |
 | P1-009 | D4, D7 | Das Fahrzeug darf außerhalb der Fahrbahn weiterfahren und bleibt bis zum Erreichen der 2-Meter-Abbruchgrenze steuerbar. |
 | P1-010 | D4, D7, D8 | Bei Erreichen der 2-Meter-Abbruchgrenze wird die Simulation angehalten; Fortsetzen ist erst nach einem Neustart möglich. |
