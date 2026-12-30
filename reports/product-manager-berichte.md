@@ -86,3 +86,86 @@ Keine Tests ausgeführt. Der Auftrag umfasst die Ausarbeitung eines Produktentwu
 - Keine Implementierung und keine eigenen Tests durchgeführt: auftragsgemäß.
 - Bericht vollständig in Format A geführt; alle Abschnitte ausgefüllt: erfüllt.
 - Pull Request: wird nach Erstellung der beiden Änderungen eröffnet; Merge und Freigabe bleiben dem Projektinhaber vorbehalten.
+
+
+## 2026-12-30_17-52_product-manager_produktspezifikation-stufe-2
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+„Arbeitsauftrag: Produktspezifikation für Ausbaustufe 2 erstellen“. Adressat: Product Manager. Projekt: DriveSim / SSM. Branch: \`agent/product-manager\`. Neue Datei: \`specs/product-stufe-2-entwurf.md\`; fortzuschreiben: \`reports/product-manager-berichte.md\`. Grundlage ist \`specs/product-stufe-1-entwurf.md\`; diese bestehende Datei und alle anderen bestehenden Spezifikationen, README, Entscheidungsdatei, Rollenanweisungen sowie Berichte anderer Agenten bleiben unverändert. D1–D14 und weitere ausdrücklich getroffene Produktinhaberentscheidungen sind verbindlich. Neue Stage-2-Anforderungen sind aus bisherigen Gesprächen und Entscheidungen abzuleiten; nicht belegte Anforderungen bleiben offen. Abnahmekriterien, offene Entscheidungen, Konsistenzprüfung, Bericht und aktualisierter PR sind Teil der Definition of Session Done.
+
+### Erledigt
+
+- Den vollständigen Arbeitsauftrag aus der vom Projektinhaber angehängten Textdatei gelesen.
+- README, eigene Rollenanweisung, Simulations-Agent-, UI-Agent- und QA-Agent-Rollenanweisungen auf \`main\` geprüft, soweit der Arbeitsauftrag die Konsistenzprüfung deckt.
+- Die bestehende Datei \`specs/product-stufe-1-entwurf.md\` ausschließlich gelesen. Sie wurde nicht verändert.
+- \`docs/decisions.md\`, \`docs/architecture.md\` und \`specs/product.md\` auf \`main\` geprüft; sie sind leer.
+- Repository-Befund geprüft: \`specs/traffic.md\` steht in der README-Freigabetabelle als Entwurf, war auf \`main\` aber unter dem genannten Pfad nicht abrufbar. \`reports/simulation-berichte.md\` ist leer; \`reports/ui-berichte.md\` und \`reports/qa-berichte.md\` waren auf \`main\` nicht vorhanden.
+- Den Branchvergleich durchgeführt: \`agent/product-manager\` liegt 4 Commits vor und 0 Commits hinter \`main\`; der gemeinsame Ausgangspunkt ist der aktuelle \`main\`-Stand. Es war kein zusätzlicher Merge erforderlich.
+- PR #1 geprüft: offen, nicht gemergt, Basis \`main\`, Head \`agent/product-manager\`.
+- Neue Datei \`specs/product-stufe-2-entwurf.md\` als ausdrücklich nicht freigegebenen Entwurf erstellt.
+- Die Grundlagen der Ausbaustufe 1 und D1–D14 in die neuen Anforderungsabschnitte übernommen: Tastaturbelegung, Eingabekombinationen, Fahrphysik, Fahrzeug-/Straßengeometrie, \`offRoad\`, 2-Meter-Abbruch, Darstellung, Verhalten nach Straßenverlassen, Start/Pause/Fortsetzen/Neustart, gerade endlose Straße, Fünf-Minuten-Regressionstests, Browser-/Auflösungs-/Sprach-/Eingabeunterstützung, Geschwindigkeits-/Richtungsanzeige, Lenkverhalten und Fokusverlust.
+- Die Stage-2-Muss-Anforderungen auf die in der README genannten Punkte begrenzt: weitere Fahrzeuge/Verkehr, Unfallerkennung und gleicher Seed erzeugt denselben Verkehr.
+- Die Abnahmekriterien in Produkt-Sollverhalten und konkrete QA-Prüfschritte getrennt.
+- Offene Stage-2-Entscheidungen zu Verkehrsteilnehmern, Dichte, Erzeugung/Entfernung, Fahrtrichtung, Bewegungsregeln, Kollisionspartnern, Kollisionsdefinition, Unfallfolgen, UI-Darstellung, Seed-Bereitstellung, Regressionstests und Fahrbahnverlassen dokumentiert.
+- Die geometrische Unklarheit der 2-Meter-Grenze für gedrehte Fahrzeugrechtecke ausdrücklich offengehalten; keine Messmethode wurde eigenmächtig festgelegt.
+- Die bestehenden Berichtseinträge nicht verändert; dieser Sitzungsbericht wird als neuer Eintrag angehängt.
+
+### Besprochen und entschieden
+
+- **Entscheidung des Projektinhabers – D1 bis D14:** Die im bisherigen Arbeitsverlauf getroffenen Entscheidungen für Ausbaustufe 1 gelten als verbindliche Grundlage und wurden in der neuen Stage-2-Spezifikation fortgeführt.
+- **Keine zusätzliche Stage-2-Produktentscheidung gefunden:** In den verfügbaren bisherigen Gesprächen wurden keine weiteren ausdrücklichen Festlegungen zu Verkehrsdichte, Verkehrsverhalten, Fahrzeugtypen, Kollisionsdefinition oder Kollisionsfolgen gefunden. Diese Punkte wurden nicht durch den Product Manager entschieden.
+
+### Annahmen und Vorschläge
+
+- **Produktvorschlag:** Die UI soll die von der Simulation gelieferten Verkehrsteilnehmer und Kollisionsinformationen sichtbar darstellen, damit der Projektinhaber die in der README geforderte Browserprüfung durchführen kann. Konkrete Darstellung und Kennzeichnung bleiben offen.
+- **Abgrenzung:** „Gleicher Seed erzeugt denselben Verkehr“ wird auf gleiche Seeds und gleiche Ausgangsbedingungen bezogen. Es wird nicht gefordert, dass unterschiedliche Seeds zwingend unterschiedliche Verkehrsszenarien erzeugen.
+- **Keine Kollisionsfolge angenommen:** Aus der Erkennung eines Zusammenstoßes wird keine automatische Pause, Bremsung, Beendigung oder Neustartreaktion abgeleitet.
+- **Keine zusätzlichen Verkehrseigenschaften angenommen:** Anzahl, Dichte, Richtung, Geschwindigkeit, Spurwechsel, Spawn-Abstände und Fahrzeugtypen bleiben Projektinhaberentscheidungen.
+
+### Offene Punkte
+
+- Die neue Stage-2-Spezifikation ist ein Entwurf und nicht freigegeben. Sie darf nicht als alleinige Implementierungsgrundlage verwendet werden.
+- Die Stage-1-Datei bleibt in ihrem bisherigen, nicht konsolidierten Stand unverändert. D1–D14 sind im neuen Stage-2-Entwurf als fortgeltende Projektinhaberentscheidungen wiedergegeben; der Stage-1-Entwurf selbst enthält weiterhin frühere offene Formulierungen.
+- Die 2-Meter-Grenze ist noch nicht geometrisch vollständig messbar definiert. Für gedrehte Rechtecke fehlt die genaue Abstandsmessregel (Rückfrage O2-001).
+- Stage-2-Verkehr und Kollisionen sind in der README nur auf Ergebnisebene festgelegt. Für eine vollständige technische Konkretisierung fehlen die in Abschnitt 12 der neuen Spezifikation nummerierten Projektinhaberentscheidungen O2-002 bis O2-012.
+- \`specs/traffic.md\` ist als Repository-Befund in README aufgeführt, konnte aber auf \`main\` nicht abgerufen werden. Die Datei wurde nicht erstellt oder verändert.
+- Der Product Manager hat keine Tests ausgeführt; die QA-Schritte sind geplante, aus Anforderungen abgeleitete Prüfungen.
+- Nächster Schritt: Projektinhaber beantwortet die offenen Fragen und prüft den Entwurf. Danach können die betroffenen Schnittstellenspezifikationen vom Projektinhaber ergänzt und freigegeben werden.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O2-001 – \`specs/road.md\`, \`specs/car.md\`, \`specs/simulation.md\`:** Soll die 2-Meter-Entfernung bei einem gedrehten Fahrzeug als senkrechter/kürzester Abstand zur jeweiligen äußeren Fahrbahngrenze gemessen werden, wobei das Maximum über alle außerhalb liegenden Punkte des Fahrzeugrechtecks maßgeblich ist?
+2. **Blockierend – O2-002 bis O2-005 – \`specs/traffic.md\`:** Welche Verkehrsteilnehmer, Verkehrsdichte, Erzeugungs-/Entfernungs-/Abstandsregeln, Fahrtrichtungen und Bewegungsregeln sollen gelten?
+3. **Blockierend – O2-006 bis O2-008 – \`specs/car.md\`, \`specs/traffic.md\`, \`specs/simulation.md\`:** Welche Fahrzeugpaarungen werden auf Kollision geprüft, was gilt geometrisch als Zusammenstoß und welche Folge hat eine erkannte Kollision?
+4. **Zu klären – O2-009 bis O2-010 – \`specs/ui.md\`, \`specs/traffic.md\`:** Wie werden Verkehr/Kollisionen dargestellt und wie wird ein Seed für einen reproduzierbaren Lauf bereitgestellt?
+5. **Zu klären – O2-011 bis O2-012 – \`specs/traffic.md\`, \`specs/simulation.md\`:** Wie können die Stage-1-Endlosigkeitstests im Verkehrsbetrieb isoliert werden, und wie ist das Verlassen der Fahrbahn durch Verkehrsteilnehmer zu behandeln?
+
+### Änderungsbedarf an bestehenden Dateien
+
+- **Vorschlag an den Projektinhaber:** \`specs/traffic.md\` anlegen beziehungsweise den README-Befund korrigieren; die konkrete Zuständigkeit und Schreibfreigabe verbleibt beim Projektinhaber.
+- **Vorschlag an den Projektinhaber:** \`specs/car.md\` um die Produktentscheidung zur Kollisionsgeometrie und den zu erfassenden Fahrzeugpaarungen konkretisieren.
+- **Vorschlag an den Projektinhaber:** \`specs/simulation.md\` um die fachlich festgelegten Verkehrszustände, Kollisionsinformationen und Zustandsübergänge ergänzen.
+- **Vorschlag an den Projektinhaber:** \`specs/ui.md\` um die Darstellung der Verkehrsteilnehmer und Kollisionsinformationen ergänzen.
+- **Vorschlag an den Projektinhaber:** Die geometrische Messregel der 2-Meter-Grenze in den zuständigen Spezifikationen eindeutig festlegen.
+- Es wurden keine bestehenden Dateien verändert.
+
+### Testergebnisse
+
+Keine Tests ausgeführt. Der Auftrag betrifft die Produktspezifikation und die Dokumentation. Der Branchvergleich und die Leseprüfungen des Repository-Standes sind keine Produkt- oder QA-Tests. Die QA-Prüfschritte in \`specs/product-stufe-2-entwurf.md\` sind Vorschläge für die spätere unabhängige Prüfung und keine behaupteten Testergebnisse.
+
+### Selbstprüfung
+
+- Vollständiger Arbeitsauftrag dokumentiert: erfüllt.
+- Verbindliche Grundlagen von \`main\` gelesen; eigene Entwurfsgrundlage aus dem PM-Branch gelesen: erfüllt.
+- Neue Spezifikationsdatei im erlaubten Schreibbereich erstellt und als Entwurf gekennzeichnet: erfüllt.
+- \`specs/product-stufe-1-entwurf.md\` und alle anderen bestehenden Spezifikationen unverändert gelassen: erfüllt.
+- D1–D14 übernommen, ohne sie abzuschwächen oder zu ersetzen: erfüllt.
+- Stage-2-Umfang auf Verkehr, weitere Fahrzeuge, Unfallerkennung und Seed-Reproduzierbarkeit begrenzt: erfüllt.
+- Keine zusätzlichen Stage-2-Produktentscheidungen erfunden: erfüllt.
+- Offene Punkte und geometrische Unklarheit ausdrücklich dokumentiert: erfüllt.
+- Abnahmekriterien den Produktanforderungen zugeordnet und QA-Prüfschritte separat aufgeführt: erfüllt; einzelne Prüfungen bleiben wegen fehlender Entscheidungen ausdrücklich bedingt oder nicht ausführbar.
+- README- und Rollenkompatibilität geprüft: erfüllt. Die Rollenprüfung ist eine Konsistenzprüfung, keine Umsetzungsfreigabe.
+- Nur die neue Spezifikationsdatei und die eigene Berichtsdatei geändert: erfüllt.
+- Keine Implementierung, keine Freigabe und kein Merge durchgeführt: erfüllt.
+- PR #1 wird mit der neuen Stage-2-Datei und dem aktualisierten Bericht zur Prüfung vorgelegt; Merge und Freigabe bleiben dem Projektinhaber vorbehalten.
