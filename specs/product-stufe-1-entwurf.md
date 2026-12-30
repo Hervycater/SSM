@@ -1,6 +1,6 @@
 # Produktspezifikation – Ausbaustufe 1: Fahren
 
-<small>**Status: ENTWURF – NICHT FREIGEGEBEN**</small>
+<small>**Status: ENTWURF – NICHT FREIGEGEBEN // vom Projektinhaber überarbeitet**</small>
 
 **Dokument:** `specs/product-stufe-1-entwurf.md`  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1 „Fahren“  
@@ -262,11 +262,220 @@ Die folgenden Fragen müssen vor einer vollständigen Freigabe beantwortet werde
 
 Dieser Text ist ein neuer Spezifikationsentwurf. Er ändert keine bestehende Spezifikation und ersetzt insbesondere nicht `specs/product.md`.
 
-Vor einer Umsetzung muss der Projektinhaber:
+Entscheidungstabelle **Vom Projektinhaber beantwortet** – Ausbaustufe 1
 
-1. die offenen Entscheidungen aus Abschnitt 11 treffen oder deren Bearbeitung ausdrücklich beauftragen;
-2. die nötigen Konkretisierungen in den zuständigen Schnittstellenspezifikationen vornehmen;
-3. die betroffenen Spezifikationen mit eindeutiger Version in der Freigabetabelle der README als „Freigegeben“ kennzeichnen;
-4. den Umfang dieses Entwurfs ausdrücklich prüfen und gegebenenfalls anpassen.
+D1 – Tastatursteuerung
+Entschieden
+Element	Festlegung
+Primäre Steuerung	WASD
+Alternative Steuerung	Pfeiltasten
+Vorwärts	W oder ↑
+Rückwärts	S oder ↓
+Linkslenken	A oder ←
+Rechtslenken	D oder →
+Bremsen	Leertaste
+Verbindliche Anforderungen:
+- Beide Steuerungsmöglichkeiten müssen gleichwertig funktionieren.
+- Der Nutzer kann zwischen WASD und Pfeiltasten wechseln, ohne Einstellungen verändern zu müssen.
+- Die Leertaste ist unabhängig von der gewählten Steuerungsmethode die Bremse.
+- Die Benutzeroberfläche muss die verfügbaren Steuerungsmöglichkeiten verständlich darstellen.
+D2 – Gleichzeitige Tastatureingaben
+Entschieden
+Tastatureingaben bleiben aktiv, solange die jeweilige Taste gedrückt gehalten wird. Beim Loslassen endet die entsprechende Eingabe.
 
-Bis dahin gilt: **Entwurf, nicht freigegeben, nicht als alleinige Umsetzungs- oder QA-Grundlage verwenden.**
+Mehrere Eingaben dürfen gleichzeitig verarbeitet werden. Dabei gelten folgende Regeln:
+Gleichzeitige Eingaben	Verbindliches Verhalten
+Vorwärts + Rückwärts	Beide Antriebsbefehle heben sich auf.
+Links + Rechts	Beide Lenkbefehle heben sich auf.
+Bremse + Vorwärts	Kein Antrieb; das Fahrzeug wird bis zum Stillstand gebremst.
+Bremse + Rückwärts	Kein Antrieb; das Fahrzeug wird bis zum Stillstand gebremst.
+Bremse + Vorwärts + Rückwärts	Fahrzeug wird bis zum Stillstand gebremst.
+Vorwärts + Links	Vorwärtsfahrt und Linkskurvenfahrt.
+Vorwärts + Rechts	Vorwärtsfahrt und Rechtskurvenfahrt.
+Rückwärts + Links	Rückwärtsfahrt und entsprechende Lenkreaktion.
+Rückwärts + Rechts	Rückwärtsfahrt und entsprechende Lenkreaktion.
+Bremse allein	Fahrzeug wird entsprechend der Bremswirkung verzögert.
+Zusätzliche Regeln:
+- Eingaben aus WASD und Pfeiltasten werden zusammengeführt.
+- Gegenläufige Eingaben derselben Funktion heben sich auf.
+- Die Bremswirkung darf nicht durch gleichzeitig gedrückte Antriebstasten aufgehoben werden.
+- Die Steuerung darf keine physikalisch unmöglichen Zustände erzeugen.
+- Das Loslassen einer Taste beendet nur deren eigenen Steuerungsbefehl.
+Physikalische Präzisierung: Die Bremsung erfolgt über die definierte Bremsverzögerung und nicht durch einen künstlichen sofortigen Geschwindigkeitssprung. Die Festlegung „Bremse + Vorwärts/Rückwärts = Stillstand“ bedeutet, dass kein Antrieb ausgeübt wird und das Fahrzeug bis zum Stillstand abgebremst wird.
+D3 – Grundlegende Fahrphysik
+Entschieden
+Eigenschaft	Festgelegter Wert
+Beschleunigung	5 m/s²
+Höchstgeschwindigkeit vorwärts	20 m/s (72 km/h)
+Höchstgeschwindigkeit rückwärts	5 m/s (18 km/h)
+Bremsverzögerung	9 m/s²
+Lenkverhalten	Abhängig von der Geschwindigkeit
+Trägheit	Geschwindigkeit und Bewegungsrichtung ändern sich nicht augenblicklich.
+Verbindliche Anforderungen:
+- Das Fahrzeug darf nicht unmittelbar von Stillstand auf Höchstgeschwindigkeit wechseln.
+- Beim Loslassen des Gaspedals bleibt die vorhandene Bewegung aufgrund der Trägheit zunächst bestehen.
+- Das Fahrzeug muss entsprechend seiner physikalischen Eigenschaften abbremsen.
+- Vorwärts- und Rückwärtsfahrt müssen unterschiedliche Höchstgeschwindigkeiten berücksichtigen.
+- Die Lenkung muss sich abhängig von der Geschwindigkeit verhalten.
+Die genaue mathematische Umsetzung der Fahrphysik wird in der technischen Spezifikation festgelegt.
+D4 – Fahrbahngeometrie und Verlassen der Fahrbahn
+Entschieden
+Straßengeometrie:
+- Die Straße besitzt drei Fahrspuren.
+- Sie besitzt zwei eindeutig definierte äußere Fahrbahngrenzen.
+- Das Fahrzeug wird geometrisch als Rechteck mit Länge und Breite abgebildet.
+- Die inneren Fahrspurmarkierungen stellen keine äußeren Fahrbahngrenzen dar.
+- Spurwechsel innerhalb der äußeren Fahrbahngrenzen sind erlaubt.
+Erkennung des Verlassens:
+
+Sobald irgendein Teil des Fahrzeugrechtecks außerhalb der äußeren Fahrbahngrenzen liegt, gilt die Fahrbahn als verlassen.
+
+Toleranz außerhalb der Fahrbahn:
+
+Das Fahrzeug darf die Fahrbahn verlassen und sich bis zu 2 Meter außerhalb der Fahrbahn bewegen.
+
+Gemessen wird die größte Entfernung zwischen der äußeren Fahrbahngrenze und dem äußersten Punkt des Fahrzeugrechtecks.
+
+Wird die Grenze von 2 Metern erreicht, wird die Simulation angehalten.
+D5 – Zustandserkennung außerhalb der Fahrbahn
+Entschieden
+Das Verlassen der Fahrbahn wird als fortlaufender Simulationszustand erfasst.
+Zustand	Bedingung
+offRoad = false	Das gesamte Fahrzeug befindet sich innerhalb der Fahrbahngrenzen.
+offRoad = true	Mindestens ein Teil des Fahrzeugrechtecks befindet sich außerhalb der Fahrbahngrenzen.
+Verbindliche Anforderungen:
+- Der Zustand wird bei jedem relevanten Simulationsschritt aktualisiert.
+- Der Zustand bleibt aktiv, solange sich irgendein Teil des Fahrzeugs außerhalb der Fahrbahn befindet.
+- Erst wenn das gesamte Fahrzeug wieder innerhalb der Fahrbahngrenzen liegt, wird offRoad auf false gesetzt.
+- Bei Erreichen der 2-Meter-Abbruchgrenze wird die Simulation angehalten.
+D6 – Darstellung des Verlassens der Fahrbahn
+Entschieden
+Situation	Darstellung
+Fahrzeug vollständig auf der Fahrbahn	Normale Fahrzeugdarstellung
+Fahrzeug teilweise außerhalb der Fahrbahn	Fahrzeug wird deutlich rot markiert
+Fahrzeug außerhalb der Fahrbahn	Statusanzeige „Außerhalb der Fahrbahn“
+2-Meter-Grenze erreicht	Simulation stoppt
+Meldung bei Abbruch:
+
+„Simulation beendet – Fahrbahnbegrenzung überschritten“
+
+Architekturregel:
+- Die Simulation berechnet und liefert den Zustand.
+- Die Benutzeroberfläche zeigt diesen Zustand an.
+- Die Benutzeroberfläche darf nicht selbst berechnen, ob das Fahrzeug die Fahrbahn verlassen hat.
+D7 – Verhalten nach dem Verlassen der Fahrbahn
+Entschieden
+- Innerhalb der 2-Meter-Grenze läuft die Simulation normal weiter.
+- Das Fahrzeug bleibt vollständig steuerbar.
+- Beschleunigen, Bremsen und Lenken bleiben möglich.
+- Es gibt keine automatische Rückführung auf die Fahrbahn.
+- Es erfolgt keine automatische Korrektur der Fahrzeugposition oder Bewegungsrichtung.
+- Bei Erreichen der 2-Meter-Grenze wird die Simulation angehalten.
+- Die Simulation bleibt in diesem Zustand stehen.
+- Eine Fortsetzung ist erst nach einem Neustart möglich.
+Ziel: Das Verhalten des Fahrzeugs außerhalb der Fahrbahn soll in Ausbaustufe 1 ausdrücklich getestet werden können.
+D8 – Start, Pause, Fortsetzen und Neustart
+Entschieden
+Aktion	Verhalten
+Start	Startet die Simulation aus dem Bereitschaftszustand.
+Pause	Hält die Simulation an.
+Fortsetzen	Setzt eine regulär pausierte Simulation fort.
+Neustart	Setzt Fahrzeug und Simulationszustand auf den definierten Anfangszustand zurück.
+Abbruch durch Fahrbahnbegrenzung	Hält die Simulation an; Fortsetzung erst nach Neustart möglich.
+Automatische Pause bei Fokusverlust	Hält die Simulation an; Fortsetzung nach bewusster Nutzeraktion.
+Besonders wichtige Abgrenzung beim Neustart:
+
+Ein Neustart setzt ausschließlich den Simulationszustand und den Fahrzeugzustand auf den definierten Anfangszustand zurück.
+
+Ein Neustart darf ausdrücklich nicht:
+- Projekteinstellungen verändern oder zurücksetzen.
+- Technische Konfigurationen verändern oder zurücksetzen.
+- Spezifikationen verändern.
+- Gespeicherte Daten löschen oder überschreiben.
+- Projektdateien verändern.
+- Die Anwendung selbst zurücksetzen oder neu konfigurieren.
+Der Neustart ist ausschließlich eine Aktion innerhalb der laufenden Simulation.
+D9 – Straßenverlauf
+Entschieden
+- Die Straße verläuft in Ausbaustufe 1 ausschließlich gerade.
+- Kurven sind nicht Bestandteil dieser Ausbaustufe.
+- Die Straße besitzt weiterhin drei Fahrspuren.
+- Die Straße muss in beide Fahrtrichtungen endlos befahrbar sein.
+- Eine spätere Erweiterung um Kurven bleibt möglich, gehört aber nicht zum Umfang dieser Ausbaustufe.
+Begründung: Zunächst sollen Fahrzeugsteuerung, Grundphysik und Fahrbahnverhalten unabhängig von zusätzlichen Anforderungen an Kurven getestet werden.
+D10 – Endlosigkeitstest
+Entschieden
+Die Straße muss folgende Mindesttests bestehen:
+Test	Mindestdauer	Erwartetes Ergebnis
+Vorwärtsfahrt	5 Minuten	Kein sichtbares oder erreichbares Straßenende
+Rückwärtsfahrt	5 Minuten	Kein sichtbares oder erreichbares Straßenende
+Testbedingungen:
+- Beide Tests laufen ununterbrochen.
+- Während der Tests darf kein Neustart stattfinden.
+- Die Simulation darf nicht pausiert werden.
+- Die Zeitmessung beginnt erst, wenn die Simulation tatsächlich läuft.
+- Die Tests werden getrennt voneinander durchgeführt.
+Die Tests dienen als reproduzierbarer Nachweis der Endlosigkeit im festgelegten Testumfang.
+D11 – Browser, Bildschirmgrößen und Eingabegeräte
+Entschieden
+Bereich	Festlegung
+Browser 1	Google Chrome, aktuelle stabile Version
+Browser 2	Mozilla Firefox, aktuelle stabile Version
+Browser 3	Microsoft Edge, aktuelle stabile Version
+Mindestauflösung	1280 × 720 Pixel
+Darstellung	Anpassung an unterschiedliche Fenstergrößen innerhalb des unterstützten Bereichs
+Tastatur	WASD und Pfeiltasten
+Maus	Bedienung der Schaltflächen
+Touchsteuerung	Nicht erforderlich
+Oberflächensprache	Deutsch
+Zusätzliche Anforderungen:
+- Eine Änderung der Browserfenstergröße darf die Simulation nicht destabilisieren.
+- Die Simulationsberechnung darf nicht von der Bildrate abhängig werden.
+- Die Fahransicht muss innerhalb des unterstützten Auflösungsbereichs vollständig bedienbar bleiben.
+D12 – Geschwindigkeits- und Richtungsanzeige
+Entschieden
+Geschwindigkeitsanzeige:
+- Zeigt die aktuelle Fahrzeuggeschwindigkeit in km/h.
+- Vorwärtsfahrt wird positiv dargestellt.
+- Rückwärtsfahrt wird negativ dargestellt.
+- Stillstand wird mit 0 km/h dargestellt.
+- Die Anzeige aktualisiert sich fortlaufend anhand des Simulationszustands.
+Richtungsanzeige:
+- Zeigt die aktuelle Ausrichtung des Fahrzeugs.
+- Unterscheidet zwischen Vorwärts- und Rückwärtsfahrt.
+- Wird anhand des Simulationszustands aktualisiert.
+Architekturregel:
+Die Benutzeroberfläche darf keine eigene Geschwindigkeits- oder Bewegungsberechnung durchführen. Sie stellt ausschließlich die von der Simulation gelieferten Werte dar.
+D13 – Lenkverhalten
+Entschieden
+Grundregeln:
+1. Im Stillstand kann das Fahrzeug seine Ausrichtung durch Lenkeingaben nicht verändern.
+2. Bei Vorwärtsfahrt lenkt das Fahrzeug entsprechend der Eingabe nach links oder rechts.
+3. Bei Rückwärtsfahrt wirkt die Lenkung entsprechend der Rückwärtsbewegung entgegengesetzt auf die Kurvenbewegung.
+4. Bei sehr geringer Geschwindigkeit nimmt die Lenkreaktion entsprechend ab.
+5. Mit zunehmender Geschwindigkeit wird die Lenkempfindlichkeit deutlich reduziert.
+Wichtige Ergänzung zur Höchstgeschwindigkeit:
+
+Die Lenkempfindlichkeit wird dynamisch anhand der aktuellen Fahrzeuggeschwindigkeit und der jeweils im Projekt konfigurierten Höchstgeschwindigkeit bestimmt.
+
+Die Regelung darf nicht auf die für Ausbaustufe 1 festgelegten 72 km/h beschränkt sein.
+
+Beispiel:
+- Bei einer Höchstgeschwindigkeit von 72 km/h nimmt die Lenkempfindlichkeit innerhalb dieses Geschwindigkeitsbereichs entsprechend ab.
+- Wird die Höchstgeschwindigkeit später auf 180 km/h erhöht, muss die Lenkempfindlichkeit dynamisch auf den erweiterten Geschwindigkeitsbereich reagieren.
+- Bei höheren Geschwindigkeiten muss die Lenkung deutlich schwieriger werden.
+Zusätzliche Anforderungen:
+- Die Lenkreaktion muss kontinuierlich und nachvollziehbar bleiben.
+- Unkontrollierbare oder sprunghafte Richtungswechsel sind unzulässig.
+- Das Lenkmodell muss später um weitere physikalische Faktoren erweitert werden können.
+Die konkrete mathematische Funktion zur Berechnung der Lenkempfindlichkeit ist noch in der technischen Spezifikation festzulegen.
+D14 – Fokusverlust des Browserfensters
+Entschieden
+Wenn das Browserfenster den Fokus verliert, der Browser-Tab gewechselt oder minimiert wird, gelten folgende Regeln:
+1. Alle aktiven Tastatureingaben werden zurückgesetzt.
+2. Das Fahrzeug erhält keine weiteren Antriebs- oder Lenkbefehle aus den zuvor gedrückten Tasten.
+3. Die Simulation wird automatisch pausiert.
+4. Die Simulation darf während des Fokusverlusts nicht unkontrolliert weiterlaufen.
+5. Nach Rückkehr in das Browserfenster bleibt die Simulation pausiert.
+6. Der Nutzer muss die Simulation bewusst über die Fortsetzen-Schaltfläche wieder starten.
+Ziel: Verhindern, dass das Fahrzeug nach einem Fokusverlust unkontrolliert weiterfährt.
