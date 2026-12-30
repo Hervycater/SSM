@@ -65,8 +65,19 @@ Verbindliche Dateien werden von `main` gelesen; die eigene Arbeit (eigener Schre
 ## Ordnerstruktur und Zuständigkeiten
 
 ```text
-drivesim/
+SSM/
 ├── README.md
+├── Agents/
+│   ├── Assistent/
+│   │   └── Projekt-Assistent-Rollenanweisung.md
+│   ├── Product-Manager/
+│   │   └── Product-Manager.md
+│   ├── QA-Agent/
+│   │   └── QA-Agenten.md
+│   ├── Simulations-Agent/
+│   │   └── Simulations-Agent Rollenanweisung.md
+│   └── UI-Agent/
+│       └── UI-Agent.md
 ├── specs/
 │   ├── product.md
 │   ├── simulation.md
@@ -75,23 +86,15 @@ drivesim/
 │   ├── car.md
 │   ├── neural-network.md
 │   ├── training.md
-│   └── ui.md             
-├── agents/
-│
+│   └── ui.md
 ├── app/
-│   ├── simulation/        (index.mjs: Verbindung zur Oberfläche)
-│   └── ui/                (index.html, start.mjs)
+│   ├── simulation/
+│   └── ui/
 ├── tests/
 ├── docs/
 │   ├── architecture.md
 │   └── decisions.md
 ├── reports/
-│   ├── product-manager-berichte.md
-│   ├── simulation-berichte.md
-│   ├── ui-berichte.md
-│   ├── qa-berichte.md
-│   ├── assistent-berichte.md
-│   └── abschlussberichte/
 └── .github/
 ```
 
