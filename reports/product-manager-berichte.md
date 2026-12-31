@@ -460,3 +460,161 @@ Keine Tests ausgeführt. Der Auftrag umfasst nur Dokumentation. Die Werte der vo
 9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: PR #1 aktualisiert, siehe „Erledigt“.
+
+
+## 2026-12-31_15-30_product-manager_konsolidierung-d15-d26
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf2.md`; Ausgangsspezifikation `specs/product-stufe-1-entwurf2.md` (Stand Commit `f485c49`) und erste Ergänzung `specs/product-stufe-1-ergaenzung-entwurf.md` (Stand Commit `4a6c45f`), beide Entwurf und unverändert; Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Hinweise für den Product Manager
+>
+> 1. Die Entscheidungen D15 bis D26 sind vom Projektinhaber bestätigt.
+> 2. Die bestehende Spezifikation `specs/product-stufe-1-entwurf2.md` soll nicht eigenmächtig überschrieben werden.
+> 3. Die Ergänzungen sollen in einer neuen Entwurfsdatei konsolidiert werden. Name: specs/product-stufe-1-ergaenzung-entwurf2.md
+> 4. Bereits bestehende Anforderungen, Akzeptanzkriterien und Entscheidungskonflikte müssen mit den neuen Entscheidungen abgeglichen werden.
+> 5. O1-001 bleibt ausdrücklich offen.
+> 6. Technische Umsetzungsdetails, die nicht durch diese Entscheidungen festgelegt sind, dürfen nicht eigenmächtig zu Produktentscheidungen erklärt werden.
+>
+> Entscheidungen zur Produktspezifikation – Ausbaustufe 1
+> Projekt: DriveSim / SSM
+> Geltungsbereich: Ergänzung zu specs/product-stufe-1-entwurf2.md
+> Entscheidungsstatus: Vom Projektinhaber bestätigt
+> Entscheidungen: D15 bis D26
+> D15 – Fahrwiderstand ohne Gas
+> Wenn weder Gas noch Bremse betätigt werden, verliert das Fahrzeug kontinuierlich Geschwindigkeit.
+> - Es gilt eine konstante Verzögerung von 1 m/s².
+> - Die Verzögerung ist unabhängig vom Antriebssystem.
+> - Das Fahrzeug kommt dadurch auch ohne Bremsbetätigung zum vollständigen Stillstand.
+> - Bei aktiver Gas- oder Bremseingabe gelten die jeweils dafür definierten Regeln.
+> D16 – Richtungswechsel während der Fahrt
+> Wird während der Vorwärtsfahrt die Rückwärtsrichtung oder während der Rückwärtsfahrt die Vorwärtsrichtung betätigt:
+> 1. Das Fahrzeug wird zunächst mit 9 m/s² bis zum Stillstand abgebremst.
+> 2. Erst nach Erreichen des Stillstands beginnt die Beschleunigung in die gewünschte Richtung.
+> 3. Die Beschleunigung beträgt 5 m/s².
+> D17 – Neustart der Simulation
+> Bei einem Neustart wird das Fahrzeug vollständig in seinen ursprünglichen Ausgangszustand zurückgesetzt:
+> - Mittlere der drei Fahrspuren.
+> - Mittig auf der festgelegten Startposition.
+> - Vollständig innerhalb der Fahrspur.
+> - Parallel zur Straße und in Vorwärtsrichtung ausgerichtet.
+> - Geschwindigkeit: 0 km/h.
+> - Simulationszustand: Bereit.
+> Ein Neustart startet die Simulation nicht automatisch. Der Benutzer muss erneut „Start“ drücken.
+> D18 – Rote Markierung beim Verlassen der Fahrbahn
+> - Die rote Markierung erscheint bereits, sobald das Fahrzeug die Fahrbahn teilweise verlässt.
+> - Sie bleibt bestehen, solange sich irgendein Teil des Fahrzeugs außerhalb der Fahrbahn befindet.
+> - Sie verschwindet erst, wenn das Fahrzeug wieder vollständig auf der Fahrbahn ist.
+> D19 – Verlust des Fensterfokus
+> Das Verhalten richtet sich nach dem aktuellen Simulationszustand:
+> - Bereit: Der Zustand bleibt unverändert.
+> - Läuft: Die Simulation wird automatisch pausiert und die aktive Eingabe wird zurückgesetzt.
+> - Abgebrochen/Beendet: Der Zustand bleibt erhalten. Es erfolgt keine Umwandlung in eine normale Pause.
+> D20 – Geschwindigkeitsabhängige Lenkung
+> Die Lenkstärke ist abhängig von der relativen Geschwindigkeit des Fahrzeugs.
+> - Bei sehr niedriger Geschwindigkeit ist die Lenkung schwach.
+> - Mit steigender Geschwindigkeit nimmt die Lenkstärke zu.
+> - Bei 40 % des jeweiligen Höchsttempos erreicht sie ihr Maximum.
+> - Danach nimmt sie wieder ab.
+> - Bei Höchstgeschwindigkeit beträgt sie noch 30 % der maximalen Lenkstärke.
+> - Das Verhalten gilt sowohl für Vorwärts- als auch für Rückwärtsfahrt, jeweils relativ zum entsprechenden Höchsttempo.
+> - Die Lenkwirkung beim Rückwärtsfahren bleibt entgegengesetzt zur Vorwärtsfahrt.
+> Als Messgröße dient die Drehgeschwindigkeit der Fahrzeugausrichtung (Yaw-Rate), nicht die Kurvenkrümmung. Die Straße bleibt in Ausbaustufe 1 gerade.
+>
+> Maximale Drehrate: 45°/s.
+>
+> Die mathematische Funktion lautet:
+> \[
+> r=\frac{|v|}{v_{\max}}
+> \]
+>
+> Für \(0\leq r\leq 0{,}4\):
+> \[
+> x=\frac{r}{0{,}4}
+> \]
+>
+> \[
+> f(r)=x(2-x)
+> \]
+>
+> Für \(0{,}4<r\leq 1\):
+> \[
+> y=\frac{r-0{,}4}{0{,}6}
+> \]
+>
+> \[
+> f(r)=1-0{,}7y^2(3-2y)
+> \]
+>
+> Die tatsächliche Drehrate ergibt sich aus:
+> \[
+> \omega(v)=45^\circ/s\cdot f(r)
+> \]
+>
+> Die Funktion gewährleistet einen stetigen Übergang ohne Sprünge oder Knicke.
+> D21 – Gleichzeitige Vorwärts- und Rückwärtseingabe
+> - Werden Vorwärts- und Rückwärtseingabe gleichzeitig betätigt, heben sie sich auf.
+> - Es erfolgt weder Beschleunigung noch eine durch D16 ausgelöste Richtungswechselbremsung.
+> - Das Fahrzeug rollt gegebenenfalls aufgrund seiner bestehenden Bewegung und des Fahrwiderstands aus.
+> - D16 greift erst, wenn ausschließlich die Gegenrichtung zur aktuellen Bewegung betätigt wird.
+> D22 – Geltungsbereich der Straßenbegrenzungen
+> - In Ausbaustufe 1 existieren ausschließlich zwei seitliche Außengrenzen der Straße.
+> - D18 gilt für beide Grenzen.
+> - Es gibt keine zusätzliche Begrenzung am Anfang oder Ende der Straße.
+> - Weitere Begrenzungen können in späteren Ausbaustufen ergänzt werden.
+> D23 – Ausgangszustand nach einem Neustart
+> Die Ausgangsposition ist eindeutig festgelegt:
+> Eigenschaft	Festlegung
+> Fahrspur	Mittlere Fahrspur
+> Längsposition	Festgelegte Startposition
+> Seitliche Position	Mittig auf der Fahrspur
+> Ausrichtung	Parallel zur Straße, vorwärts
+> Geschwindigkeit	0 km/h
+> Simulationszustand	Bereit
+> D24 – Fahrwiderstand ohne Gas: Zahlenwert
+> Die in D15 festgelegte Verzögerung beträgt verbindlich 1 m/s². Sie gilt ohne Gas- und Bremseingabe und ist unabhängig vom Antriebssystem.
+> D25 – Lenkstärke bei Höchstgeschwindigkeit
+> Bei 100 % des jeweiligen Höchsttempos beträgt der Lenkfaktor 30 %.
+>
+> Bei einer maximalen Drehrate von 45°/s ergibt sich:
+> \[
+> 45^\circ/s\cdot 0{,}3=13{,}5^\circ/s
+> \]
+>
+> D26 – Mathematische Lenkfunktion
+> Die vom Product Manager vorgeschlagene mathematische Interpolation wird vollständig übernommen. Sie definiert den Anstieg bis zum Maximum bei 40 % und den anschließenden Abfall auf 30 % bei Höchstgeschwindigkeit.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+Noch offen
+
+### Besprochen und entschieden
+
+Noch offen
+
+### Annahmen und Vorschläge
+
+Noch offen
+
+### Offene Punkte
+
+Noch offen
+
+### Rückfragen und Folgeentscheidungen
+
+Noch offen
+
+### Änderungsbedarf an bestehenden Dateien
+
+Noch offen
+
+### Testergebnisse
+
+Noch offen
+
+### Selbstprüfung
+
+Noch offen
