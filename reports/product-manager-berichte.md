@@ -654,3 +654,187 @@ Keine Tests ausgeführt, weil der Auftrag nur Dokumentation umfasst. Lenkfaktore
 9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: PR #1 aktualisiert.
+
+
+## 2026-12-31_15-39_product-manager_stufe-1-zusammenfuehren
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: neue Datei `specs/product-stufe-1.md`; Grundlagen auf dem eigenen Branch (Stand Commit `78ce6c1`, alle vorhanden, Entwürfe ohne Versionsnummer): `specs/product-stufe-1-entwurf.md`, `specs/product-stufe-1-entwurf2.md`, `specs/product-stufe-1-ergaenzung-entwurf.md`, `specs/product-stufe-1-ergaenzung-entwurf2.md`; Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Arbeitsauftrag: Produktstufe 1 konsolidieren
+> Adressat: Product Manager
+> Projekt: DriveSim / SSM
+> Arbeitsbranch: `agent/product-manager`
+> Zielbranch: `main`
+> Zieldatei: `specs/product-stufe-1.md`
+> 1. Aufgabe
+> Führe sämtliche bisherigen Produktentscheidungen, Anforderungen und Ergänzungen zur Produktstufe 1 in einer neuen, vollständigen und widerspruchsfreien Produktspezifikation zusammen.
+> Die neue Datei `specs/product-stufe-1.md` soll künftig als zentrale Spezifikationsgrundlage für Produktstufe 1 dienen.
+> Es handelt sich ausdrücklich um einen neuen Entwurf. Bestehende Spezifikationsdateien dürfen nicht verändert oder überschrieben werden.
+> 2. Verbindliche Arbeitsgrundlagen
+> Arbeite auf Grundlage der folgenden Dokumente:
+>
+> * `README.md`
+> * die für dich geltende Product-Manager-Rollenanweisung
+> * `specs/product-stufe-1-entwurf.md`
+> * `specs/product-stufe-1-entwurf2.md`
+> * `specs/product-stufe-1-ergaenzung-entwurf.md`
+> * sämtliche im Projekt bereits dokumentierten und vom Projektinhaber bestätigten Produktentscheidungen D1–D26
+>
+> Prüfe zunächst, welche dieser Dokumente auf deiner Arbeitsbranch vorhanden sind. Falls eine erforderliche Grundlage fehlt, halte an und dokumentiere das Problem, anstatt Inhalte zu unterstellen oder zu erfinden.
+> Die Entwürfe können unterschiedliche Entwicklungsstände und Formulierungen enthalten. Maßgeblich sind die ausdrücklich vom Projektinhaber bestätigten Entscheidungen.
+> 3. Verbindliche Produktentscheidungen
+> Alle bestätigten Entscheidungen D1–D26 müssen in die neue Spezifikation einfließen.
+> Besonders wichtig sind die folgenden Ergänzungen und Konkretisierungen:
+> 3.1 Fahrverhalten und Steuerung
+>
+> * D15: Ohne Gas- und Bremseingabe verliert das Fahrzeug durch einen vereinfachten, antriebsunabhängigen Widerstand allmählich Geschwindigkeit.
+> * D16: Wird während der Vorwärtsfahrt ausschließlich Rückwärtsfahrt oder während der Rückwärtsfahrt ausschließlich Vorwärtsfahrt angefordert, bremst das Fahrzeug zunächst mit 9 m/s² bis zum Stillstand. Erst danach beschleunigt es mit 5 m/s² in die gewünschte Richtung.
+> * D20: Die Lenkstärke ist geschwindigkeitsabhängig. Sie steigt zunächst an, erreicht bei 40 % der jeweiligen Höchstgeschwindigkeit ihr Maximum und nimmt anschließend bis zur Höchstgeschwindigkeit wieder ab.
+> * D21: Gleichzeitige Vorwärts- und Rückwärtseingabe heben sich auf. Es wird kein Fahrbefehl angewendet. Bereits vorhandene Bewegung kann durch das Ausrollen weiterbestehen.
+> * D24: Die Ausrollverzögerung beträgt konstant 1 m/s², sofern weder Gas noch Bremse betätigt werden.
+> * D25: Bei 100 % der jeweiligen Höchstgeschwindigkeit beträgt der Lenkfaktor 30 %. Bei einer maximalen Drehrate von 45°/s ergibt sich damit eine tatsächliche Drehrate von 13,5°/s.
+> * D26: Die mathematische Lenkfunktion ist vollständig zu übernehmen:
+> Für (r=|v|/v_{\max}):
+> Für (0 \leq r \leq 0{,}4):
+> [
+> x=\frac{r}{0{,}4}
+> ]
+> [
+> f(r)=x(2-x)
+> ]
+> Für (0{,}4 < r \leq 1):
+> [
+> y=\frac{r-0{,}4}{0{,}6}
+> ]
+> [
+> f(r)=1-0{,}7y^2(3-2y)
+> ]
+> Die tatsächliche Drehrate lautet:
+> [
+> \omega(v)=45^\circ/s \cdot f(r)
+> ]
+> Die Funktion erreicht bei 40 % der Höchstgeschwindigkeit 100 % der maximalen Drehrate und fällt bis zur Höchstgeschwindigkeit gleichmäßig auf 30 % ab.
+>
+> 3.2 Neustart und Simulationszustände
+>
+> * D17: Ein Neustart setzt das Fahrzeug auf seine ursprüngliche Startposition und Startspur zurück. Anschließend befindet sich die Simulation im Zustand „Ready“. Ein erneuter Start erfolgt erst durch eine ausdrückliche Eingabe des Benutzers.
+> * D19: Bei Fokusverlust bleibt die Simulation im Zustand „Ready“ unverändert. Im Zustand „Running“ wird automatisch pausiert und eine aktive Eingabe gelöscht. Ein bereits abgebrochener beziehungsweise terminaler Zustand wird nicht in eine normale Pause umgewandelt.
+> * D23: Der konkrete Ausgangszustand nach einem Neustart ist:
+>    * mittlere von drei Fahrspuren,
+>    * Fahrzeug mittig und vollständig innerhalb der Fahrspur,
+>    * Ausrichtung parallel zur Fahrbahn,
+>    * Fahrtrichtung vorwärts,
+>    * Geschwindigkeit 0 km/h,
+>    * Simulationszustand „Ready“,
+>    * kein automatischer Start.
+>
+> 3.3 Fahrbahn und Markierungen
+>
+> * D18: Die rote Markierung erscheint, sobald das Fahrzeug teilweise oder vollständig außerhalb der Fahrbahn liegt. Sie bleibt bestehen, bis das Fahrzeug wieder vollständig auf der Fahrbahn ist.
+> * D22: In Produktstufe 1 gibt es ausschließlich die beiden seitlichen äußeren Fahrbahngrenzen. Die Fahrbahn ist in Längsrichtung unendlich; Anfangs- und Endgrenzen existieren daher nicht. Weitere Grenztypen sind möglichen späteren Ausbaustufen vorbehalten.
+>
+> 3.4 Weitere Entscheidungen
+> Die Entscheidungen D1–D14 sowie sämtliche übrigen bestätigten Entscheidungen D15–D26 sind ebenfalls vollständig zu übernehmen. Die obige Aufzählung ersetzt nicht die Prüfung der vollständigen Entscheidungsgrundlage.
+> Insbesondere sind bestehende Regeln zu Eingabeprioritäten, Höchstgeschwindigkeiten, Beschleunigung, Bremsen, Fahrbahnaufbau und Simulationsablauf zu erhalten.
+> 4. Einziger offener Punkt: O1-001
+> Die geometrische 2-Meter-Messung bleibt ausdrücklich offen.
+> Der Product Manager darf hierfür keine eigene Messmethode festlegen und keine Entscheidung vorwegnehmen.
+> In der neuen Spezifikation muss O1-001 als einziger offener Produktpunkt eindeutig gekennzeichnet sein. Die offene Frage soll so beschrieben werden, dass erkennbar ist:
+>
+> * welche Produktanforderung betroffen ist,
+> * weshalb eine eindeutige geometrische Messdefinition noch benötigt wird,
+> * welche Anforderungen und Verhaltensregeln davon abhängen,
+> * dass die konkrete Messmethode noch durch den Projektinhaber entschieden werden muss.
+>
+> Alle Anforderungen, die unabhängig von der konkreten Messmethode festgelegt werden können, sollen bereits vollständig spezifiziert sein.
+> 5. Konflikte und redaktionelle Konsolidierung
+> Prüfe insbesondere die bereits bekannten Konflikte und stelle sicher, dass sie in der neuen Spezifikation aufgelöst sind:
+>
+> 1. Lenkverhalten: Ältere Formulierungen, nach denen die Lenkempfindlichkeit mit steigender Geschwindigkeit durchgehend abnimmt, müssen mit D20 und D26 in Einklang gebracht werden. Unterhalb von 40 % steigt die Lenkstärke, oberhalb davon fällt sie.
+> 2. Gegenläufige Fahrbefehle: Die gleichzeitige Eingabe von Vorwärts- und Rückwärtsfahrt ist von einem tatsächlichen Richtungswechsel durch alleinige Eingabe der Gegenrichtung zu unterscheiden.
+> 3. Fokusverlust: Die Regelung aus D19 muss die Zustände Ready, Running und Aborted eindeutig unterscheiden.
+> 4. Fahrbahngrenzen: D18 und D22 müssen gemeinsam und ohne Widerspruch beschrieben werden.
+> 5. Neustart: Die Formulierungen zum erneuten Start dürfen nicht den Eindruck erwecken, dass die Simulation nach einem Neustart automatisch weiterläuft.
+>
+> Weitere Widersprüche sind ebenfalls zu identifizieren und anhand der bestätigten Entscheidungen aufzulösen.
+> Der Product Manager darf redaktionelle Klarstellungen vornehmen, aber keine neuen Produktentscheidungen treffen. Ist eine inhaltliche Entscheidung tatsächlich erforderlich und nicht durch eine bereits bestätigte Entscheidung gedeckt, muss sie als offene Frage ausgewiesen werden. Sie darf jedoch nicht als zusätzlicher offener Produktpunkt neben O1-001 bestehen bleiben, ohne dies ausdrücklich zu begründen.
+> 6. Anforderungen an die neue Spezifikation
+> Die Datei `specs/product-stufe-1.md` muss:
+>
+> * alle Anforderungen aus den bisherigen Produktentwürfen vollständig enthalten;
+> * alle bestätigten Entscheidungen D1–D26 berücksichtigen;
+> * alle relevanten QA- und Akzeptanzkriterien, insbesondere QA-17 bis QA-21, erhalten und widerspruchsfrei integrieren;
+> * Anforderungen, Regeln, Zustände und Akzeptanzkriterien nachvollziehbar strukturieren;
+> * eindeutige und testbare Formulierungen verwenden;
+> * die noch offene geometrische 2-Meter-Messung klar abgrenzen;
+> * keine unbeabsichtigten Funktionsverluste gegenüber den bisherigen Entwürfen enthalten.
+>
+> Die neue Datei darf keine bloße Zusammenfassung sein. Sie muss als eigenständig lesbare, vollständige Produktspezifikation funktionieren.
+> 7. Änderungsumfang und Berechtigungen
+> Erstelle ausschließlich die neue Datei:
+> `specs/product-stufe-1.md`
+> Bestehende Spezifikationen, README, Rollenbeschreibungen und sonstige Projektdokumente dürfen nicht verändert werden.
+> Erstelle beziehungsweise aktualisiere zusätzlich deinen regulären Arbeitsbericht unter:
+> `reports/product-manager-berichte.md`
+> Der Entwurf muss eindeutig als ENTWURF – NICHT FREIGEGEBEN gekennzeichnet sein.
+> 8. Ergebnis und Pull Request
+> Nach erfolgreicher Konsolidierung:
+>
+> 1. Prüfe die neue Spezifikation auf Vollständigkeit und innere Widerspruchsfreiheit.
+> 2. Prüfe, dass O1-001 der einzige offene Produktpunkt ist.
+> 3. Prüfe, dass keine nicht bestätigte Produktentscheidung als verbindliche Regel aufgenommen wurde.
+> 4. Dokumentiere die vorgenommenen Konsolidierungen und gegebenenfalls verbliebene Unsicherheiten im Arbeitsbericht.
+> 5. Erstelle einen Pull Request von `agent/product-manager` nach `main`.
+>
+> Der Pull Request dient ausschließlich der Vorlage zur Prüfung. Er darf nicht selbstständig gemergt werden.
+> Die Freigabe und das Mergen bleiben ausschließlich dem Projektinhaber vorbehalten.
+> 9. Definition of Session Done
+> Der Auftrag gilt als abgeschlossen, wenn:
+>
+> * [ ] `specs/product-stufe-1.md` neu erstellt wurde.
+> * [ ] Alle bisherigen Anforderungen und Akzeptanzkriterien erhalten sind.
+> * [ ] D1–D26 vollständig und korrekt integriert sind.
+> * [ ] Die bekannten Konflikte aufgelöst sind.
+> * [ ] O1-001 der einzige offene Produktpunkt ist.
+> * [ ] Keine neue Produktentscheidung eigenmächtig getroffen wurde.
+> * [ ] Die Datei eindeutig als nicht freigegebener Entwurf gekennzeichnet ist.
+> * [ ] Der Arbeitsbericht aktualisiert wurde.
+> * [ ] Ein Pull Request nach `main` zur Prüfung erstellt wurde.
+>
+> Wichtig: Mit der Erstellung oder dem Mergen dieses Entwurfs wird noch keine Implementierungsfreigabe erteilt. Die Spezifikation muss zunächst vom Projektinhaber geprüft und ausdrücklich freigegeben werden.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+Noch offen
+
+### Besprochen und entschieden
+
+Noch offen
+
+### Annahmen und Vorschläge
+
+Noch offen
+
+### Offene Punkte
+
+Noch offen
+
+### Rückfragen und Folgeentscheidungen
+
+Noch offen
+
+### Änderungsbedarf an bestehenden Dateien
+
+Noch offen
+
+### Testergebnisse
+
+Noch offen
+
+### Selbstprüfung
+
+Noch offen
