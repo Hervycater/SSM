@@ -246,3 +246,172 @@ Keine Produkt- oder QA-Tests ausgeführt. Die Tätigkeit umfasste Spezifikations
 - Nur die neue Spezifikationsdatei und die eigene Berichtsdatei geändert: erfüllt.
 - Keine Implementierung, Freigabe oder Merge durchgeführt: erfüllt.
 - PR #1 muss noch auf den tatsächlichen Inhalt dieser PR ausgerichtet werden; der Projektinhaber bleibt für Prüfung, Übernahme und Freigabe zuständig.
+
+
+## 2026-12-31_15-02_product-manager_ergaenzung-stufe-1
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf.md`; Ausgangsspezifikation `specs/product-stufe-1-entwurf2.md` (Entwurf ohne Versionsnummer, Stand Commit `f485c49`, unverändert); Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Hier zuerst deinen Teilauftrag. Nachdem du den erledigt hast, erstellst du einen Entwurf für den Simulations-Agenten. Versuche nicht beides gleichzeitig zu erledigen. Konzentriere dich zuerst auf den Teilauftrag und dann den Entwurf für den Simulations-Agenten.
+>
+> Teilauftrag: Produktspezifikation Ausbaustufe 1 ergänzen
+> Adressat: Product Manager
+> Projekt: DriveSim / SSM
+> Branch: `agent/product-manager`
+> 1. Ausgangslage und Ziel
+> Die Datei `specs/product-stufe-1-entwurf2.md` enthält bereits den aktuellen Entwurf der Produktspezifikation für Ausbaustufe 1.
+> Im Rahmen der anschließenden fachlichen Prüfung hat der Product Manager sechs noch nicht ausreichend definierte Punkte identifiziert. Diese wurden inzwischen mit dem Projektinhaber besprochen und verbindlich entschieden.
+> Deine Aufgabe ist es, diese Entscheidungen in einer neuen Ergänzungsdatei nachvollziehbar und spezifikationsgerecht zu dokumentieren.
+> Die bestehende Datei `specs/product-stufe-1-entwurf2.md` darf nicht verändert werden.
+> 2. Zieldatei
+> Erstelle ausschließlich folgende neue Spezifikationsdatei:
+> `specs/product-stufe-1-ergaenzung-entwurf.md`
+> Die Datei soll als eigenständiger Ergänzungsentwurf zur folgenden bestehenden Spezifikation dienen:
+> `specs/product-stufe-1-entwurf2.md`
+> Sie muss die sechs Entscheidungen eindeutig beschreiben und auf die entsprechenden Themen der Ausgangsspezifikation Bezug nehmen, soweit dies möglich ist.
+> 3. Verbindliche Produktentscheidungen
+> D15 – Ausrollen ohne Gas
+> Für Ausbaustufe 1 wird keine motorspezifische Simulation eines Benzin-, Diesel- oder Elektroantriebs eingeführt.
+> Stattdessen gilt ein vereinfachtes, antriebsunabhängiges Modell:
+>
+> * Gibt der Nutzer kein Gas, verliert das Fahrzeug durch einen festgelegten Fahrwiderstand allmählich an Geschwindigkeit.
+> * Das Fahrzeug kommt dadurch auch ohne Betätigung der Bremse irgendwann zum Stillstand.
+> * Ein konkretes Motorverhalten oder eine Unterscheidung zwischen Antriebsarten wird nicht simuliert.
+>
+> Die konkrete technische Umsetzung und der Zahlenwert des Fahrwiderstands sind im Rahmen der Spezifikation nachvollziehbar festzulegen, sofern sie dort bereits benötigt werden. Keine unbegründeten zusätzlichen Produktannahmen treffen.
+> D16 – Richtungswechsel
+> Wird während der Rückwärtsfahrt Vorwärts betätigt oder während der Vorwärtsfahrt Rückwärts, gilt:
+>
+> 1. Das Fahrzeug bremst zunächst mit einer Verzögerung von 9 m/s² bis zum Stillstand.
+> 2. Erst nachdem das Fahrzeug zum Stillstand gekommen ist, beginnt die Beschleunigung in die gewünschte Richtung.
+> 3. Die Beschleunigung beträgt dabei 5 m/s².
+>
+> Ein unmittelbarer Wechsel der Fahrtrichtung ohne vorheriges Abbremsen ist nicht vorgesehen.
+> D17 – Neustart der Simulation
+> Bei einem Neustart gelten folgende Regeln:
+>
+> * Das Fahrzeug wird auf seine ursprüngliche Startposition zurückgesetzt.
+> * Es wird auf der ursprünglichen Startspur platziert.
+> * Die Simulation wechselt anschließend in den Bereitschaftszustand.
+> * Die Simulation beginnt erst nach einer erneuten Betätigung von „Start“.
+>
+> Ein Neustart führt somit nicht automatisch zum erneuten Start der Simulation.
+> D18 – Fahrzeug vollständig oder teilweise außerhalb der Fahrbahn
+> Die rote Fahrzeugmarkierung gilt sowohl bei einem teilweisen als auch bei einem vollständigen Verlassen der Fahrbahn.
+>
+> * Sobald sich das Fahrzeug teilweise außerhalb der Fahrbahn befindet, wird es rot markiert.
+> * Die rote Markierung bleibt auch bestehen, wenn das Fahrzeug vollständig neben der Fahrbahn steht.
+> * Sie verschwindet erst wieder, wenn sich das Fahrzeug vollständig auf der Fahrbahn befindet.
+>
+> Diese Regel gilt unabhängig davon, ob das Fahrzeug die Fahrbahn seitlich oder an einer anderen Begrenzung verlässt.
+> D19 – Fokusverlust und Simulationszustand
+> Das Verhalten bei Fokusverlust richtet sich nach dem aktuellen Zustand der Simulation:
+> Bereitschaftszustand:
+>
+> * Die Simulation bleibt im Bereitschaftszustand.
+> * Es erfolgt kein automatischer Start oder Zustandswechsel.
+>
+> Laufende Simulation:
+>
+> * Die Simulation wird automatisch pausiert.
+> * Aktive Eingaben werden zurückgesetzt.
+>
+> Abgebrochene Simulation:
+>
+> * Der Abbruchzustand bleibt bestehen.
+> * Ein Fokusverlust darf den Abbruchzustand nicht in einen gewöhnlichen, fortsetzbaren Pausenzustand umwandeln.
+>
+> Ein abgebrochener Simulationslauf ist somit nicht durch die normale Pausenfunktion fortsetzbar.
+> D20 – Geschwindigkeitsabhängige Lenkung
+> Die Lenkstärke ist abhängig von der aktuellen Geschwindigkeit und dem jeweiligen Höchsttempo des Fahrzeugs.
+> Es gilt folgende Charakteristik:
+>
+> * Bei sehr niedrigem Tempo ist die Lenkreaktion schwach.
+> * Mit zunehmender Geschwindigkeit nimmt die Lenkstärke zunächst zu.
+> * Bei etwa 40 % des jeweiligen Höchsttempos erreicht die Lenkung ihre maximale Stärke.
+> * Bei weiterer Geschwindigkeitszunahme nimmt die Lenkstärke wieder ab.
+> * Bei Annäherung an das jeweilige Höchsttempo ist die Lenkung deutlich gedämpft.
+>
+> Die Regel gilt sowohl für Vorwärts- als auch für Rückwärtsfahrt.
+> Die Geschwindigkeitsabhängigkeit muss sich auf das jeweilige Höchsttempo der Fahrtrichtung beziehen. Bei einem Rückwärts-Höchsttempo von 18 km/h liegt das Lenkmaximum beispielsweise bei etwa 7,2 km/h.
+> Die konkrete mathematische Umsetzung darf der Product Manager als Vorschlag ausarbeiten. Sie muss die beschriebene Charakteristik erfüllen und darf keine abweichende Lenkcharakteristik festlegen.
+> 4. Anforderungen an die Ergänzungsdatei
+> Die neue Datei muss:
+>
+> * alle sechs Entscheidungen vollständig und eindeutig dokumentieren;
+> * die Entscheidungen als Vorgaben des Projektinhabers kennzeichnen;
+> * zwischen verbindlichen Produktentscheidungen und noch offenen technischen Umsetzungsdetails unterscheiden;
+> * widerspruchsfrei zur bestehenden Spezifikation sein;
+> * bei Bedarf auf betroffene Abschnitte der Ausgangsspezifikation verweisen;
+> * keine zusätzlichen, nicht genehmigten Produktentscheidungen einführen.
+>
+> Die Ergänzung darf keine bestehende Entscheidung eigenständig umdeuten oder ersetzen.
+> Sollte eine Entscheidung mit dem Inhalt der bestehenden Spezifikation kollidieren, ist der Konflikt ausdrücklich zu dokumentieren und dem Projektinhaber zur Klärung vorzulegen.
+> 5. Einschränkungen
+>
+> * `specs/product-stufe-1-entwurf2.md` darf nicht verändert werden.
+> * Die README darf nicht verändert werden.
+> * Rollenanweisungen dürfen nicht verändert werden.
+> * Keine Änderungen an Implementierung oder Simulationscode.
+> * Keine Änderungen an anderen Spezifikationsdateien.
+> * Keine eigenständige Freigabe oder Konsolidierung der Ergänzung in die Ausgangsspezifikation.
+>
+> Die neue Datei bleibt ein Entwurf und ist erst nach Prüfung und ausdrücklicher Freigabe durch den Projektinhaber verbindlich.
+> 6. Bericht und Abschluss
+> Dokumentiere die Arbeit gemäß den geltenden Projektregeln im Product-Manager-Bericht.
+> Der Bericht soll mindestens enthalten:
+>
+> * die neu erstellte Datei;
+> * die dokumentierten Entscheidungen D15 bis D20;
+> * gegebenenfalls erkannte Widersprüche oder offene technische Details;
+> * eine Bestätigung, dass die Ausgangsspezifikation unverändert geblieben ist;
+> * eine Auflistung aller geänderten Dateien.
+>
+> Erstelle anschließend einen Pull Request gemäß den geltenden Projektregeln.
+> 7. Definition of Session Done
+> Der Auftrag ist abgeschlossen, wenn:
+>
+> 1. `specs/product-stufe-1-ergaenzung-entwurf.md` erstellt wurde.
+> 2. Alle sechs Entscheidungen D15 bis D20 vollständig dokumentiert sind.
+> 3. Die Ergänzung auf Widerspruchsfreiheit zur Ausgangsspezifikation geprüft wurde.
+> 4. Keine unzulässigen Dateien verändert wurden.
+> 5. Der Product-Manager-Bericht aktualisiert wurde.
+> 6. Ein Pull Request zur Prüfung durch den Projektinhaber erstellt wurde.
+>
+> Wichtig: Der Pull Request dient ausschließlich der Prüfung. Die Ergänzung wird dadurch nicht automatisch zu einer freigegebenen Produktspezifikation.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+Noch offen
+
+### Besprochen und entschieden
+
+Noch offen
+
+### Annahmen und Vorschläge
+
+Noch offen
+
+### Offene Punkte
+
+Noch offen
+
+### Rückfragen und Folgeentscheidungen
+
+Noch offen
+
+### Änderungsbedarf an bestehenden Dateien
+
+Noch offen
+
+### Testergebnisse
+
+Noch offen
+
+### Selbstprüfung
+
+Noch offen
