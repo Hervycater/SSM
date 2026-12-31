@@ -658,7 +658,7 @@ Keine Tests ausgeführt, weil der Auftrag nur Dokumentation umfasst. Lenkfaktore
 
 ## 2026-12-31_15-39_product-manager_stufe-1-zusammenfuehren
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: neue Datei `specs/product-stufe-1.md`; Grundlagen auf dem eigenen Branch (Stand Commit `78ce6c1`, alle vorhanden, Entwürfe ohne Versionsnummer): `specs/product-stufe-1-entwurf.md`, `specs/product-stufe-1-entwurf2.md`, `specs/product-stufe-1-ergaenzung-entwurf.md`, `specs/product-stufe-1-ergaenzung-entwurf2.md`; Fortschreibung dieser Berichtsdatei. Wortlaut:
 
@@ -809,32 +809,66 @@ Bezug: neue Datei `specs/product-stufe-1.md`; Grundlagen auf dem eigenen Branch 
 
 ### Erledigt
 
-Noch offen
+- Grundlagen geprüft: README und eigene Rollenanweisung auf `main`, alle vier Entwurfsdateien auf dem eigenen Branch vorhanden. `main` war bereits enthalten; es entstand kein Merge-Commit.
+- Neue Datei `specs/product-stufe-1.md` als „ENTWURF – NICHT FREIGEGEBEN“ erstellt. Sie ist eigenständig lesbar und enthält D1 bis D26.
+- Anforderungen: P1-001 bis P1-020 mit bisherigen Nummern übernommen und abgeglichen. P1-021 bis P1-026 neu nummeriert; sie geben nur bestätigte Entscheidungen wieder (Ausrollen, Richtungswechsel, gegenläufige Eingaben, Anzeige der Tasten, Trennung von Simulation und Oberfläche, Unabhängigkeit von Bildrate und Fenstergröße).
+- Prüfschritte: QA-01 bis QA-32 erhalten, QA-33 bis QA-38 ergänzt. Jede Anforderung hat mindestens einen Prüfschritt. QA-17 bis QA-21 sind enthalten und geben ihre Abhängigkeit von O1-001 an. AC1 bis AC11 des ersten Entwurfs sind zugeordnet.
+- Die fünf im Auftrag genannten Konflikte sind aufgelöst: Lenkverhalten (5.5), gegenläufige Fahrbefehle (4.2, 5.4), Fokusverlust (6.4), Fahrbahngrenzen (5.1, 5.8) und Neustart (6.2, 6.3).
+- Weitere Widersprüche aufgelöst (Anhang A): Bewegung nach dem Loslassen (D3 gegen D15 und D24), „keine Reaktion auf das Verlassen“ im ersten Entwurf (gegen D4 und D7) und die als offen bezeichnete Lenkformel (gegen D26).
+- Aus dem ersten Entwurf wiederhergestellt, weil sie in der zweiten Fassung fehlte: „Die Steuerung darf keine physikalisch unmöglichen Zustände erzeugen“ (D2).
+- PR #1 geprüft (offen, nicht zusammengeführt) und auf den neuen Inhalt aktualisiert. Ein zweiter Pull Request vom selben Branch ist nicht möglich.
+- Geänderte Dateien dieser Sitzung: `specs/product-stufe-1.md` (neu) und `reports/product-manager-berichte.md` (dieser Eintrag). Alle bestehenden Spezifikationen sind unverändert.
 
 ### Besprochen und entschieden
 
-Noch offen
+- **Entscheidung:** D1 bis D26 sind die verbindliche Grundlage der neuen Spezifikation; Wortlaut der Ergänzungen im Arbeitsauftrag oben und im Eintrag `2026-12-31_15-30_product-manager_konsolidierung-d15-d26`.
+- **Entscheidung:** `specs/product-stufe-1.md` soll künftig die zentrale Spezifikationsgrundlage für Stufe 1 sein.
+- **Entscheidung:** O1-001 bleibt offen und ist der einzige offene Produktpunkt.
 
 ### Annahmen und Vorschläge
 
-Noch offen
+- **Annahme zu den Grundlagen:** Der Auftrag nennt `specs/product-stufe-1-ergaenzung-entwurf2.md` nicht. Die Datei wurde trotzdem genutzt, weil sie D15 bis D26 dokumentiert und der Auftrag alle Entscheidungen verlangt.
+- **Annahme zur Lenkfunktion:** Der Auftrag beschreibt den Abfall oberhalb von 40 % als „gleichmäßig“. Die Formel aus D26 fällt durchgehend, aber nicht linear. Maßgeblich ist die Formel; das steht ausdrücklich in 5.5.
+- **Annahme zum Neustart:** D8 beschränkt ihn auf keinen Zustand. Deshalb ist er in der Übergangstabelle aus jedem Zustand möglich und als Folgerung gekennzeichnet.
+- **Redaktionell:** Die Zustände heißen „Bereit“, „Läuft“, „Pausiert“ und „Abgebrochen“, mit Ready, Running, Paused und Aborted in Klammern. „Paused“ ist ergänzt; interne Namen legt `specs/simulation.md` fest.
+- **Nicht als Regel übernommen:** unbestätigte Vorschläge des ersten Entwurfs (Bedienung ohne Quellcodeänderung und Entwicklerwerkzeuge, Abnahmeregel). Sie sind als unverbindlich ausgewiesen.
+- **Vorschlag für `docs/decisions.md`:** D1 bis D26 eintragen.
 
 ### Offene Punkte
 
-Noch offen
+- Die neue Spezifikation ist nicht freigegeben und darf nicht umgesetzt werden.
+- O1-001 blockiert den genauen Abbruchzeitpunkt und QA-20.
+- Technische Details in Abschnitt 9 der neuen Datei sind noch festzulegen, insbesondere Fahrzeug- und Fahrbahnmaße, Drehpunkt, Toleranzen und Zustandsübergänge.
+- Unsicherheit: Ob ein Fahrzeug vor dem Abbruch vollständig außerhalb der Fahrbahn stehen kann, hängt von der Fahrzeugbreite und O1-001 ab. Davon hängt die vollständige Prüfung von D18 ab.
+- Risiko: 45°/s gelten auch rückwärts. Der rechnerische Kurvenradius beim Lenkmaximum beträgt dort nur rund 2,5 m, vorwärts rund 10,2 m. Bei der Browser-Vorführung beurteilen.
+- Nächster Schritt: Der Projektinhaber prüft PR #1 und führt ihn gegebenenfalls zusammen. Danach kann er den Simulations-Agenten mit der Analyse zu O1-001 beauftragen. Der Auftragsentwurf liegt im Gespräch vor; seine Verweise sind auf `specs/product-stufe-1.md` umzustellen.
 
 ### Rückfragen und Folgeentscheidungen
 
-Noch offen
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie wird die 2-Meter-Entfernung bei gedrehtem Fahrzeug gemessen? Vollständige Beschreibung in Abschnitt 10 von `specs/product-stufe-1.md`.
 
 ### Änderungsbedarf an bestehenden Dateien
 
-Noch offen
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `README.md`: `specs/product-stufe-1.md` in die Freigabetabelle mit Versionsnummer aufnehmen. Ohne Eintrag müssen Agenten laut Freigaberegel 3 nachfragen und dürfen nicht umsetzen.
+- `docs/decisions.md`: D1 bis D26 eintragen.
+- `specs/car.md`, `specs/simulation.md`, `specs/road.md`, `specs/ui.md`: technische Punkte aus Abschnitt 9 der neuen Datei festlegen.
 
 ### Testergebnisse
 
-Noch offen
+Keine Produkt- oder QA-Tests ausgeführt, weil der Auftrag nur Dokumentation umfasst. Dokumentprüfung per Skript: P1-001 bis P1-026 lückenlos, jede Anforderung mit Prüfschritt, D1 bis D26 im Nachweis enthalten.
 
 ### Selbstprüfung
 
-Noch offen
+1. Arbeitsauftrag vollständig im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben, verbindliche Dateien von `main` gelesen: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt, bereits aktuell.
+4. Neue Spezifikation als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Keine neue Produktentscheidung getroffen; Folgerungen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: PR #1 aktualisiert.
