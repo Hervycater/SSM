@@ -1,0 +1,874 @@
+# Berichte: Product Manager
+
+## 2026-12-30_13-00_product-manager_umfang-stufe-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+„Arbeitsauftrag: Produktumfang der Ausbaustufe 1 ausarbeiten“. Adressat: Product Manager. Aufgabe: vollständigen, prüfbaren Produktumfang für Ausbaustufe 1 „Fahren“ ausarbeiten. Betroffene Dateien: neue Datei `specs/product-stufe-1-entwurf.md` und Fortführung dieser Berichtsdatei. Arbeitsgrundlage ausschließlich aktueller Stand von `main`. Bestehende Spezifikationen, `README.md`, `docs/decisions.md` und Rollenanweisungen dürfen nicht geändert werden. Fremde Rollenanweisungen der Simulation, UI und QA durften für diesen Auftrag gelesen werden. Keine Implementierung, Freigabe oder Produktentscheidung. Definition of Session Done: vollständiger Entwurf mit den geforderten Abschnitten, offene Fragen und Lücken dokumentiert, bestehende Spezifikationen unverändert, Bericht Format A abgeschlossen und Pull Request eröffnet.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- README, Product-Manager-Rollenanweisung, Simulations-Agent-Rollenanweisung, UI-Agent-Rollenanweisung und QA-Agent-Rollenanweisung auf `main` gelesen.
+- Relevante Spezifikationen auf `main` geprüft: `specs/product.md`, `specs/simulation.md`, `specs/road.md`, `specs/car.md`, `specs/traffic.md`, `specs/neural-network.md`, `specs/training.md` und `specs/ui.md`. Die vorhandenen Dateien waren leer; `specs/traffic.md` war unter diesem Pfad nicht vorhanden.
+- `docs/decisions.md` und `docs/architecture.md` auf `main` geprüft; beide Dateien sind leer.
+- Vorhandene Berichte auf `main` geprüft. `reports/simulation-berichte.md` ist leer. `reports/ui-berichte.md` und `reports/qa-berichte.md` waren unter den in der README benannten Pfaden nicht vorhanden. Die eigene Berichtsdatei auf `agent/product-manager` war leer.
+- Branchvergleich durchgeführt: `agent/product-manager` war zu Sitzungsbeginn mit `main` identisch (0 Commits voraus, 0 Commits zurück). Damit enthielt der PM-Branch bereits den aktuellen Stand von `main`; ein zusätzlicher Merge war nicht erforderlich.
+- Neue Spezifikationsdatei `specs/product-stufe-1-entwurf.md` erstellt und ausdrücklich als „Entwurf – nicht freigegeben“ gekennzeichnet.
+- Den Umfang in belegte README-Vorgaben, Produktvorschläge und offene Entscheidungen getrennt. Muss-Funktionen, Nicht-Ziele, Nutzerinteraktionen, erwartetes Verhalten, Erfolgskriterien, Abnahmekriterien und Abhängigkeiten zu den Schnittstellenspezifikationen dokumentiert.
+- Offene Entscheidungen insbesondere zu Tastenbelegung, Fahrphysik, Straßenranddefinition, Erkennungssemantik, Rückmeldung, Start/Pause/Reset, Kurven, Prüfdauer für Endlosigkeit und Browserunterstützung nummeriert.
+- Diese Berichtsdatei in Format A fortgeführt. Keine bestehende Spezifikationsdatei wurde geändert.
+
+### Besprochen und entschieden
+
+Keine zusätzlichen Absprachen oder Entscheidungen des Projektinhabers in dieser Sitzung. Der Arbeitsauftrag selbst erteilt keine Entscheidungskompetenz über die offenen Produktfragen. Es wurde keine Produktentscheidung getroffen und keine Spezifikation freigegeben.
+
+### Annahmen und Vorschläge
+
+- **Vorschlag:** Straßenverlassen sollte als Simulationszustand oder eindeutig abfragbares Ereignis bereitgestellt werden. Begründung: Die Simulation ist für Berechnung und Erkennung zuständig; die UI soll den gelieferten Zustand anzeigen und keine eigene Fahrphysik oder Erkennungslogik berechnen.
+- **Vorschlag:** Die Erkennung sollte dem Projektinhaber in der Browseransicht sichtbar gemacht werden. Begründung: Die Stufe soll im Browser beurteilt werden können. Die Form der Anzeige bleibt eine Entscheidung des Projektinhabers.
+- **Vorschlag:** Die Endlosigkeit sollte in QA über eine festzulegende Mindestdauer oder Mindeststrecke geprüft werden. Begründung: Ein endlicher Test kann mathematische Unendlichkeit nicht beweisen; er kann nur das Ausbleiben eines Straßenendes im vereinbarten Prüfbereich beobachten.
+- **Vorschlag:** Das in der README genannte Erfolgskriterium von 8/10 Testfahrten über je 60 Sekunden wird nicht auf Stufe 1 übertragen. Es beschreibt das spätere Ergebnis des Trainings und setzt Funktionen voraus, die ausdrücklich nicht zu Stufe 1 gehören.
+- **Vorschlag:** Straßenverlassen sollte zunächst keine automatisch angenommene Folge wie Bremsen, Zurücksetzen oder Fahrtabbruch auslösen. Begründung: Die README fordert nur Erkennung; eine weitere Reaktion wäre eine zusätzliche Produktentscheidung.
+- **Vorschlag:** Keine der späteren Funktionen Verkehr, Sensorik, neuronales Netz, Training oder Netzspeicherung wird für manuelles Fahren als erforderlich angenommen.
+
+### Offene Punkte
+
+- Der Entwurf ist nicht freigegeben und darf nicht als alleinige Umsetzungs- oder QA-Grundlage verwendet werden.
+- Die offenen Produktentscheidungen D1 bis D14 stehen in Abschnitt 11 von `specs/product-stufe-1-entwurf.md`. D1 bis D6 sind für eine vollständige Konkretisierung und Abnahme besonders blockierend.
+- Die Schnittstellenspezifikationen für Simulation, Straße, Fahrzeug und UI müssen die in Abschnitt 8 benannten Zustände, Befehle, Einheiten, Grenzfälle und Anzeigeverhalten konkretisieren.
+- `specs/product.md` ist leer, obwohl die README dort Querschnittsregeln zu Determinismus, Seed und Einheiten verortet. Diese Datei wurde nicht geändert. Ob und in welcher Weise solche Querschnittsregeln bereits für Stufe 1 benötigt werden, muss der Projektinhaber klären.
+- Die README führt `specs/traffic.md` in der Freigabetabelle, der Dateiinhalt war unter dem Pfad nicht abrufbar. Verkehr ist ausdrücklich nicht Teil von Stufe 1; der Befund ist dennoch als Repository-Lücke dokumentiert.
+- Die README listet `reports/ui-berichte.md` und `reports/qa-berichte.md`; beide Dateien waren auf `main` nicht vorhanden. Es lagen daher keine entsprechenden Berichte als Grundlage vor.
+- Die Sitzung enthält keine Implementierung und keine QA-Testausführung. Das ist auftragsgemäß; die Abnahmekriterien sind Prüfvorschläge für die spätere Spezifikationsfreigabe, keine behaupteten Testergebnisse.
+- Nächster Schritt: Projektinhaber prüft den Entwurf und entscheidet die offenen Punkte; anschließend werden die betroffenen Schnittstellenspezifikationen vom Projektinhaber konkretisiert und freigegeben.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – `specs/ui.md`:** Welche konkreten Tasten steuern Vorwärtsfahrt, Rückwärtsfahrt, Bremsen und Links-/Rechtslenken?
+2. **Blockierend – `specs/ui.md` / `specs/car.md`:** Wie werden Tastendruck, Loslassen, gleichzeitige Eingaben und Fokusverlust behandelt?
+3. **Blockierend – `specs/car.md`:** Welche Fahrphysikwerte und Grenzwerte gelten für Beschleunigung, Höchstgeschwindigkeit, Bremsen und Lenkung?
+4. **Blockierend – `specs/road.md` / `specs/car.md`:** Welche geometrische Grenze definiert das Verlassen der Straße?
+5. **Blockierend – `specs/simulation.md`:** Wird Straßenverlassen als Zustand oder Ereignis gemeldet, und wann wird es zurückgesetzt?
+6. **Blockierend – `specs/ui.md`:** Wie wird das erkannte Straßenverlassen im Browser sichtbar?
+7. **Zu klären – `specs/simulation.md` / `specs/ui.md`:** Läuft die Fahrt nach der Erkennung weiter, oder ist eine Reaktion vorgesehen?
+8. **Zu klären – `specs/ui.md`:** Wie startet, pausiert und/oder startet der Nutzer eine Fahrt neu?
+9. **Zu klären – `specs/road.md`:** Ist die Straße in Stufe 1 ausschließlich gerade oder sind Kurven vorgesehen?
+10. **Zu klären – `specs/road.md`:** Welche Mindestdauer oder Mindeststrecke soll QA für die Endlosigkeitsprüfung verwenden?
+11. **Zu klären – `specs/ui.md`:** Welche Browser, Bildschirmgrößen und Eingabegeräte werden unterstützt?
+12. **Zu klären – `specs/ui.md`:** Ist eine Geschwindigkeits- oder Richtungsanzeige erforderlich?
+13. **Zu klären – `specs/car.md`:** Kann das Fahrzeug im Stand lenken, und wie wirkt Lenkung bei Rückwärtsfahrt?
+14. **Zu klären – `specs/ui.md`:** Welche sichere Reaktion erfolgt bei Fokusverlust, wenn eine Taste gehalten wurde?
+
+### Änderungsbedarf an bestehenden Dateien
+
+- **Vorschlag an den Projektinhaber:** `specs/simulation.md` um Befehle und Zustandsfelder für die manuelle Steuerung sowie die Erkennung des Straßenverlassens ergänzen.
+- **Vorschlag an den Projektinhaber:** `specs/road.md` um Spurgeometrie, Fahrbahnrand und prüfbare Endlosigkeitsdefinition ergänzen.
+- **Vorschlag an den Projektinhaber:** `specs/car.md` um Fahrzeuggeometrie, Fahrphysik und Lenk-/Bremsgrenzfälle ergänzen.
+- **Vorschlag an den Projektinhaber:** `specs/ui.md` mit Tastaturbelegung, Eingabeverhalten, Browserdarstellung und Anzeige des Straßenverlassens ausarbeiten.
+- **Vorschlag an den Projektinhaber:** Prüfen, ob `specs/product.md` Querschnittsregeln für Einheiten und Zeitangaben für Stufe 1 enthalten soll. Die Datei wurde nicht verändert.
+- **Vorschlag an den Projektinhaber:** README-Pfad-/Bestandsangaben für `specs/traffic.md`, `reports/ui-berichte.md` und `reports/qa-berichte.md` prüfen. Diese Dateien wurden nicht erstellt oder verändert.
+
+### Testergebnisse
+
+Keine Tests ausgeführt. Der Auftrag umfasst die Ausarbeitung eines Produktentwurfs, keine Implementierung und keine eigene Testerhebung. Es wurden nur Repository-Dateien und Branchstände gelesen und verglichen. Die Abnahmekriterien in der Spezifikation sind vorgeschlagene spätere Prüfungen, keine ausgeführten Tests.
+
+### Selbstprüfung
+
+- Arbeitsauftrag und Definition of Session Done im Bericht dokumentiert: erfüllt.
+- Verbindliche Grundlagen ausschließlich von `main` gelesen: erfüllt.
+- `main` in den PM-Branch übernommen: Branchvergleich zeigte zu Sitzungsbeginn identische Stände; kein Merge erforderlich.
+- Neue Spezifikation im Status Entwurf und ausdrücklich nicht freigegeben: erfüllt.
+- Keine bestehende Spezifikationsdatei, README, Entscheidungsdatei oder Rollenanweisung geändert: erfüllt.
+- Fremde Rollenanweisungen nur aufgrund der ausdrücklichen Erlaubnis im Arbeitsauftrag gelesen: erfüllt.
+- Produktentscheidungen nicht getroffen; Vorschläge und offene Fragen getrennt: erfüllt.
+- Keine Implementierung und keine eigenen Tests durchgeführt: auftragsgemäß.
+- Bericht vollständig in Format A geführt; alle Abschnitte ausgefüllt: erfüllt.
+- Pull Request: wird nach Erstellung der beiden Änderungen eröffnet; Merge und Freigabe bleiben dem Projektinhaber vorbehalten.
+
+
+## 2026-12-30_17-52_product-manager_produktspezifikation-stufe-2
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+„Arbeitsauftrag: Produktspezifikation für Ausbaustufe 2 erstellen“. Adressat: Product Manager. Projekt: DriveSim / SSM. Branch: \`agent/product-manager\`. Neue Datei: \`specs/product-stufe-2-entwurf.md\`; fortzuschreiben: \`reports/product-manager-berichte.md\`. Grundlage ist \`specs/product-stufe-1-entwurf.md\`; diese bestehende Datei und alle anderen bestehenden Spezifikationen, README, Entscheidungsdatei, Rollenanweisungen sowie Berichte anderer Agenten bleiben unverändert. D1–D14 und weitere ausdrücklich getroffene Produktinhaberentscheidungen sind verbindlich. Neue Stage-2-Anforderungen sind aus bisherigen Gesprächen und Entscheidungen abzuleiten; nicht belegte Anforderungen bleiben offen. Abnahmekriterien, offene Entscheidungen, Konsistenzprüfung, Bericht und aktualisierter PR sind Teil der Definition of Session Done.
+
+### Erledigt
+
+- Den vollständigen Arbeitsauftrag aus der vom Projektinhaber angehängten Textdatei gelesen.
+- README, eigene Rollenanweisung, Simulations-Agent-, UI-Agent- und QA-Agent-Rollenanweisungen auf \`main\` geprüft, soweit der Arbeitsauftrag die Konsistenzprüfung deckt.
+- Die bestehende Datei \`specs/product-stufe-1-entwurf.md\` ausschließlich gelesen. Sie wurde nicht verändert.
+- \`docs/decisions.md\`, \`docs/architecture.md\` und \`specs/product.md\` auf \`main\` geprüft; sie sind leer.
+- Repository-Befund geprüft: \`specs/traffic.md\` steht in der README-Freigabetabelle als Entwurf, war auf \`main\` aber unter dem genannten Pfad nicht abrufbar. \`reports/simulation-berichte.md\` ist leer; \`reports/ui-berichte.md\` und \`reports/qa-berichte.md\` waren auf \`main\` nicht vorhanden.
+- Den Branchvergleich durchgeführt: \`agent/product-manager\` liegt 4 Commits vor und 0 Commits hinter \`main\`; der gemeinsame Ausgangspunkt ist der aktuelle \`main\`-Stand. Es war kein zusätzlicher Merge erforderlich.
+- PR #1 geprüft: offen, nicht gemergt, Basis \`main\`, Head \`agent/product-manager\`.
+- Neue Datei \`specs/product-stufe-2-entwurf.md\` als ausdrücklich nicht freigegebenen Entwurf erstellt.
+- Die Grundlagen der Ausbaustufe 1 und D1–D14 in die neuen Anforderungsabschnitte übernommen: Tastaturbelegung, Eingabekombinationen, Fahrphysik, Fahrzeug-/Straßengeometrie, \`offRoad\`, 2-Meter-Abbruch, Darstellung, Verhalten nach Straßenverlassen, Start/Pause/Fortsetzen/Neustart, gerade endlose Straße, Fünf-Minuten-Regressionstests, Browser-/Auflösungs-/Sprach-/Eingabeunterstützung, Geschwindigkeits-/Richtungsanzeige, Lenkverhalten und Fokusverlust.
+- Die Stage-2-Muss-Anforderungen auf die in der README genannten Punkte begrenzt: weitere Fahrzeuge/Verkehr, Unfallerkennung und gleicher Seed erzeugt denselben Verkehr.
+- Die Abnahmekriterien in Produkt-Sollverhalten und konkrete QA-Prüfschritte getrennt.
+- Offene Stage-2-Entscheidungen zu Verkehrsteilnehmern, Dichte, Erzeugung/Entfernung, Fahrtrichtung, Bewegungsregeln, Kollisionspartnern, Kollisionsdefinition, Unfallfolgen, UI-Darstellung, Seed-Bereitstellung, Regressionstests und Fahrbahnverlassen dokumentiert.
+- Die geometrische Unklarheit der 2-Meter-Grenze für gedrehte Fahrzeugrechtecke ausdrücklich offengehalten; keine Messmethode wurde eigenmächtig festgelegt.
+- Die bestehenden Berichtseinträge nicht verändert; dieser Sitzungsbericht wird als neuer Eintrag angehängt.
+
+### Besprochen und entschieden
+
+- **Entscheidung des Projektinhabers – D1 bis D14:** Die im bisherigen Arbeitsverlauf getroffenen Entscheidungen für Ausbaustufe 1 gelten als verbindliche Grundlage und wurden in der neuen Stage-2-Spezifikation fortgeführt.
+- **Keine zusätzliche Stage-2-Produktentscheidung gefunden:** In den verfügbaren bisherigen Gesprächen wurden keine weiteren ausdrücklichen Festlegungen zu Verkehrsdichte, Verkehrsverhalten, Fahrzeugtypen, Kollisionsdefinition oder Kollisionsfolgen gefunden. Diese Punkte wurden nicht durch den Product Manager entschieden.
+
+### Annahmen und Vorschläge
+
+- **Produktvorschlag:** Die UI soll die von der Simulation gelieferten Verkehrsteilnehmer und Kollisionsinformationen sichtbar darstellen, damit der Projektinhaber die in der README geforderte Browserprüfung durchführen kann. Konkrete Darstellung und Kennzeichnung bleiben offen.
+- **Abgrenzung:** „Gleicher Seed erzeugt denselben Verkehr“ wird auf gleiche Seeds und gleiche Ausgangsbedingungen bezogen. Es wird nicht gefordert, dass unterschiedliche Seeds zwingend unterschiedliche Verkehrsszenarien erzeugen.
+- **Keine Kollisionsfolge angenommen:** Aus der Erkennung eines Zusammenstoßes wird keine automatische Pause, Bremsung, Beendigung oder Neustartreaktion abgeleitet.
+- **Keine zusätzlichen Verkehrseigenschaften angenommen:** Anzahl, Dichte, Richtung, Geschwindigkeit, Spurwechsel, Spawn-Abstände und Fahrzeugtypen bleiben Projektinhaberentscheidungen.
+
+### Offene Punkte
+
+- Die neue Stage-2-Spezifikation ist ein Entwurf und nicht freigegeben. Sie darf nicht als alleinige Implementierungsgrundlage verwendet werden.
+- Die Stage-1-Datei bleibt in ihrem bisherigen, nicht konsolidierten Stand unverändert. D1–D14 sind im neuen Stage-2-Entwurf als fortgeltende Projektinhaberentscheidungen wiedergegeben; der Stage-1-Entwurf selbst enthält weiterhin frühere offene Formulierungen.
+- Die 2-Meter-Grenze ist noch nicht geometrisch vollständig messbar definiert. Für gedrehte Rechtecke fehlt die genaue Abstandsmessregel (Rückfrage O2-001).
+- Stage-2-Verkehr und Kollisionen sind in der README nur auf Ergebnisebene festgelegt. Für eine vollständige technische Konkretisierung fehlen die in Abschnitt 12 der neuen Spezifikation nummerierten Projektinhaberentscheidungen O2-002 bis O2-012.
+- \`specs/traffic.md\` ist als Repository-Befund in README aufgeführt, konnte aber auf \`main\` nicht abgerufen werden. Die Datei wurde nicht erstellt oder verändert.
+- Der Product Manager hat keine Tests ausgeführt; die QA-Schritte sind geplante, aus Anforderungen abgeleitete Prüfungen.
+- Nächster Schritt: Projektinhaber beantwortet die offenen Fragen und prüft den Entwurf. Danach können die betroffenen Schnittstellenspezifikationen vom Projektinhaber ergänzt und freigegeben werden.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O2-001 – \`specs/road.md\`, \`specs/car.md\`, \`specs/simulation.md\`:** Soll die 2-Meter-Entfernung bei einem gedrehten Fahrzeug als senkrechter/kürzester Abstand zur jeweiligen äußeren Fahrbahngrenze gemessen werden, wobei das Maximum über alle außerhalb liegenden Punkte des Fahrzeugrechtecks maßgeblich ist?
+2. **Blockierend – O2-002 bis O2-005 – \`specs/traffic.md\`:** Welche Verkehrsteilnehmer, Verkehrsdichte, Erzeugungs-/Entfernungs-/Abstandsregeln, Fahrtrichtungen und Bewegungsregeln sollen gelten?
+3. **Blockierend – O2-006 bis O2-008 – \`specs/car.md\`, \`specs/traffic.md\`, \`specs/simulation.md\`:** Welche Fahrzeugpaarungen werden auf Kollision geprüft, was gilt geometrisch als Zusammenstoß und welche Folge hat eine erkannte Kollision?
+4. **Zu klären – O2-009 bis O2-010 – \`specs/ui.md\`, \`specs/traffic.md\`:** Wie werden Verkehr/Kollisionen dargestellt und wie wird ein Seed für einen reproduzierbaren Lauf bereitgestellt?
+5. **Zu klären – O2-011 bis O2-012 – \`specs/traffic.md\`, \`specs/simulation.md\`:** Wie können die Stage-1-Endlosigkeitstests im Verkehrsbetrieb isoliert werden, und wie ist das Verlassen der Fahrbahn durch Verkehrsteilnehmer zu behandeln?
+
+### Änderungsbedarf an bestehenden Dateien
+
+- **Vorschlag an den Projektinhaber:** \`specs/traffic.md\` anlegen beziehungsweise den README-Befund korrigieren; die konkrete Zuständigkeit und Schreibfreigabe verbleibt beim Projektinhaber.
+- **Vorschlag an den Projektinhaber:** \`specs/car.md\` um die Produktentscheidung zur Kollisionsgeometrie und den zu erfassenden Fahrzeugpaarungen konkretisieren.
+- **Vorschlag an den Projektinhaber:** \`specs/simulation.md\` um die fachlich festgelegten Verkehrszustände, Kollisionsinformationen und Zustandsübergänge ergänzen.
+- **Vorschlag an den Projektinhaber:** \`specs/ui.md\` um die Darstellung der Verkehrsteilnehmer und Kollisionsinformationen ergänzen.
+- **Vorschlag an den Projektinhaber:** Die geometrische Messregel der 2-Meter-Grenze in den zuständigen Spezifikationen eindeutig festlegen.
+- Es wurden keine bestehenden Dateien verändert.
+
+### Testergebnisse
+
+Keine Tests ausgeführt. Der Auftrag betrifft die Produktspezifikation und die Dokumentation. Der Branchvergleich und die Leseprüfungen des Repository-Standes sind keine Produkt- oder QA-Tests. Die QA-Prüfschritte in \`specs/product-stufe-2-entwurf.md\` sind Vorschläge für die spätere unabhängige Prüfung und keine behaupteten Testergebnisse.
+
+### Selbstprüfung
+
+- Vollständiger Arbeitsauftrag dokumentiert: erfüllt.
+- Verbindliche Grundlagen von \`main\` gelesen; eigene Entwurfsgrundlage aus dem PM-Branch gelesen: erfüllt.
+- Neue Spezifikationsdatei im erlaubten Schreibbereich erstellt und als Entwurf gekennzeichnet: erfüllt.
+- \`specs/product-stufe-1-entwurf.md\` und alle anderen bestehenden Spezifikationen unverändert gelassen: erfüllt.
+- D1–D14 übernommen, ohne sie abzuschwächen oder zu ersetzen: erfüllt.
+- Stage-2-Umfang auf Verkehr, weitere Fahrzeuge, Unfallerkennung und Seed-Reproduzierbarkeit begrenzt: erfüllt.
+- Keine zusätzlichen Stage-2-Produktentscheidungen erfunden: erfüllt.
+- Offene Punkte und geometrische Unklarheit ausdrücklich dokumentiert: erfüllt.
+- Abnahmekriterien den Produktanforderungen zugeordnet und QA-Prüfschritte separat aufgeführt: erfüllt; einzelne Prüfungen bleiben wegen fehlender Entscheidungen ausdrücklich bedingt oder nicht ausführbar.
+- README- und Rollenkompatibilität geprüft: erfüllt. Die Rollenprüfung ist eine Konsistenzprüfung, keine Umsetzungsfreigabe.
+- Nur die neue Spezifikationsdatei und die eigene Berichtsdatei geändert: erfüllt.
+- Keine Implementierung, keine Freigabe und kein Merge durchgeführt: erfüllt.
+- PR #1 wird mit der neuen Stage-2-Datei und dem aktualisierten Bericht zur Prüfung vorgelegt; Merge und Freigabe bleiben dem Projektinhaber vorbehalten.
+
+
+## 2026-12-30_18-08_product-manager_konsolidierung-stufe-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+„Arbeitsauftrag: Produktspezifikation für Ausbaustufe 1 überarbeiten und neu erstellen“. Der vollständige Auftrag wurde aus der vom Projektinhaber angehängten Textdatei gelesen. Adressat: Product Manager; Projekt: DriveSim / SSM; Branch: `agent/product-manager`. Neue Zieldatei: `specs/product-stufe-1-entwurf2.md`; fortzuschreiben: `reports/product-manager-berichte.md`. Die Ausgangsfassung `specs/product-stufe-1-entwurf.md` bleibt unverändert. D1–D14 sind verbindlich. Die neue Datei bleibt Entwurf und ist nicht freigegeben. Weitere bestehende Dateien bleiben unverändert. Der Auftrag verlangt die Konsolidierung, die Prüfung der geometrischen 2-Meter-Regel, überarbeitete Abnahmekriterien, aktualisierte offene Punkte, Konsistenzprüfung mit README und den benannten Rollen sowie die Aktualisierung des bestehenden PR.
+
+### Erledigt
+
+- Den vollständigen angehängten Arbeitsauftrag gelesen.
+- README auf `main`, die Product-Manager-Rollenanweisung, die Rollen des Simulations-Agenten, UI-Agenten und QA-Agenten sowie die relevanten Spezifikationen und Dokumentationsdateien geprüft.
+- Die Ausgangsdatei `specs/product-stufe-1-entwurf.md` vollständig als Grundlage gelesen. Die Datei wurde nicht verändert.
+- `specs/product-stufe-1-entwurf2.md` neu erstellt und als **ENTWURF – NICHT FREIGEGEBEN** gekennzeichnet.
+- D1–D14 in die fachlich passenden Abschnitte integriert: Umfang/Muss-Anforderungen, Nutzerinteraktionen, Straßen- und Fahrzeugverhalten, Fahrphysik, Straßenverlassen, 2-Meter-Abbruch, Statusdarstellung, Steuerungszustände, Browser-/UI-Anforderungen und Abnahmekriterien.
+- Den Entscheidungsnachweis in Abschnitt 12 auf eine Rückverfolgbarkeitstabelle beschränkt. Die verbindlichen Anforderungen stehen in den jeweiligen Anforderungsabschnitten und werden nicht durch die Tabelle ersetzt.
+- Abschnitt 9 neu gegliedert: zuerst Produktanforderungen mit beobachtbarem Sollverhalten, danach davon abgeleitete konkrete QA-Prüfschritte mit Anforderungsbezug.
+- Die früheren offenen Fragen D1–D14 aus dem offenen Entscheidungsbestand entfernt. Als offene Produktentscheidung verbleibt die geometrische Präzisierung der 2-Meter-Abstandsmessung für gedrehte Fahrzeugrechtecke.
+- Technische Konkretisierungen, die keine neue Produktentscheidung darstellen, gesondert benannt: Fahrzeug-/Straßenabmessungen, Fahrphysikformeln, Lenkfunktion, Zustandsübergänge, Schnittstellenfelder, Fokusbehandlung und erforderliche Mess-/Toleranzfestlegungen.
+- Die 2-Meter-Geometrie nicht eigenmächtig präzisiert. Die konkrete Unklarheit und die betroffenen Spezifikationen stehen in Abschnitt 5.6 und 11.1.
+- Die Berichtsdatei um diesen neuen Eintrag ergänzt. Die beiden vorherigen Berichtseinträge wurden nicht rückwirkend geändert.
+- Keine Produktimplementierung und keine QA-Tests ausgeführt.
+
+### Besprochen und entschieden
+
+- **Entscheidung des Projektinhabers – D1 bis D14:** Alle zuvor im Gespräch getroffenen Festlegungen sind als verbindliche Vorgaben in die neue Stage-1-Entwurfsfassung übernommen. Sie wurden nicht verändert oder abgeschwächt.
+- **Entscheidung des Projektinhabers – Zielpfad:** Die angehängte korrigierte Auftragsfassung verlangt ausdrücklich die neue Datei `specs/product-stufe-1-entwurf2.md`; die ursprüngliche Stage-1-Datei bleibt unverändert.
+- **Keine neue Produktentscheidung:** Für die mathematische Definition der 2-Meter-Abstandsmessung bei gedrehtem Fahrzeugrechteck liegt keine zusätzliche Entscheidung vor. Der Product Manager hat keine Variante ausgewählt.
+
+### Annahmen und Vorschläge
+
+- **Konsolidierungsentscheidung zur Dokumentstruktur:** D1–D14 werden in den Anforderungsabschnitten geführt. Abschnitt 12 dient nur als Index zur Rückverfolgbarkeit und enthält keine konkurrierenden Anforderungen.
+- **Vorschlag:** Die geometrische Rückfrage O1-001 sollte vor einer vollständigen technischen Spezifikation der Fahrbahnüberschreitung beantwortet werden, weil Simulation und QA sonst die 2-Meter-Grenze unterschiedlich interpretieren könnten.
+- **Keine zusätzlichen Produktwerte:** Es wurden keine Fahrzeugabmessungen, Spurbreiten, numerischen Toleranzen oder mathematischen Fahr-/Lenkformeln erfunden.
+- **Abgrenzung:** Die fünfminütigen Vorwärts- und Rückwärtsprüfungen sind die vom Projektinhaber festgelegten QA-Mindesttests; sie werden nicht als mathematischer Beweis einer unendlichen Straße bezeichnet.
+
+### Offene Punkte
+
+- **O1-001 – Geometrie der 2-Meter-Grenze:** Bei gedrehtem Fahrzeugrechteck ist nicht festgelegt, welche mathematische Distanz zwischen einem außerhalb liegenden Punkt und der äußeren Fahrbahngrenze maßgeblich ist. Ebenso ist die Aggregation über mehrere außerhalb liegende Punkte und gegebenenfalls beide Fahrbahngrenzen nicht abschließend definiert. Der Grenztest QA-20 bleibt bis zur Entscheidung nicht vollständig ausführbar.
+- **Technische Konkretisierung:** Die zuständigen Schnittstellenspezifikationen müssen die in Abschnitt 11.2 genannten technischen Details festlegen, ohne D1–D14 fachlich zu verändern.
+- Die neue Spezifikation ist weiterhin ein Entwurf und nicht freigegeben. Sie darf nicht als alleinige Grundlage für Implementierung oder QA verwendet werden.
+- Der Product Manager hat keine Tests ausgeführt. QA-Prüfschritte sind vorgeschlagene Testableitungen, keine Testergebnisse.
+- Der bestehende PR #1 ist offen und nicht gemergt. Sein aktuell gespeicherter Titel und Beschreibungstext beziehen sich laut zuletzt abgerufenem PR-Metadatum noch auf Ausbaustufe 2 und müssen auf den tatsächlichen Inhalt dieser PR aktualisiert werden.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie genau ist bei einem gedrehten Fahrzeugrechteck die größte Entfernung zwischen äußerer Fahrbahngrenze und äußerstem Fahrzeugpunkt zu messen? Soll der Abstand als kürzester senkrechter Abstand zur jeweiligen äußeren Grenzlinie bestimmt werden, oder gilt eine andere Distanzdefinition? Wie wird das Maximum über alle außerhalb liegenden Punkte und gegebenenfalls beide Fahrbahngrenzen gebildet? Der Product Manager trifft diese Entscheidung nicht.
+2. **Zu klären – `specs/car.md`, `specs/road.md`:** Welche konkreten Fahrzeugabmessungen sowie Straßen- und Spurbreiten sollen in den technischen Spezifikationen gelten? D4 legt Rechteckmodell und Grenzen fest, aber keine Maße.
+3. **Zu klären – `specs/car.md`:** Welche mathematische Lenkfunktion setzt die beschlossene geschwindigkeitsrelative Lenkempfindlichkeit um? Die Produktregel ist beschlossen; die Formel ist technische Konkretisierung.
+4. **Zu klären – `specs/simulation.md`, `specs/ui.md`:** Welche konkreten Zustandsnamen und Schnittstellenfelder repräsentieren Bereitschaft, Lauf, reguläre Pause, Abbruchhalt, Neustart, Geschwindigkeit, Ausrichtung, Fahrtrichtung und `offRoad`? Die technische Ausgestaltung muss die beschlossenen Zustandsunterschiede erhalten.
+
+### Änderungsbedarf an bestehenden Dateien
+
+- **Vorschlag an den Projektinhaber:** Die geometrische Messregel O1-001 in `specs/road.md`, `specs/car.md` und/oder `specs/simulation.md` nach Entscheidung eindeutig festhalten.
+- **Vorschlag an den Projektinhaber:** Fahrzeug- und Straßenabmessungen in `specs/car.md` und `specs/road.md` festlegen.
+- **Vorschlag an den Projektinhaber:** Fahrphysik, Lenkfunktion und erforderliche numerische Prüfverfahren in `specs/car.md` konkretisieren.
+- **Vorschlag an den Projektinhaber:** Simulationszustände, Zustandsübergänge und UI-Schnittstellenwerte in `specs/simulation.md` und `specs/ui.md` definieren.
+- Es wurden keine dieser bestehenden Dateien verändert.
+
+### Testergebnisse
+
+Keine Produkt- oder QA-Tests ausgeführt. Die Tätigkeit umfasste Spezifikationskonsolidierung und Repository-Konsistenzprüfung. Die QA-Schritte in Abschnitt 9.2 sind abgeleitete Prüfschritte und keine ausgeführten Tests. Der 2-Meter-Grenztest ist wegen O1-001 noch nicht vollständig spezifiziert.
+
+### Selbstprüfung
+
+- Vollständiger Arbeitsauftrag und Definition of Session Done berücksichtigt: erfüllt.
+- Neue Datei `specs/product-stufe-1-entwurf2.md` erstellt und als nicht freigegeben gekennzeichnet: erfüllt.
+- Ausgangsfassung `specs/product-stufe-1-entwurf.md` unverändert: erfüllt.
+- D1–D14 in passende Anforderungen integriert und im Entscheidungsindex rückverfolgbar gemacht: erfüllt.
+- Erledigte Entscheidungen nicht mehr als offene Fragen geführt: erfüllt.
+- Geometrische 2-Meter-Unklarheit konkret benannt und nicht eigenmächtig entschieden: erfüllt.
+- Produkt-Sollverhalten und QA-Prüfschritte getrennt sowie mit Anforderungsbezug versehen: erfüllt.
+- Keine zusätzlichen Produktwerte, Toleranzen oder Messverfahren eingeführt: erfüllt.
+- README- und Rollen-Konsistenz geprüft: erfüllt. Der Entwurf ist ausdrücklich nicht freigegeben; die Agenten dürfen ihn nicht als alleinige Implementierungsgrundlage verwenden.
+- Nur die neue Spezifikationsdatei und die eigene Berichtsdatei geändert: erfüllt.
+- Keine Implementierung, Freigabe oder Merge durchgeführt: erfüllt.
+- PR #1 muss noch auf den tatsächlichen Inhalt dieser PR ausgerichtet werden; der Projektinhaber bleibt für Prüfung, Übernahme und Freigabe zuständig.
+
+
+## 2026-12-31_15-02_product-manager_ergaenzung-stufe-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf.md`; Ausgangsspezifikation `specs/product-stufe-1-entwurf2.md` (Entwurf ohne Versionsnummer, Stand Commit `f485c49`, unverändert); Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Hier zuerst deinen Teilauftrag. Nachdem du den erledigt hast, erstellst du einen Entwurf für den Simulations-Agenten. Versuche nicht beides gleichzeitig zu erledigen. Konzentriere dich zuerst auf den Teilauftrag und dann den Entwurf für den Simulations-Agenten.
+>
+> Teilauftrag: Produktspezifikation Ausbaustufe 1 ergänzen
+> Adressat: Product Manager
+> Projekt: DriveSim / SSM
+> Branch: `agent/product-manager`
+> 1. Ausgangslage und Ziel
+> Die Datei `specs/product-stufe-1-entwurf2.md` enthält bereits den aktuellen Entwurf der Produktspezifikation für Ausbaustufe 1.
+> Im Rahmen der anschließenden fachlichen Prüfung hat der Product Manager sechs noch nicht ausreichend definierte Punkte identifiziert. Diese wurden inzwischen mit dem Projektinhaber besprochen und verbindlich entschieden.
+> Deine Aufgabe ist es, diese Entscheidungen in einer neuen Ergänzungsdatei nachvollziehbar und spezifikationsgerecht zu dokumentieren.
+> Die bestehende Datei `specs/product-stufe-1-entwurf2.md` darf nicht verändert werden.
+> 2. Zieldatei
+> Erstelle ausschließlich folgende neue Spezifikationsdatei:
+> `specs/product-stufe-1-ergaenzung-entwurf.md`
+> Die Datei soll als eigenständiger Ergänzungsentwurf zur folgenden bestehenden Spezifikation dienen:
+> `specs/product-stufe-1-entwurf2.md`
+> Sie muss die sechs Entscheidungen eindeutig beschreiben und auf die entsprechenden Themen der Ausgangsspezifikation Bezug nehmen, soweit dies möglich ist.
+> 3. Verbindliche Produktentscheidungen
+> D15 – Ausrollen ohne Gas
+> Für Ausbaustufe 1 wird keine motorspezifische Simulation eines Benzin-, Diesel- oder Elektroantriebs eingeführt.
+> Stattdessen gilt ein vereinfachtes, antriebsunabhängiges Modell:
+>
+> * Gibt der Nutzer kein Gas, verliert das Fahrzeug durch einen festgelegten Fahrwiderstand allmählich an Geschwindigkeit.
+> * Das Fahrzeug kommt dadurch auch ohne Betätigung der Bremse irgendwann zum Stillstand.
+> * Ein konkretes Motorverhalten oder eine Unterscheidung zwischen Antriebsarten wird nicht simuliert.
+>
+> Die konkrete technische Umsetzung und der Zahlenwert des Fahrwiderstands sind im Rahmen der Spezifikation nachvollziehbar festzulegen, sofern sie dort bereits benötigt werden. Keine unbegründeten zusätzlichen Produktannahmen treffen.
+> D16 – Richtungswechsel
+> Wird während der Rückwärtsfahrt Vorwärts betätigt oder während der Vorwärtsfahrt Rückwärts, gilt:
+>
+> 1. Das Fahrzeug bremst zunächst mit einer Verzögerung von 9 m/s² bis zum Stillstand.
+> 2. Erst nachdem das Fahrzeug zum Stillstand gekommen ist, beginnt die Beschleunigung in die gewünschte Richtung.
+> 3. Die Beschleunigung beträgt dabei 5 m/s².
+>
+> Ein unmittelbarer Wechsel der Fahrtrichtung ohne vorheriges Abbremsen ist nicht vorgesehen.
+> D17 – Neustart der Simulation
+> Bei einem Neustart gelten folgende Regeln:
+>
+> * Das Fahrzeug wird auf seine ursprüngliche Startposition zurückgesetzt.
+> * Es wird auf der ursprünglichen Startspur platziert.
+> * Die Simulation wechselt anschließend in den Bereitschaftszustand.
+> * Die Simulation beginnt erst nach einer erneuten Betätigung von „Start“.
+>
+> Ein Neustart führt somit nicht automatisch zum erneuten Start der Simulation.
+> D18 – Fahrzeug vollständig oder teilweise außerhalb der Fahrbahn
+> Die rote Fahrzeugmarkierung gilt sowohl bei einem teilweisen als auch bei einem vollständigen Verlassen der Fahrbahn.
+>
+> * Sobald sich das Fahrzeug teilweise außerhalb der Fahrbahn befindet, wird es rot markiert.
+> * Die rote Markierung bleibt auch bestehen, wenn das Fahrzeug vollständig neben der Fahrbahn steht.
+> * Sie verschwindet erst wieder, wenn sich das Fahrzeug vollständig auf der Fahrbahn befindet.
+>
+> Diese Regel gilt unabhängig davon, ob das Fahrzeug die Fahrbahn seitlich oder an einer anderen Begrenzung verlässt.
+> D19 – Fokusverlust und Simulationszustand
+> Das Verhalten bei Fokusverlust richtet sich nach dem aktuellen Zustand der Simulation:
+> Bereitschaftszustand:
+>
+> * Die Simulation bleibt im Bereitschaftszustand.
+> * Es erfolgt kein automatischer Start oder Zustandswechsel.
+>
+> Laufende Simulation:
+>
+> * Die Simulation wird automatisch pausiert.
+> * Aktive Eingaben werden zurückgesetzt.
+>
+> Abgebrochene Simulation:
+>
+> * Der Abbruchzustand bleibt bestehen.
+> * Ein Fokusverlust darf den Abbruchzustand nicht in einen gewöhnlichen, fortsetzbaren Pausenzustand umwandeln.
+>
+> Ein abgebrochener Simulationslauf ist somit nicht durch die normale Pausenfunktion fortsetzbar.
+> D20 – Geschwindigkeitsabhängige Lenkung
+> Die Lenkstärke ist abhängig von der aktuellen Geschwindigkeit und dem jeweiligen Höchsttempo des Fahrzeugs.
+> Es gilt folgende Charakteristik:
+>
+> * Bei sehr niedrigem Tempo ist die Lenkreaktion schwach.
+> * Mit zunehmender Geschwindigkeit nimmt die Lenkstärke zunächst zu.
+> * Bei etwa 40 % des jeweiligen Höchsttempos erreicht die Lenkung ihre maximale Stärke.
+> * Bei weiterer Geschwindigkeitszunahme nimmt die Lenkstärke wieder ab.
+> * Bei Annäherung an das jeweilige Höchsttempo ist die Lenkung deutlich gedämpft.
+>
+> Die Regel gilt sowohl für Vorwärts- als auch für Rückwärtsfahrt.
+> Die Geschwindigkeitsabhängigkeit muss sich auf das jeweilige Höchsttempo der Fahrtrichtung beziehen. Bei einem Rückwärts-Höchsttempo von 18 km/h liegt das Lenkmaximum beispielsweise bei etwa 7,2 km/h.
+> Die konkrete mathematische Umsetzung darf der Product Manager als Vorschlag ausarbeiten. Sie muss die beschriebene Charakteristik erfüllen und darf keine abweichende Lenkcharakteristik festlegen.
+> 4. Anforderungen an die Ergänzungsdatei
+> Die neue Datei muss:
+>
+> * alle sechs Entscheidungen vollständig und eindeutig dokumentieren;
+> * die Entscheidungen als Vorgaben des Projektinhabers kennzeichnen;
+> * zwischen verbindlichen Produktentscheidungen und noch offenen technischen Umsetzungsdetails unterscheiden;
+> * widerspruchsfrei zur bestehenden Spezifikation sein;
+> * bei Bedarf auf betroffene Abschnitte der Ausgangsspezifikation verweisen;
+> * keine zusätzlichen, nicht genehmigten Produktentscheidungen einführen.
+>
+> Die Ergänzung darf keine bestehende Entscheidung eigenständig umdeuten oder ersetzen.
+> Sollte eine Entscheidung mit dem Inhalt der bestehenden Spezifikation kollidieren, ist der Konflikt ausdrücklich zu dokumentieren und dem Projektinhaber zur Klärung vorzulegen.
+> 5. Einschränkungen
+>
+> * `specs/product-stufe-1-entwurf2.md` darf nicht verändert werden.
+> * Die README darf nicht verändert werden.
+> * Rollenanweisungen dürfen nicht verändert werden.
+> * Keine Änderungen an Implementierung oder Simulationscode.
+> * Keine Änderungen an anderen Spezifikationsdateien.
+> * Keine eigenständige Freigabe oder Konsolidierung der Ergänzung in die Ausgangsspezifikation.
+>
+> Die neue Datei bleibt ein Entwurf und ist erst nach Prüfung und ausdrücklicher Freigabe durch den Projektinhaber verbindlich.
+> 6. Bericht und Abschluss
+> Dokumentiere die Arbeit gemäß den geltenden Projektregeln im Product-Manager-Bericht.
+> Der Bericht soll mindestens enthalten:
+>
+> * die neu erstellte Datei;
+> * die dokumentierten Entscheidungen D15 bis D20;
+> * gegebenenfalls erkannte Widersprüche oder offene technische Details;
+> * eine Bestätigung, dass die Ausgangsspezifikation unverändert geblieben ist;
+> * eine Auflistung aller geänderten Dateien.
+>
+> Erstelle anschließend einen Pull Request gemäß den geltenden Projektregeln.
+> 7. Definition of Session Done
+> Der Auftrag ist abgeschlossen, wenn:
+>
+> 1. `specs/product-stufe-1-ergaenzung-entwurf.md` erstellt wurde.
+> 2. Alle sechs Entscheidungen D15 bis D20 vollständig dokumentiert sind.
+> 3. Die Ergänzung auf Widerspruchsfreiheit zur Ausgangsspezifikation geprüft wurde.
+> 4. Keine unzulässigen Dateien verändert wurden.
+> 5. Der Product-Manager-Bericht aktualisiert wurde.
+> 6. Ein Pull Request zur Prüfung durch den Projektinhaber erstellt wurde.
+>
+> Wichtig: Der Pull Request dient ausschließlich der Prüfung. Die Ergänzung wird dadurch nicht automatisch zu einer freigegebenen Produktspezifikation.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- README, eigene Rollenanweisung, Spezifikationen, `docs/decisions.md`, `docs/architecture.md` und Berichte auf `main` gelesen. `docs/decisions.md`, `docs/architecture.md`, die Berichtsdateien und alle vorhandenen Dateien in `specs/` sind auf `main` leer.
+- `main` per Merge abgeglichen: Der Branch enthielt den aktuellen Stand bereits, es entstand kein Merge-Commit.
+- Neue Datei `specs/product-stufe-1-ergaenzung-entwurf.md` im Status Entwurf erstellt. Sie dokumentiert D15 (Ausrollen ohne Gas), D16 (Richtungswechsel), D17 (Neustart), D18 (rote Markierung außerhalb der Fahrbahn), D19 (Fokusverlust je Zustand) und D20 (geschwindigkeitsabhängige Lenkung).
+- D15 bis D20 gegen die Ausgangsspezifikation geprüft: fünf Konflikte (K1 bis K5) in Abschnitt 4 der neuen Datei dokumentiert, keiner davon aufgelöst.
+- PR #1 aktualisiert. Er ist noch offen und geht vom selben Branch nach `main`; GitHub lässt dafür keinen zweiten Pull Request zu. Er enthält deshalb auch die Arbeit der früheren Sitzungen.
+- Geänderte Dateien dieser Sitzung: `specs/product-stufe-1-ergaenzung-entwurf.md` (neu) und `reports/product-manager-berichte.md` (dieser Eintrag). Keine weiteren.
+- Bestätigung: `specs/product-stufe-1-entwurf2.md` ist unverändert (letzte Änderung weiterhin Commit `f485c49`).
+
+### Besprochen und entschieden
+
+Die folgenden Entscheidungen hat der Projektinhaber im Arbeitsauftrag mitgeteilt. Der genaue Wortlaut steht oben und eignet sich zur Übernahme in `docs/decisions.md`.
+
+- **Entscheidung D15:** Antriebsunabhängiges Ausrollen durch einen festgelegten Fahrwiderstand bis zum Stillstand; keine Motorsimulation.
+- **Entscheidung D16:** Bei Richtungswechsel zuerst mit 9 m/s² bis zum Stillstand bremsen, danach mit 5 m/s² in die neue Richtung beschleunigen.
+- **Entscheidung D17:** Neustart setzt auf ursprüngliche Startposition und Startspur zurück und führt in die Bereitschaft; Beginn erst mit „Start“.
+- **Entscheidung D18:** Rote Markierung bei teilweisem und vollständigem Verlassen, bis das Fahrzeug wieder vollständig auf der Fahrbahn ist.
+- **Entscheidung D19:** Fokusverlust pausiert nur die laufende Simulation; Bereitschaft und Abbruch bleiben bestehen.
+- **Entscheidung D20:** Lenkstärke steigt bis etwa 40 % des Höchsttempos der jeweiligen Fahrtrichtung und nimmt danach bis zu deutlicher Dämpfung ab.
+- **Entscheidung zum Vorgehen:** Der Product Manager schreibt nur auf seinem Branch; der Projektinhaber führt alles selbst zusammen.
+
+### Annahmen und Vorschläge
+
+- **Vorschlag Fahrwiderstand:** konstante Verzögerung von 1 m/s², nur ohne Antrieb und Bremse. Begründung: führt sicher zum Stillstand und lässt die Werte aus D3 und D16 unverändert. Der Wert ist eine Setzung ohne Vorgabe des Projektinhabers.
+- **Vorschlag Lenkfunktion:** stetige Funktion mit Maximum bei 40 % und Endwert 30 % beim Höchsttempo. Begründung: erfüllt D20 ohne Sprung. Der Endwert ist eine Setzung.
+- **Vorschlag „Lenkstärke“ als Drehrate:** Sie ist für den Nutzer unmittelbar sichtbar.
+- **Vorschlag Startlage:** mittlere Spur, mittig, in Vorwärtsrichtung. Begründung: gleicher Abstand zu beiden Grenzen.
+- **Vorschläge zu K1 bis K5:** stehen als Empfehlung in Abschnitt 4 der neuen Datei.
+- **Annahme zum Pull Request:** „Erstelle einen Pull Request“ wurde als Aktualisierung des offenen PR #1 umgesetzt, weil ein zweiter technisch nicht möglich ist.
+- **Vorschlag für `docs/decisions.md`:** D15 bis D20 eintragen, nachdem K1 und K2 geklärt sind.
+
+### Offene Punkte
+
+- Die neue Datei ist ein Entwurf und nicht freigegeben. Sie ist wegen K1 und K2 noch nicht widerspruchsfrei zur Ausgangsspezifikation; die Konflikte liegen dem Projektinhaber vor.
+- O1-001 (Messregel der 2-Meter-Grenze) bleibt offen und blockierend.
+- Offene technische Details: Stillstand im festen Zeitschritt, maximale Lenkstärke je Fahrtrichtung, Zustandsübergänge und ihre Reihenfolge, Fahrzeugbreite, Berührung der Fahrbahngrenze, Toleranzen.
+- Risiko: Ab einer Fahrzeugbreite von 2 m kann ein paralleles Fahrzeug bei senkrechter Messung vor dem Abbruch nicht vollständig außerhalb sein. Dieser Teil von D18 wäre dann in dieser Lage nicht prüfbar.
+- Nächster Schritt: Der Projektinhaber beantwortet die Rückfragen und prüft PR #1. Der ebenfalls beauftragte Entwurf für den Simulations-Agenten zu O1-001 wird nach Abschluss dieses Teilauftrags im Gespräch vorgelegt und nicht im Repository abgelegt.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie wird die 2-Meter-Entfernung bei gedrehtem Fahrzeug gemessen? (unverändert aus der Ausgangsspezifikation)
+2. **Blockierend – O1-002 (K1) – `specs/car.md`:** Ersetzt der Verlauf aus D20 die Aussage „sinkt mit steigendem Tempo“ aus D13, Punkt 5, und QA-14 unterhalb von 40 %? Bezeichnet „Lenkstärke“ die Drehrate oder den Lenkwinkel?
+3. **Blockierend – O1-003 (K2) – `specs/car.md`, `specs/simulation.md`:** Gilt bei gleichzeitig gedrücktem Vorwärts und Rückwärts die Aufhebung aus D2 oder die Bremsung aus D16?
+4. **Zu klären – O1-004 (K3) – `specs/simulation.md`, `specs/ui.md`:** Gilt das automatische Pausieren aus D14 nur für die laufende Simulation?
+5. **Zu klären – O1-005 (K4) – `specs/road.md`:** Führt „andere Begrenzung“ in D18 für Stufe 1 keine weitere Grenze ein?
+6. **Zu klären – O1-006 – `specs/road.md`, `specs/simulation.md`:** Welche Spur, Position und Ausrichtung sind die ursprüngliche Startlage?
+7. **Zu klären – O1-007 – `specs/car.md`:** Wird der Fahrwiderstand von 1 m/s² bestätigt?
+8. **Zu klären – O1-008 – `specs/car.md`:** Wird die Lenkfunktion mit Endwert 30 % bestätigt?
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1-entwurf2.md`: Bei einer späteren Konsolidierung nach Klärung 5.4, Punkt 5, und QA-14 (K1), 4.2 und QA-06 (K2), 4.3, 4.4 und P1-018 (K3), P1-010 (K5) sowie 5.7 und QA-31 (D18) anpassen.
+- `specs/car.md`, `specs/simulation.md`, `specs/road.md`, `specs/ui.md`: D15 bis D20 technisch konkretisieren. Die Dateien `car.md`, `simulation.md`, `road.md` und `ui.md` sind auf `main` leer.
+- `.github/pull_request_template.md`: Die README verweist auf diese Vorlage, sie ist auf `main` nicht vorhanden.
+
+### Testergebnisse
+
+Keine Tests ausgeführt. Der Auftrag umfasst nur Dokumentation. Die Werte der vorgeschlagenen Lenkfunktion und die Rechenbeispiele wurden nachgerechnet; das ist kein Produkt- oder QA-Test.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag vollständig im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben, verbindliche Dateien von `main` gelesen: erfüllt. Die Ausgangsspezifikation liegt nur auf dem eigenen Branch und wurde dort gelesen.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt, bereits aktuell.
+4. Neue Spezifikation als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Entscheidungen nur vorgeschlagen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: PR #1 aktualisiert, siehe „Erledigt“.
+
+
+## 2026-12-31_15-30_product-manager_konsolidierung-d15-d26
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf2.md`; Ausgangsspezifikation `specs/product-stufe-1-entwurf2.md` (Stand Commit `f485c49`) und erste Ergänzung `specs/product-stufe-1-ergaenzung-entwurf.md` (Stand Commit `4a6c45f`), beide Entwurf und unverändert; Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Hinweise für den Product Manager
+>
+> 1. Die Entscheidungen D15 bis D26 sind vom Projektinhaber bestätigt.
+> 2. Die bestehende Spezifikation `specs/product-stufe-1-entwurf2.md` soll nicht eigenmächtig überschrieben werden.
+> 3. Die Ergänzungen sollen in einer neuen Entwurfsdatei konsolidiert werden. Name: specs/product-stufe-1-ergaenzung-entwurf2.md
+> 4. Bereits bestehende Anforderungen, Akzeptanzkriterien und Entscheidungskonflikte müssen mit den neuen Entscheidungen abgeglichen werden.
+> 5. O1-001 bleibt ausdrücklich offen.
+> 6. Technische Umsetzungsdetails, die nicht durch diese Entscheidungen festgelegt sind, dürfen nicht eigenmächtig zu Produktentscheidungen erklärt werden.
+>
+> Entscheidungen zur Produktspezifikation – Ausbaustufe 1
+> Projekt: DriveSim / SSM
+> Geltungsbereich: Ergänzung zu specs/product-stufe-1-entwurf2.md
+> Entscheidungsstatus: Vom Projektinhaber bestätigt
+> Entscheidungen: D15 bis D26
+> D15 – Fahrwiderstand ohne Gas
+> Wenn weder Gas noch Bremse betätigt werden, verliert das Fahrzeug kontinuierlich Geschwindigkeit.
+> - Es gilt eine konstante Verzögerung von 1 m/s².
+> - Die Verzögerung ist unabhängig vom Antriebssystem.
+> - Das Fahrzeug kommt dadurch auch ohne Bremsbetätigung zum vollständigen Stillstand.
+> - Bei aktiver Gas- oder Bremseingabe gelten die jeweils dafür definierten Regeln.
+> D16 – Richtungswechsel während der Fahrt
+> Wird während der Vorwärtsfahrt die Rückwärtsrichtung oder während der Rückwärtsfahrt die Vorwärtsrichtung betätigt:
+> 1. Das Fahrzeug wird zunächst mit 9 m/s² bis zum Stillstand abgebremst.
+> 2. Erst nach Erreichen des Stillstands beginnt die Beschleunigung in die gewünschte Richtung.
+> 3. Die Beschleunigung beträgt 5 m/s².
+> D17 – Neustart der Simulation
+> Bei einem Neustart wird das Fahrzeug vollständig in seinen ursprünglichen Ausgangszustand zurückgesetzt:
+> - Mittlere der drei Fahrspuren.
+> - Mittig auf der festgelegten Startposition.
+> - Vollständig innerhalb der Fahrspur.
+> - Parallel zur Straße und in Vorwärtsrichtung ausgerichtet.
+> - Geschwindigkeit: 0 km/h.
+> - Simulationszustand: Bereit.
+> Ein Neustart startet die Simulation nicht automatisch. Der Benutzer muss erneut „Start“ drücken.
+> D18 – Rote Markierung beim Verlassen der Fahrbahn
+> - Die rote Markierung erscheint bereits, sobald das Fahrzeug die Fahrbahn teilweise verlässt.
+> - Sie bleibt bestehen, solange sich irgendein Teil des Fahrzeugs außerhalb der Fahrbahn befindet.
+> - Sie verschwindet erst, wenn das Fahrzeug wieder vollständig auf der Fahrbahn ist.
+> D19 – Verlust des Fensterfokus
+> Das Verhalten richtet sich nach dem aktuellen Simulationszustand:
+> - Bereit: Der Zustand bleibt unverändert.
+> - Läuft: Die Simulation wird automatisch pausiert und die aktive Eingabe wird zurückgesetzt.
+> - Abgebrochen/Beendet: Der Zustand bleibt erhalten. Es erfolgt keine Umwandlung in eine normale Pause.
+> D20 – Geschwindigkeitsabhängige Lenkung
+> Die Lenkstärke ist abhängig von der relativen Geschwindigkeit des Fahrzeugs.
+> - Bei sehr niedriger Geschwindigkeit ist die Lenkung schwach.
+> - Mit steigender Geschwindigkeit nimmt die Lenkstärke zu.
+> - Bei 40 % des jeweiligen Höchsttempos erreicht sie ihr Maximum.
+> - Danach nimmt sie wieder ab.
+> - Bei Höchstgeschwindigkeit beträgt sie noch 30 % der maximalen Lenkstärke.
+> - Das Verhalten gilt sowohl für Vorwärts- als auch für Rückwärtsfahrt, jeweils relativ zum entsprechenden Höchsttempo.
+> - Die Lenkwirkung beim Rückwärtsfahren bleibt entgegengesetzt zur Vorwärtsfahrt.
+> Als Messgröße dient die Drehgeschwindigkeit der Fahrzeugausrichtung (Yaw-Rate), nicht die Kurvenkrümmung. Die Straße bleibt in Ausbaustufe 1 gerade.
+>
+> Maximale Drehrate: 45°/s.
+>
+> Die mathematische Funktion lautet:
+> \[
+> r=\frac{|v|}{v_{\max}}
+> \]
+>
+> Für \(0\leq r\leq 0{,}4\):
+> \[
+> x=\frac{r}{0{,}4}
+> \]
+>
+> \[
+> f(r)=x(2-x)
+> \]
+>
+> Für \(0{,}4<r\leq 1\):
+> \[
+> y=\frac{r-0{,}4}{0{,}6}
+> \]
+>
+> \[
+> f(r)=1-0{,}7y^2(3-2y)
+> \]
+>
+> Die tatsächliche Drehrate ergibt sich aus:
+> \[
+> \omega(v)=45^\circ/s\cdot f(r)
+> \]
+>
+> Die Funktion gewährleistet einen stetigen Übergang ohne Sprünge oder Knicke.
+> D21 – Gleichzeitige Vorwärts- und Rückwärtseingabe
+> - Werden Vorwärts- und Rückwärtseingabe gleichzeitig betätigt, heben sie sich auf.
+> - Es erfolgt weder Beschleunigung noch eine durch D16 ausgelöste Richtungswechselbremsung.
+> - Das Fahrzeug rollt gegebenenfalls aufgrund seiner bestehenden Bewegung und des Fahrwiderstands aus.
+> - D16 greift erst, wenn ausschließlich die Gegenrichtung zur aktuellen Bewegung betätigt wird.
+> D22 – Geltungsbereich der Straßenbegrenzungen
+> - In Ausbaustufe 1 existieren ausschließlich zwei seitliche Außengrenzen der Straße.
+> - D18 gilt für beide Grenzen.
+> - Es gibt keine zusätzliche Begrenzung am Anfang oder Ende der Straße.
+> - Weitere Begrenzungen können in späteren Ausbaustufen ergänzt werden.
+> D23 – Ausgangszustand nach einem Neustart
+> Die Ausgangsposition ist eindeutig festgelegt:
+> Eigenschaft	Festlegung
+> Fahrspur	Mittlere Fahrspur
+> Längsposition	Festgelegte Startposition
+> Seitliche Position	Mittig auf der Fahrspur
+> Ausrichtung	Parallel zur Straße, vorwärts
+> Geschwindigkeit	0 km/h
+> Simulationszustand	Bereit
+> D24 – Fahrwiderstand ohne Gas: Zahlenwert
+> Die in D15 festgelegte Verzögerung beträgt verbindlich 1 m/s². Sie gilt ohne Gas- und Bremseingabe und ist unabhängig vom Antriebssystem.
+> D25 – Lenkstärke bei Höchstgeschwindigkeit
+> Bei 100 % des jeweiligen Höchsttempos beträgt der Lenkfaktor 30 %.
+>
+> Bei einer maximalen Drehrate von 45°/s ergibt sich:
+> \[
+> 45^\circ/s\cdot 0{,}3=13{,}5^\circ/s
+> \]
+>
+> D26 – Mathematische Lenkfunktion
+> Die vom Product Manager vorgeschlagene mathematische Interpolation wird vollständig übernommen. Sie definiert den Anstieg bis zum Maximum bei 40 % und den anschließenden Abfall auf 30 % bei Höchstgeschwindigkeit.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- PR #1 geprüft: offen, nicht zusammengeführt. `main` war bereits im Branch enthalten; es entstand kein Merge-Commit.
+- Neue Datei `specs/product-stufe-1-ergaenzung-entwurf2.md` im Status Entwurf erstellt. Sie konsolidiert D15 bis D26 nach Themen.
+- Anforderungen, Prüfschritte und Konflikte der Ausgangsspezifikation abgeglichen (Abschnitt 4 der neuen Datei). K1 bis K5 und O1-002 bis O1-008 sind durch die Entscheidungen geklärt. O1-001 bleibt ausdrücklich offen.
+- D15 bis D26 untereinander geprüft: keine Widersprüche.
+- PR #1 auf den neuen Inhalt aktualisiert.
+- Geänderte Dateien dieser Sitzung: `specs/product-stufe-1-ergaenzung-entwurf2.md` (neu) und `reports/product-manager-berichte.md` (dieser Eintrag). Keine weiteren.
+- `specs/product-stufe-1-entwurf2.md` und `specs/product-stufe-1-ergaenzung-entwurf.md` sind unverändert.
+
+### Besprochen und entschieden
+
+Der genaue Wortlaut steht oben und eignet sich zur Übernahme in `docs/decisions.md`.
+
+- **Entscheidung D15 und D24:** Ausrollen ohne Gas und Bremse mit konstant 1 m/s², unabhängig vom Antriebssystem.
+- **Entscheidung D16:** Richtungswechsel mit 9 m/s² bis zum Stillstand, danach 5 m/s² in die neue Richtung.
+- **Entscheidung D17 und D23:** Neustart auf mittlerer Spur, mittig, vorwärts ausgerichtet, 0 km/h, Zustand „Bereit“; Beginn erst mit „Start“.
+- **Entscheidung D18 und D22:** Rote Markierung ab teilweisem Verlassen bis zur vollständigen Rückkehr; nur zwei seitliche Außengrenzen.
+- **Entscheidung D19:** Fokusverlust pausiert nur die laufende Simulation.
+- **Entscheidung D20, D25 und D26:** Lenkstärke als Drehrate, Maximum 45°/s bei 40 %, Endwert 30 % (13,5°/s), Lenkfunktion übernommen.
+- **Entscheidung D21:** Vorwärts und Rückwärts gleichzeitig heben sich auf; D16 greift nur bei ausschließlicher Gegenrichtung.
+- **Entscheidung zu O1-001:** Der Punkt bleibt ausdrücklich offen.
+
+### Annahmen und Vorschläge
+
+- **Annahme zur Definition of Session Done:** Der Auftrag enthält keine. Engste Lesart: neue Datei, Bericht und Aktualisierung des offenen PR #1; keine Änderung bestehender Spezifikationen.
+- **Annahme zu K1:** D20 ist die neuere und genauere Entscheidung und wurde nach Vorlage des Konflikts bestätigt. Deshalb gilt D13, Punkt 5, nur noch oberhalb von 40 %.
+- **Vorschlag:** Für eine spätere Freigabe nur die Ausgangsspezifikation und die konsolidierte Ergänzung heranziehen. Begründung: Die erste Ergänzung enthält überholte Vorschläge und Fragen.
+- **Vorschlag für `docs/decisions.md`:** D15 bis D26 eintragen.
+
+### Offene Punkte
+
+- Die neue Datei ist nicht freigegeben.
+- O1-001 blockiert den exakten Grenztest QA-20.
+- Offene technische Details stehen in Abschnitt 5 der neuen Datei, insbesondere Fahrzeugmaße, Drehpunkt, Toleranzen und Zustandsübergänge.
+- Risiko: Die maximale Drehrate von 45°/s gilt für beide Richtungen. Der Kurvenradius beim Lenkmaximum beträgt rechnerisch vorwärts rund 10,2 m, rückwärts nur rund 2,5 m. Bei der Browser-Vorführung beurteilen.
+- Nächster Schritt: Der Projektinhaber prüft PR #1. Nach der Zusammenführung kann er den Simulations-Agenten mit der Analyse zu O1-001 beauftragen; der Auftragsentwurf liegt im Gespräch vor und verweist künftig auf die konsolidierte Ergänzung.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie wird die 2-Meter-Entfernung bei gedrehtem Fahrzeug gemessen? Wortlaut in Abschnitt 11.1 der Ausgangsspezifikation.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1-entwurf2.md`: bei einer späteren Übernahme die in Abschnitt 4.2 und 4.3 der neuen Datei genannten Stellen anpassen.
+- `specs/car.md`, `specs/simulation.md`, `specs/road.md`, `specs/ui.md`: D15 bis D26 technisch konkretisieren.
+- `docs/decisions.md`: D15 bis D26 eintragen.
+
+### Testergebnisse
+
+Keine Tests ausgeführt, weil der Auftrag nur Dokumentation umfasst. Lenkfaktoren, Drehraten, Rollstrecken und Kurvenradien wurden nachgerechnet; das ist kein Produkt- oder QA-Test.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag vollständig im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben, verbindliche Dateien von `main` gelesen: erfüllt. Die eigenen Entwürfe liegen nur auf dem eigenen Branch.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt, bereits aktuell.
+4. Neue Spezifikation als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Entscheidungen nur wiedergegeben oder vorgeschlagen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: PR #1 aktualisiert.
+
+
+## 2026-12-31_15-39_product-manager_stufe-1-zusammenfuehren
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: neue Datei `specs/product-stufe-1.md`; Grundlagen auf dem eigenen Branch (Stand Commit `78ce6c1`, alle vorhanden, Entwürfe ohne Versionsnummer): `specs/product-stufe-1-entwurf.md`, `specs/product-stufe-1-entwurf2.md`, `specs/product-stufe-1-ergaenzung-entwurf.md`, `specs/product-stufe-1-ergaenzung-entwurf2.md`; Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Arbeitsauftrag: Produktstufe 1 konsolidieren
+> Adressat: Product Manager
+> Projekt: DriveSim / SSM
+> Arbeitsbranch: `agent/product-manager`
+> Zielbranch: `main`
+> Zieldatei: `specs/product-stufe-1.md`
+> 1. Aufgabe
+> Führe sämtliche bisherigen Produktentscheidungen, Anforderungen und Ergänzungen zur Produktstufe 1 in einer neuen, vollständigen und widerspruchsfreien Produktspezifikation zusammen.
+> Die neue Datei `specs/product-stufe-1.md` soll künftig als zentrale Spezifikationsgrundlage für Produktstufe 1 dienen.
+> Es handelt sich ausdrücklich um einen neuen Entwurf. Bestehende Spezifikationsdateien dürfen nicht verändert oder überschrieben werden.
+> 2. Verbindliche Arbeitsgrundlagen
+> Arbeite auf Grundlage der folgenden Dokumente:
+>
+> * `README.md`
+> * die für dich geltende Product-Manager-Rollenanweisung
+> * `specs/product-stufe-1-entwurf.md`
+> * `specs/product-stufe-1-entwurf2.md`
+> * `specs/product-stufe-1-ergaenzung-entwurf.md`
+> * sämtliche im Projekt bereits dokumentierten und vom Projektinhaber bestätigten Produktentscheidungen D1–D26
+>
+> Prüfe zunächst, welche dieser Dokumente auf deiner Arbeitsbranch vorhanden sind. Falls eine erforderliche Grundlage fehlt, halte an und dokumentiere das Problem, anstatt Inhalte zu unterstellen oder zu erfinden.
+> Die Entwürfe können unterschiedliche Entwicklungsstände und Formulierungen enthalten. Maßgeblich sind die ausdrücklich vom Projektinhaber bestätigten Entscheidungen.
+> 3. Verbindliche Produktentscheidungen
+> Alle bestätigten Entscheidungen D1–D26 müssen in die neue Spezifikation einfließen.
+> Besonders wichtig sind die folgenden Ergänzungen und Konkretisierungen:
+> 3.1 Fahrverhalten und Steuerung
+>
+> * D15: Ohne Gas- und Bremseingabe verliert das Fahrzeug durch einen vereinfachten, antriebsunabhängigen Widerstand allmählich Geschwindigkeit.
+> * D16: Wird während der Vorwärtsfahrt ausschließlich Rückwärtsfahrt oder während der Rückwärtsfahrt ausschließlich Vorwärtsfahrt angefordert, bremst das Fahrzeug zunächst mit 9 m/s² bis zum Stillstand. Erst danach beschleunigt es mit 5 m/s² in die gewünschte Richtung.
+> * D20: Die Lenkstärke ist geschwindigkeitsabhängig. Sie steigt zunächst an, erreicht bei 40 % der jeweiligen Höchstgeschwindigkeit ihr Maximum und nimmt anschließend bis zur Höchstgeschwindigkeit wieder ab.
+> * D21: Gleichzeitige Vorwärts- und Rückwärtseingabe heben sich auf. Es wird kein Fahrbefehl angewendet. Bereits vorhandene Bewegung kann durch das Ausrollen weiterbestehen.
+> * D24: Die Ausrollverzögerung beträgt konstant 1 m/s², sofern weder Gas noch Bremse betätigt werden.
+> * D25: Bei 100 % der jeweiligen Höchstgeschwindigkeit beträgt der Lenkfaktor 30 %. Bei einer maximalen Drehrate von 45°/s ergibt sich damit eine tatsächliche Drehrate von 13,5°/s.
+> * D26: Die mathematische Lenkfunktion ist vollständig zu übernehmen:
+> Für (r=|v|/v_{\max}):
+> Für (0 \leq r \leq 0{,}4):
+> [
+> x=\frac{r}{0{,}4}
+> ]
+> [
+> f(r)=x(2-x)
+> ]
+> Für (0{,}4 < r \leq 1):
+> [
+> y=\frac{r-0{,}4}{0{,}6}
+> ]
+> [
+> f(r)=1-0{,}7y^2(3-2y)
+> ]
+> Die tatsächliche Drehrate lautet:
+> [
+> \omega(v)=45^\circ/s \cdot f(r)
+> ]
+> Die Funktion erreicht bei 40 % der Höchstgeschwindigkeit 100 % der maximalen Drehrate und fällt bis zur Höchstgeschwindigkeit gleichmäßig auf 30 % ab.
+>
+> 3.2 Neustart und Simulationszustände
+>
+> * D17: Ein Neustart setzt das Fahrzeug auf seine ursprüngliche Startposition und Startspur zurück. Anschließend befindet sich die Simulation im Zustand „Ready“. Ein erneuter Start erfolgt erst durch eine ausdrückliche Eingabe des Benutzers.
+> * D19: Bei Fokusverlust bleibt die Simulation im Zustand „Ready“ unverändert. Im Zustand „Running“ wird automatisch pausiert und eine aktive Eingabe gelöscht. Ein bereits abgebrochener beziehungsweise terminaler Zustand wird nicht in eine normale Pause umgewandelt.
+> * D23: Der konkrete Ausgangszustand nach einem Neustart ist:
+>    * mittlere von drei Fahrspuren,
+>    * Fahrzeug mittig und vollständig innerhalb der Fahrspur,
+>    * Ausrichtung parallel zur Fahrbahn,
+>    * Fahrtrichtung vorwärts,
+>    * Geschwindigkeit 0 km/h,
+>    * Simulationszustand „Ready“,
+>    * kein automatischer Start.
+>
+> 3.3 Fahrbahn und Markierungen
+>
+> * D18: Die rote Markierung erscheint, sobald das Fahrzeug teilweise oder vollständig außerhalb der Fahrbahn liegt. Sie bleibt bestehen, bis das Fahrzeug wieder vollständig auf der Fahrbahn ist.
+> * D22: In Produktstufe 1 gibt es ausschließlich die beiden seitlichen äußeren Fahrbahngrenzen. Die Fahrbahn ist in Längsrichtung unendlich; Anfangs- und Endgrenzen existieren daher nicht. Weitere Grenztypen sind möglichen späteren Ausbaustufen vorbehalten.
+>
+> 3.4 Weitere Entscheidungen
+> Die Entscheidungen D1–D14 sowie sämtliche übrigen bestätigten Entscheidungen D15–D26 sind ebenfalls vollständig zu übernehmen. Die obige Aufzählung ersetzt nicht die Prüfung der vollständigen Entscheidungsgrundlage.
+> Insbesondere sind bestehende Regeln zu Eingabeprioritäten, Höchstgeschwindigkeiten, Beschleunigung, Bremsen, Fahrbahnaufbau und Simulationsablauf zu erhalten.
+> 4. Einziger offener Punkt: O1-001
+> Die geometrische 2-Meter-Messung bleibt ausdrücklich offen.
+> Der Product Manager darf hierfür keine eigene Messmethode festlegen und keine Entscheidung vorwegnehmen.
+> In der neuen Spezifikation muss O1-001 als einziger offener Produktpunkt eindeutig gekennzeichnet sein. Die offene Frage soll so beschrieben werden, dass erkennbar ist:
+>
+> * welche Produktanforderung betroffen ist,
+> * weshalb eine eindeutige geometrische Messdefinition noch benötigt wird,
+> * welche Anforderungen und Verhaltensregeln davon abhängen,
+> * dass die konkrete Messmethode noch durch den Projektinhaber entschieden werden muss.
+>
+> Alle Anforderungen, die unabhängig von der konkreten Messmethode festgelegt werden können, sollen bereits vollständig spezifiziert sein.
+> 5. Konflikte und redaktionelle Konsolidierung
+> Prüfe insbesondere die bereits bekannten Konflikte und stelle sicher, dass sie in der neuen Spezifikation aufgelöst sind:
+>
+> 1. Lenkverhalten: Ältere Formulierungen, nach denen die Lenkempfindlichkeit mit steigender Geschwindigkeit durchgehend abnimmt, müssen mit D20 und D26 in Einklang gebracht werden. Unterhalb von 40 % steigt die Lenkstärke, oberhalb davon fällt sie.
+> 2. Gegenläufige Fahrbefehle: Die gleichzeitige Eingabe von Vorwärts- und Rückwärtsfahrt ist von einem tatsächlichen Richtungswechsel durch alleinige Eingabe der Gegenrichtung zu unterscheiden.
+> 3. Fokusverlust: Die Regelung aus D19 muss die Zustände Ready, Running und Aborted eindeutig unterscheiden.
+> 4. Fahrbahngrenzen: D18 und D22 müssen gemeinsam und ohne Widerspruch beschrieben werden.
+> 5. Neustart: Die Formulierungen zum erneuten Start dürfen nicht den Eindruck erwecken, dass die Simulation nach einem Neustart automatisch weiterläuft.
+>
+> Weitere Widersprüche sind ebenfalls zu identifizieren und anhand der bestätigten Entscheidungen aufzulösen.
+> Der Product Manager darf redaktionelle Klarstellungen vornehmen, aber keine neuen Produktentscheidungen treffen. Ist eine inhaltliche Entscheidung tatsächlich erforderlich und nicht durch eine bereits bestätigte Entscheidung gedeckt, muss sie als offene Frage ausgewiesen werden. Sie darf jedoch nicht als zusätzlicher offener Produktpunkt neben O1-001 bestehen bleiben, ohne dies ausdrücklich zu begründen.
+> 6. Anforderungen an die neue Spezifikation
+> Die Datei `specs/product-stufe-1.md` muss:
+>
+> * alle Anforderungen aus den bisherigen Produktentwürfen vollständig enthalten;
+> * alle bestätigten Entscheidungen D1–D26 berücksichtigen;
+> * alle relevanten QA- und Akzeptanzkriterien, insbesondere QA-17 bis QA-21, erhalten und widerspruchsfrei integrieren;
+> * Anforderungen, Regeln, Zustände und Akzeptanzkriterien nachvollziehbar strukturieren;
+> * eindeutige und testbare Formulierungen verwenden;
+> * die noch offene geometrische 2-Meter-Messung klar abgrenzen;
+> * keine unbeabsichtigten Funktionsverluste gegenüber den bisherigen Entwürfen enthalten.
+>
+> Die neue Datei darf keine bloße Zusammenfassung sein. Sie muss als eigenständig lesbare, vollständige Produktspezifikation funktionieren.
+> 7. Änderungsumfang und Berechtigungen
+> Erstelle ausschließlich die neue Datei:
+> `specs/product-stufe-1.md`
+> Bestehende Spezifikationen, README, Rollenbeschreibungen und sonstige Projektdokumente dürfen nicht verändert werden.
+> Erstelle beziehungsweise aktualisiere zusätzlich deinen regulären Arbeitsbericht unter:
+> `reports/product-manager-berichte.md`
+> Der Entwurf muss eindeutig als ENTWURF – NICHT FREIGEGEBEN gekennzeichnet sein.
+> 8. Ergebnis und Pull Request
+> Nach erfolgreicher Konsolidierung:
+>
+> 1. Prüfe die neue Spezifikation auf Vollständigkeit und innere Widerspruchsfreiheit.
+> 2. Prüfe, dass O1-001 der einzige offene Produktpunkt ist.
+> 3. Prüfe, dass keine nicht bestätigte Produktentscheidung als verbindliche Regel aufgenommen wurde.
+> 4. Dokumentiere die vorgenommenen Konsolidierungen und gegebenenfalls verbliebene Unsicherheiten im Arbeitsbericht.
+> 5. Erstelle einen Pull Request von `agent/product-manager` nach `main`.
+>
+> Der Pull Request dient ausschließlich der Vorlage zur Prüfung. Er darf nicht selbstständig gemergt werden.
+> Die Freigabe und das Mergen bleiben ausschließlich dem Projektinhaber vorbehalten.
+> 9. Definition of Session Done
+> Der Auftrag gilt als abgeschlossen, wenn:
+>
+> * [ ] `specs/product-stufe-1.md` neu erstellt wurde.
+> * [ ] Alle bisherigen Anforderungen und Akzeptanzkriterien erhalten sind.
+> * [ ] D1–D26 vollständig und korrekt integriert sind.
+> * [ ] Die bekannten Konflikte aufgelöst sind.
+> * [ ] O1-001 der einzige offene Produktpunkt ist.
+> * [ ] Keine neue Produktentscheidung eigenmächtig getroffen wurde.
+> * [ ] Die Datei eindeutig als nicht freigegebener Entwurf gekennzeichnet ist.
+> * [ ] Der Arbeitsbericht aktualisiert wurde.
+> * [ ] Ein Pull Request nach `main` zur Prüfung erstellt wurde.
+>
+> Wichtig: Mit der Erstellung oder dem Mergen dieses Entwurfs wird noch keine Implementierungsfreigabe erteilt. Die Spezifikation muss zunächst vom Projektinhaber geprüft und ausdrücklich freigegeben werden.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- Grundlagen geprüft: README und eigene Rollenanweisung auf `main`, alle vier Entwurfsdateien auf dem eigenen Branch vorhanden. `main` war bereits enthalten; es entstand kein Merge-Commit.
+- Neue Datei `specs/product-stufe-1.md` als „ENTWURF – NICHT FREIGEGEBEN“ erstellt. Sie ist eigenständig lesbar und enthält D1 bis D26.
+- Anforderungen: P1-001 bis P1-020 mit bisherigen Nummern übernommen und abgeglichen. P1-021 bis P1-026 neu nummeriert; sie geben nur bestätigte Entscheidungen wieder (Ausrollen, Richtungswechsel, gegenläufige Eingaben, Anzeige der Tasten, Trennung von Simulation und Oberfläche, Unabhängigkeit von Bildrate und Fenstergröße).
+- Prüfschritte: QA-01 bis QA-32 erhalten, QA-33 bis QA-38 ergänzt. Jede Anforderung hat mindestens einen Prüfschritt. QA-17 bis QA-21 sind enthalten und geben ihre Abhängigkeit von O1-001 an. AC1 bis AC11 des ersten Entwurfs sind zugeordnet.
+- Die fünf im Auftrag genannten Konflikte sind aufgelöst: Lenkverhalten (5.5), gegenläufige Fahrbefehle (4.2, 5.4), Fokusverlust (6.4), Fahrbahngrenzen (5.1, 5.8) und Neustart (6.2, 6.3).
+- Weitere Widersprüche aufgelöst (Anhang A): Bewegung nach dem Loslassen (D3 gegen D15 und D24), „keine Reaktion auf das Verlassen“ im ersten Entwurf (gegen D4 und D7) und die als offen bezeichnete Lenkformel (gegen D26).
+- Aus dem ersten Entwurf wiederhergestellt, weil sie in der zweiten Fassung fehlte: „Die Steuerung darf keine physikalisch unmöglichen Zustände erzeugen“ (D2).
+- PR #1 geprüft (offen, nicht zusammengeführt) und auf den neuen Inhalt aktualisiert. Ein zweiter Pull Request vom selben Branch ist nicht möglich.
+- Geänderte Dateien dieser Sitzung: `specs/product-stufe-1.md` (neu) und `reports/product-manager-berichte.md` (dieser Eintrag). Alle bestehenden Spezifikationen sind unverändert.
+
+### Besprochen und entschieden
+
+- **Entscheidung:** D1 bis D26 sind die verbindliche Grundlage der neuen Spezifikation; Wortlaut der Ergänzungen im Arbeitsauftrag oben und im Eintrag `2026-12-31_15-30_product-manager_konsolidierung-d15-d26`.
+- **Entscheidung:** `specs/product-stufe-1.md` soll künftig die zentrale Spezifikationsgrundlage für Stufe 1 sein.
+- **Entscheidung:** O1-001 bleibt offen und ist der einzige offene Produktpunkt.
+
+### Annahmen und Vorschläge
+
+- **Annahme zu den Grundlagen:** Der Auftrag nennt `specs/product-stufe-1-ergaenzung-entwurf2.md` nicht. Die Datei wurde trotzdem genutzt, weil sie D15 bis D26 dokumentiert und der Auftrag alle Entscheidungen verlangt.
+- **Annahme zur Lenkfunktion:** Der Auftrag beschreibt den Abfall oberhalb von 40 % als „gleichmäßig“. Die Formel aus D26 fällt durchgehend, aber nicht linear. Maßgeblich ist die Formel; das steht ausdrücklich in 5.5.
+- **Annahme zum Neustart:** D8 beschränkt ihn auf keinen Zustand. Deshalb ist er in der Übergangstabelle aus jedem Zustand möglich und als Folgerung gekennzeichnet.
+- **Redaktionell:** Die Zustände heißen „Bereit“, „Läuft“, „Pausiert“ und „Abgebrochen“, mit Ready, Running, Paused und Aborted in Klammern. „Paused“ ist ergänzt; interne Namen legt `specs/simulation.md` fest.
+- **Nicht als Regel übernommen:** unbestätigte Vorschläge des ersten Entwurfs (Bedienung ohne Quellcodeänderung und Entwicklerwerkzeuge, Abnahmeregel). Sie sind als unverbindlich ausgewiesen.
+- **Vorschlag für `docs/decisions.md`:** D1 bis D26 eintragen.
+
+### Offene Punkte
+
+- Die neue Spezifikation ist nicht freigegeben und darf nicht umgesetzt werden.
+- O1-001 blockiert den genauen Abbruchzeitpunkt und QA-20.
+- Technische Details in Abschnitt 9 der neuen Datei sind noch festzulegen, insbesondere Fahrzeug- und Fahrbahnmaße, Drehpunkt, Toleranzen und Zustandsübergänge.
+- Unsicherheit: Ob ein Fahrzeug vor dem Abbruch vollständig außerhalb der Fahrbahn stehen kann, hängt von der Fahrzeugbreite und O1-001 ab. Davon hängt die vollständige Prüfung von D18 ab.
+- Risiko: 45°/s gelten auch rückwärts. Der rechnerische Kurvenradius beim Lenkmaximum beträgt dort nur rund 2,5 m, vorwärts rund 10,2 m. Bei der Browser-Vorführung beurteilen.
+- Nächster Schritt: Der Projektinhaber prüft PR #1 und führt ihn gegebenenfalls zusammen. Danach kann er den Simulations-Agenten mit der Analyse zu O1-001 beauftragen. Der Auftragsentwurf liegt im Gespräch vor; seine Verweise sind auf `specs/product-stufe-1.md` umzustellen.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie wird die 2-Meter-Entfernung bei gedrehtem Fahrzeug gemessen? Vollständige Beschreibung in Abschnitt 10 von `specs/product-stufe-1.md`.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `README.md`: `specs/product-stufe-1.md` in die Freigabetabelle mit Versionsnummer aufnehmen. Ohne Eintrag müssen Agenten laut Freigaberegel 3 nachfragen und dürfen nicht umsetzen.
+- `docs/decisions.md`: D1 bis D26 eintragen.
+- `specs/car.md`, `specs/simulation.md`, `specs/road.md`, `specs/ui.md`: technische Punkte aus Abschnitt 9 der neuen Datei festlegen.
+
+### Testergebnisse
+
+Keine Produkt- oder QA-Tests ausgeführt, weil der Auftrag nur Dokumentation umfasst. Dokumentprüfung per Skript: P1-001 bis P1-026 lückenlos, jede Anforderung mit Prüfschritt, D1 bis D26 im Nachweis enthalten.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag vollständig im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben, verbindliche Dateien von `main` gelesen: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt, bereits aktuell.
+4. Neue Spezifikation als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Keine neue Produktentscheidung getroffen; Folgerungen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: PR #1 aktualisiert.
