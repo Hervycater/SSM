@@ -250,7 +250,7 @@ Keine Produkt- oder QA-Tests ausgeführt. Die Tätigkeit umfasste Spezifikations
 
 ## 2026-12-31_15-02_product-manager_ergaenzung-stufe-1
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf.md`; Ausgangsspezifikation `specs/product-stufe-1-entwurf2.md` (Entwurf ohne Versionsnummer, Stand Commit `f485c49`, unverändert); Fortschreibung dieser Berichtsdatei. Wortlaut:
 
@@ -386,32 +386,77 @@ Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf.md`; Ausgangsspezifi
 
 ### Erledigt
 
-Noch offen
+- README, eigene Rollenanweisung, Spezifikationen, `docs/decisions.md`, `docs/architecture.md` und Berichte auf `main` gelesen. `docs/decisions.md`, `docs/architecture.md`, die Berichtsdateien und alle vorhandenen Dateien in `specs/` sind auf `main` leer.
+- `main` per Merge abgeglichen: Der Branch enthielt den aktuellen Stand bereits, es entstand kein Merge-Commit.
+- Neue Datei `specs/product-stufe-1-ergaenzung-entwurf.md` im Status Entwurf erstellt. Sie dokumentiert D15 (Ausrollen ohne Gas), D16 (Richtungswechsel), D17 (Neustart), D18 (rote Markierung außerhalb der Fahrbahn), D19 (Fokusverlust je Zustand) und D20 (geschwindigkeitsabhängige Lenkung).
+- D15 bis D20 gegen die Ausgangsspezifikation geprüft: fünf Konflikte (K1 bis K5) in Abschnitt 4 der neuen Datei dokumentiert, keiner davon aufgelöst.
+- PR #1 aktualisiert. Er ist noch offen und geht vom selben Branch nach `main`; GitHub lässt dafür keinen zweiten Pull Request zu. Er enthält deshalb auch die Arbeit der früheren Sitzungen.
+- Geänderte Dateien dieser Sitzung: `specs/product-stufe-1-ergaenzung-entwurf.md` (neu) und `reports/product-manager-berichte.md` (dieser Eintrag). Keine weiteren.
+- Bestätigung: `specs/product-stufe-1-entwurf2.md` ist unverändert (letzte Änderung weiterhin Commit `f485c49`).
 
 ### Besprochen und entschieden
 
-Noch offen
+Die folgenden Entscheidungen hat der Projektinhaber im Arbeitsauftrag mitgeteilt. Der genaue Wortlaut steht oben und eignet sich zur Übernahme in `docs/decisions.md`.
+
+- **Entscheidung D15:** Antriebsunabhängiges Ausrollen durch einen festgelegten Fahrwiderstand bis zum Stillstand; keine Motorsimulation.
+- **Entscheidung D16:** Bei Richtungswechsel zuerst mit 9 m/s² bis zum Stillstand bremsen, danach mit 5 m/s² in die neue Richtung beschleunigen.
+- **Entscheidung D17:** Neustart setzt auf ursprüngliche Startposition und Startspur zurück und führt in die Bereitschaft; Beginn erst mit „Start“.
+- **Entscheidung D18:** Rote Markierung bei teilweisem und vollständigem Verlassen, bis das Fahrzeug wieder vollständig auf der Fahrbahn ist.
+- **Entscheidung D19:** Fokusverlust pausiert nur die laufende Simulation; Bereitschaft und Abbruch bleiben bestehen.
+- **Entscheidung D20:** Lenkstärke steigt bis etwa 40 % des Höchsttempos der jeweiligen Fahrtrichtung und nimmt danach bis zu deutlicher Dämpfung ab.
+- **Entscheidung zum Vorgehen:** Der Product Manager schreibt nur auf seinem Branch; der Projektinhaber führt alles selbst zusammen.
 
 ### Annahmen und Vorschläge
 
-Noch offen
+- **Vorschlag Fahrwiderstand:** konstante Verzögerung von 1 m/s², nur ohne Antrieb und Bremse. Begründung: führt sicher zum Stillstand und lässt die Werte aus D3 und D16 unverändert. Der Wert ist eine Setzung ohne Vorgabe des Projektinhabers.
+- **Vorschlag Lenkfunktion:** stetige Funktion mit Maximum bei 40 % und Endwert 30 % beim Höchsttempo. Begründung: erfüllt D20 ohne Sprung. Der Endwert ist eine Setzung.
+- **Vorschlag „Lenkstärke“ als Drehrate:** Sie ist für den Nutzer unmittelbar sichtbar.
+- **Vorschlag Startlage:** mittlere Spur, mittig, in Vorwärtsrichtung. Begründung: gleicher Abstand zu beiden Grenzen.
+- **Vorschläge zu K1 bis K5:** stehen als Empfehlung in Abschnitt 4 der neuen Datei.
+- **Annahme zum Pull Request:** „Erstelle einen Pull Request“ wurde als Aktualisierung des offenen PR #1 umgesetzt, weil ein zweiter technisch nicht möglich ist.
+- **Vorschlag für `docs/decisions.md`:** D15 bis D20 eintragen, nachdem K1 und K2 geklärt sind.
 
 ### Offene Punkte
 
-Noch offen
+- Die neue Datei ist ein Entwurf und nicht freigegeben. Sie ist wegen K1 und K2 noch nicht widerspruchsfrei zur Ausgangsspezifikation; die Konflikte liegen dem Projektinhaber vor.
+- O1-001 (Messregel der 2-Meter-Grenze) bleibt offen und blockierend.
+- Offene technische Details: Stillstand im festen Zeitschritt, maximale Lenkstärke je Fahrtrichtung, Zustandsübergänge und ihre Reihenfolge, Fahrzeugbreite, Berührung der Fahrbahngrenze, Toleranzen.
+- Risiko: Ab einer Fahrzeugbreite von 2 m kann ein paralleles Fahrzeug bei senkrechter Messung vor dem Abbruch nicht vollständig außerhalb sein. Dieser Teil von D18 wäre dann in dieser Lage nicht prüfbar.
+- Nächster Schritt: Der Projektinhaber beantwortet die Rückfragen und prüft PR #1. Der ebenfalls beauftragte Entwurf für den Simulations-Agenten zu O1-001 wird nach Abschluss dieses Teilauftrags im Gespräch vorgelegt und nicht im Repository abgelegt.
 
 ### Rückfragen und Folgeentscheidungen
 
-Noch offen
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie wird die 2-Meter-Entfernung bei gedrehtem Fahrzeug gemessen? (unverändert aus der Ausgangsspezifikation)
+2. **Blockierend – O1-002 (K1) – `specs/car.md`:** Ersetzt der Verlauf aus D20 die Aussage „sinkt mit steigendem Tempo“ aus D13, Punkt 5, und QA-14 unterhalb von 40 %? Bezeichnet „Lenkstärke“ die Drehrate oder den Lenkwinkel?
+3. **Blockierend – O1-003 (K2) – `specs/car.md`, `specs/simulation.md`:** Gilt bei gleichzeitig gedrücktem Vorwärts und Rückwärts die Aufhebung aus D2 oder die Bremsung aus D16?
+4. **Zu klären – O1-004 (K3) – `specs/simulation.md`, `specs/ui.md`:** Gilt das automatische Pausieren aus D14 nur für die laufende Simulation?
+5. **Zu klären – O1-005 (K4) – `specs/road.md`:** Führt „andere Begrenzung“ in D18 für Stufe 1 keine weitere Grenze ein?
+6. **Zu klären – O1-006 – `specs/road.md`, `specs/simulation.md`:** Welche Spur, Position und Ausrichtung sind die ursprüngliche Startlage?
+7. **Zu klären – O1-007 – `specs/car.md`:** Wird der Fahrwiderstand von 1 m/s² bestätigt?
+8. **Zu klären – O1-008 – `specs/car.md`:** Wird die Lenkfunktion mit Endwert 30 % bestätigt?
 
 ### Änderungsbedarf an bestehenden Dateien
 
-Noch offen
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1-entwurf2.md`: Bei einer späteren Konsolidierung nach Klärung 5.4, Punkt 5, und QA-14 (K1), 4.2 und QA-06 (K2), 4.3, 4.4 und P1-018 (K3), P1-010 (K5) sowie 5.7 und QA-31 (D18) anpassen.
+- `specs/car.md`, `specs/simulation.md`, `specs/road.md`, `specs/ui.md`: D15 bis D20 technisch konkretisieren. Die Dateien `car.md`, `simulation.md`, `road.md` und `ui.md` sind auf `main` leer.
+- `.github/pull_request_template.md`: Die README verweist auf diese Vorlage, sie ist auf `main` nicht vorhanden.
 
 ### Testergebnisse
 
-Noch offen
+Keine Tests ausgeführt. Der Auftrag umfasst nur Dokumentation. Die Werte der vorgeschlagenen Lenkfunktion und die Rechenbeispiele wurden nachgerechnet; das ist kein Produkt- oder QA-Test.
 
 ### Selbstprüfung
 
-Noch offen
+1. Arbeitsauftrag vollständig im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben, verbindliche Dateien von `main` gelesen: erfüllt. Die Ausgangsspezifikation liegt nur auf dem eigenen Branch und wurde dort gelesen.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt, bereits aktuell.
+4. Neue Spezifikation als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Entscheidungen nur vorgeschlagen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: PR #1 aktualisiert, siehe „Erledigt“.
