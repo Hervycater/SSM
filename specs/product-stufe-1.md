@@ -537,7 +537,7 @@ Zusätzlich sind numerische Toleranzen und reproduzierbare Messverfahren festzul
 
 ## 12. Freigaberegel
 
-Dieses Dokument ist ein **Entwurf – nicht freigegeben**. Es ändert keine bestehende Datei. Freigabe und Zusammenführung sind ausschließlich dem Projektinhaber vorbehalten; maßgeblich ist die Freigabetabelle der README. Die Entscheidungen D1 bis D26 sind bestätigt, ihre Umsetzung ist damit noch nicht freigegeben.
+Dieses Dokument ist vom Projektleiter **freigegeben**.
 
 ## Anhang A: Herkunft und aufgelöste Widersprüche
 
