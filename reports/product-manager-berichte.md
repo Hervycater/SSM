@@ -464,7 +464,7 @@ Keine Tests ausgeführt. Der Auftrag umfasst nur Dokumentation. Die Werte der vo
 
 ## 2026-12-31_15-30_product-manager_konsolidierung-d15-d26
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf2.md`; Ausgangsspezifikation `specs/product-stufe-1-entwurf2.md` (Stand Commit `f485c49`) und erste Ergänzung `specs/product-stufe-1-ergaenzung-entwurf.md` (Stand Commit `4a6c45f`), beide Entwurf und unverändert; Fortschreibung dieser Berichtsdatei. Wortlaut:
 
@@ -589,32 +589,68 @@ Bezug: neue Datei `specs/product-stufe-1-ergaenzung-entwurf2.md`; Ausgangsspezif
 
 ### Erledigt
 
-Noch offen
+- PR #1 geprüft: offen, nicht zusammengeführt. `main` war bereits im Branch enthalten; es entstand kein Merge-Commit.
+- Neue Datei `specs/product-stufe-1-ergaenzung-entwurf2.md` im Status Entwurf erstellt. Sie konsolidiert D15 bis D26 nach Themen.
+- Anforderungen, Prüfschritte und Konflikte der Ausgangsspezifikation abgeglichen (Abschnitt 4 der neuen Datei). K1 bis K5 und O1-002 bis O1-008 sind durch die Entscheidungen geklärt. O1-001 bleibt ausdrücklich offen.
+- D15 bis D26 untereinander geprüft: keine Widersprüche.
+- PR #1 auf den neuen Inhalt aktualisiert.
+- Geänderte Dateien dieser Sitzung: `specs/product-stufe-1-ergaenzung-entwurf2.md` (neu) und `reports/product-manager-berichte.md` (dieser Eintrag). Keine weiteren.
+- `specs/product-stufe-1-entwurf2.md` und `specs/product-stufe-1-ergaenzung-entwurf.md` sind unverändert.
 
 ### Besprochen und entschieden
 
-Noch offen
+Der genaue Wortlaut steht oben und eignet sich zur Übernahme in `docs/decisions.md`.
+
+- **Entscheidung D15 und D24:** Ausrollen ohne Gas und Bremse mit konstant 1 m/s², unabhängig vom Antriebssystem.
+- **Entscheidung D16:** Richtungswechsel mit 9 m/s² bis zum Stillstand, danach 5 m/s² in die neue Richtung.
+- **Entscheidung D17 und D23:** Neustart auf mittlerer Spur, mittig, vorwärts ausgerichtet, 0 km/h, Zustand „Bereit“; Beginn erst mit „Start“.
+- **Entscheidung D18 und D22:** Rote Markierung ab teilweisem Verlassen bis zur vollständigen Rückkehr; nur zwei seitliche Außengrenzen.
+- **Entscheidung D19:** Fokusverlust pausiert nur die laufende Simulation.
+- **Entscheidung D20, D25 und D26:** Lenkstärke als Drehrate, Maximum 45°/s bei 40 %, Endwert 30 % (13,5°/s), Lenkfunktion übernommen.
+- **Entscheidung D21:** Vorwärts und Rückwärts gleichzeitig heben sich auf; D16 greift nur bei ausschließlicher Gegenrichtung.
+- **Entscheidung zu O1-001:** Der Punkt bleibt ausdrücklich offen.
 
 ### Annahmen und Vorschläge
 
-Noch offen
+- **Annahme zur Definition of Session Done:** Der Auftrag enthält keine. Engste Lesart: neue Datei, Bericht und Aktualisierung des offenen PR #1; keine Änderung bestehender Spezifikationen.
+- **Annahme zu K1:** D20 ist die neuere und genauere Entscheidung und wurde nach Vorlage des Konflikts bestätigt. Deshalb gilt D13, Punkt 5, nur noch oberhalb von 40 %.
+- **Vorschlag:** Für eine spätere Freigabe nur die Ausgangsspezifikation und die konsolidierte Ergänzung heranziehen. Begründung: Die erste Ergänzung enthält überholte Vorschläge und Fragen.
+- **Vorschlag für `docs/decisions.md`:** D15 bis D26 eintragen.
 
 ### Offene Punkte
 
-Noch offen
+- Die neue Datei ist nicht freigegeben.
+- O1-001 blockiert den exakten Grenztest QA-20.
+- Offene technische Details stehen in Abschnitt 5 der neuen Datei, insbesondere Fahrzeugmaße, Drehpunkt, Toleranzen und Zustandsübergänge.
+- Risiko: Die maximale Drehrate von 45°/s gilt für beide Richtungen. Der Kurvenradius beim Lenkmaximum beträgt rechnerisch vorwärts rund 10,2 m, rückwärts nur rund 2,5 m. Bei der Browser-Vorführung beurteilen.
+- Nächster Schritt: Der Projektinhaber prüft PR #1. Nach der Zusammenführung kann er den Simulations-Agenten mit der Analyse zu O1-001 beauftragen; der Auftragsentwurf liegt im Gespräch vor und verweist künftig auf die konsolidierte Ergänzung.
 
 ### Rückfragen und Folgeentscheidungen
 
-Noch offen
+1. **Blockierend – O1-001 – `specs/road.md`, `specs/car.md`, `specs/simulation.md`:** Wie wird die 2-Meter-Entfernung bei gedrehtem Fahrzeug gemessen? Wortlaut in Abschnitt 11.1 der Ausgangsspezifikation.
 
 ### Änderungsbedarf an bestehenden Dateien
 
-Noch offen
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1-entwurf2.md`: bei einer späteren Übernahme die in Abschnitt 4.2 und 4.3 der neuen Datei genannten Stellen anpassen.
+- `specs/car.md`, `specs/simulation.md`, `specs/road.md`, `specs/ui.md`: D15 bis D26 technisch konkretisieren.
+- `docs/decisions.md`: D15 bis D26 eintragen.
 
 ### Testergebnisse
 
-Noch offen
+Keine Tests ausgeführt, weil der Auftrag nur Dokumentation umfasst. Lenkfaktoren, Drehraten, Rollstrecken und Kurvenradien wurden nachgerechnet; das ist kein Produkt- oder QA-Test.
 
 ### Selbstprüfung
 
-Noch offen
+1. Arbeitsauftrag vollständig im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben, verbindliche Dateien von `main` gelesen: erfüllt. Die eigenen Entwürfe liegen nur auf dem eigenen Branch.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt, bereits aktuell.
+4. Neue Spezifikation als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Entscheidungen nur wiedergegeben oder vorgeschlagen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: PR #1 aktualisiert.
