@@ -943,3 +943,112 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe. Git weist alle vier Versch
 9. Bericht vollständig, committet und mit korrektem Status: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: PR #5 eröffnet.
+
+
+## 2027-01-01_21-46_product-manager_o1-001-einarbeiten
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: `specs/product-stufe-1.md` (Version 1, `main`, Commit `bcec6ca`, unverändert); Analyse des Simulations-Agenten auf `agent/simulation` (Commit `374f51d`, PR #6, noch nicht zusammengeführt). Wortlaut:
+
+> Der simulations-agent hat seine Arbeit erledigt. Ließ seine Analyse. Ich teile dir meine Entscheidungen mit.
+>
+> Zusammenfassung der Entscheidungen zu O1-001
+> 1. Messregel: Größter senkrechter Abstand einer der vier Fahrzeugecken zur jeweiligen äußeren Fahrbahngrenze
+> 2. Prüfung: Erkennung des ersten Grenzübertritts innerhalb eines Simulationsschritts
+> 3. Referenzpunkt: Geometrischer Fahrzeugmittelpunkt
+> 4. Grenzberührung: Abbruch bereits bei exakt 2,00 m
+>
+> Die resultierende Abbruchbedingung lautet: \[ d_{\max}(t)\geq 2{,}00\,\text{m} \]
+>
+> Dabei bezeichnet \(d_{\max}(t)\) den größten Abstand einer Fahrzeugecke außerhalb der Fahrbahn, gemessen senkrecht zur jeweiligen äußeren Fahrbahngrenze.
+>
+> Der Abbruch erfolgt am ersten Zeitpunkt innerhalb des Simulationsschritts, an dem diese Bedingung erfüllt ist. Die Fahrzeugposition wird nicht nachträglich korrigiert.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- Analyse zu O1-001 auf `agent/simulation` gelesen und die Zahlenwerte zum Zeitschritt nachgerechnet; sie stimmen.
+- Die vier Festlegungen mit D1 bis D26 abgeglichen: keine Widersprüche.
+- Vollständigen Textvorschlag für Version 1.1 von `specs/product-stufe-1.md` erstellt. Er liegt dem Projektinhaber in der Projektbibliothek als `specs/product-stufe-1-version-1.1.md` vor, nicht im Repository.
+- Zuvor am selben Tag: Auftragstext für den Simulations-Agenten nach dem Feedback des Projektinhabers überarbeitet (Projektbibliothek, `auftraege/simulations-agent-o1-001.md`).
+- Im Repository wurde nur diese Berichtsdatei geändert.
+
+### Besprochen und entschieden
+
+Die Nummern D27 bis D30 sind ein Vorschlag des Product Managers; der Inhalt stammt vom Projektinhaber.
+
+- **Entscheidung D27:** Gemessen wird der größte senkrechte Abstand einer der vier Fahrzeugecken zur jeweiligen Außengrenze.
+- **Entscheidung D28:** Der erste Grenzübertritt wird innerhalb eines Simulationsschritts erkannt; keine nachträgliche Korrektur der Position.
+- **Entscheidung D29:** Referenzpunkt ist der geometrische Fahrzeugmittelpunkt.
+- **Entscheidung D30:** Abbruch bereits bei exakt 2,00 m.
+
+### Annahmen und Vorschläge
+
+- **Annahme zur Halteposition (D28):** Das Fahrzeug bleibt in der Lage stehen, die es zum Zeitpunkt des Übertritts erreicht hat. Die Bewegung wird nur bis dorthin berechnet. Die Lage am Ende des Schritts würde der Vorgabe „Abbruch am ersten Zeitpunkt“ widersprechen.
+- **Annahme zum Referenzpunkt (D29):** Er gilt für Position und Drehung, weil die Rückfrage des Simulations-Agenten beides betraf.
+- **Vorschlag zur Version:** 1.1, weil die Entscheidung eine bestehende Lücke schließt.
+
+Kern des Textvorschlags (Abschnitt 5.7):
+
+> **Messregel [D27]**
+>
+> 1. Für jede der vier Fahrzeugecken, die außerhalb einer Außengrenze liegt, wird der senkrechte Abstand zu dieser Außengrenze gemessen. Die Außengrenze gilt dabei als in Längsrichtung unendlich fortgesetzte Gerade.
+> 2. Die Abbruchentfernung `d_max` ist der größte dieser Abstände über alle vier Ecken und beide Außengrenzen. Abstände zu beiden Seiten werden weder addiert noch verrechnet.
+> 3. Liegt keine Ecke außerhalb, ist `d_max = 0`.
+>
+> Die vier Ecken genügen: Bei einer geraden Außengrenze liegt der äußerste Punkt eines Rechtecks immer auf mindestens einer Ecke. Die Messung entspricht dem größten seitlichen Überstand des Fahrzeugs. **[FOLGERUNG]**
+>
+> **Abbruchbedingung [D28, D30]**
+>
+> ```text
+> d_max(t) ≥ 2,00 m
+> ```
+>
+> 1. Die Simulation bricht am ersten Zeitpunkt ab, an dem die Bedingung erfüllt ist. Exakt 2,00 m genügen.
+> 2. Dieser Zeitpunkt wird auch innerhalb eines Simulationsschritts erkannt. Eine Prüfung nur am Ende des Schritts genügt nicht.
+> 3. Die Bewegung wird nur bis zu diesem Zeitpunkt berechnet. Das Fahrzeug bleibt in der dort tatsächlich erreichten Lage stehen; der Rest des Schritts wird nicht ausgeführt.
+> 4. Die Fahrzeugposition wird nicht nachträglich korrigiert. Insbesondere wird keine weiter außen liegende Lage berechnet und danach auf die Abbruchgrenze zurückgesetzt.
+> 5. Die Simulation wechselt in den Zustand „Abgebrochen“ (Abschnitt 6).
+>
+> **[TECHNISCH OFFEN]** Bewegungsbahn innerhalb eines Simulationsschritts, Verfahren zur Bestimmung des ersten Zeitpunkts und numerische Toleranz. Das Verfahren muss bei gleichen Eingaben dasselbe Ergebnis liefern.
+
+### Offene Punkte
+
+- Version 1.1 ist nicht freigegeben. Bis zur Freigabe gilt Version 1 mit offenem O1-001.
+- PR #6 ist noch nicht zusammengeführt.
+- Technisch offen bleiben: Bewegungsbahn innerhalb eines Schritts, Suchverfahren und Toleranz für 2,00 m, Fahrzeug- und Fahrbahnmaße, Berührung der Fahrbahngrenze bei `offRoad`. D30 regelt Letzteres nicht.
+- Der Sonderfall einer Fahrzeugbreite von genau 2 m hat keine sichtbare Auswirkung mehr: Der Abbruch erfolgt in jedem Fall und die Markierung ist bei teilweisem wie vollständigem Verlassen rot.
+- Nächster Schritt: Übernahme und Freigabe von Version 1.1 durch den Projektinhaber, danach Auftrag für die technischen Spezifikationen.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Zu bestätigen – `specs/product-stufe-1.md`, 5.7:** Ist die Halteposition zum Zeitpunkt des Übertritts gemeint? Mit der Freigabe von Version 1.1 gilt das als bestätigt.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1.md`: durch Version 1.1 ersetzen. Betroffen sind Kopf, 1, 3.1 (P1-009, P1-010), 5.5, 5.6, 5.7, 8.2 (QA-17 bis QA-21, QA-31, neu QA-39 und QA-40), 9, 10, 11, 12 und Anhang A.
+- `README.md`, Freigabetabelle: Version 1.1 mit Status und Freigabedatum eintragen.
+- `docs/decisions.md`: D1 bis D30 eintragen.
+- `reports/simulation-berichte.md` (Simulations-Agent): Der Eintrag zu O1-001 weicht von Format A ab. Die Uhrzeit in der Kennung fehlt („22-xx“), der Auftrag steht nicht im Wortlaut, und die Abschnitte „Offene Punkte“ und „Abbruchgrund“ fehlen.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe. Dokumentprüfung des Textvorschlags: D1 bis D30 im Nachweis, QA-01 bis QA-40 lückenlos.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt; die Tabelle ist als Liste wiedergegeben.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt. Der Bericht des Simulations-Agenten wurde auf ausdrücklichen Wunsch vor der Zusammenführung auf dessen Branch gelesen.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Annahmen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde in dieser Sitzung erst am Ende angelegt, nicht fortlaufend.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
