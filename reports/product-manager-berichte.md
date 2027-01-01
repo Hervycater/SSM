@@ -943,3 +943,458 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe. Git weist alle vier Versch
 9. Bericht vollständig, committet und mit korrektem Status: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: PR #5 eröffnet.
+
+
+## 2027-01-01_21-46_product-manager_o1-001-einarbeiten
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: `specs/product-stufe-1.md` (Version 1, `main`, Commit `bcec6ca`, unverändert); Analyse des Simulations-Agenten auf `agent/simulation` (Commit `374f51d`, PR #6, noch nicht zusammengeführt). Wortlaut:
+
+> Der simulations-agent hat seine Arbeit erledigt. Ließ seine Analyse. Ich teile dir meine Entscheidungen mit.
+>
+> Zusammenfassung der Entscheidungen zu O1-001
+> 1. Messregel: Größter senkrechter Abstand einer der vier Fahrzeugecken zur jeweiligen äußeren Fahrbahngrenze
+> 2. Prüfung: Erkennung des ersten Grenzübertritts innerhalb eines Simulationsschritts
+> 3. Referenzpunkt: Geometrischer Fahrzeugmittelpunkt
+> 4. Grenzberührung: Abbruch bereits bei exakt 2,00 m
+>
+> Die resultierende Abbruchbedingung lautet: \[ d_{\max}(t)\geq 2{,}00\,\text{m} \]
+>
+> Dabei bezeichnet \(d_{\max}(t)\) den größten Abstand einer Fahrzeugecke außerhalb der Fahrbahn, gemessen senkrecht zur jeweiligen äußeren Fahrbahngrenze.
+>
+> Der Abbruch erfolgt am ersten Zeitpunkt innerhalb des Simulationsschritts, an dem diese Bedingung erfüllt ist. Die Fahrzeugposition wird nicht nachträglich korrigiert.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- Analyse zu O1-001 auf `agent/simulation` gelesen und die Zahlenwerte zum Zeitschritt nachgerechnet; sie stimmen.
+- Die vier Festlegungen mit D1 bis D26 abgeglichen: keine Widersprüche.
+- Vollständigen Textvorschlag für Version 1.1 von `specs/product-stufe-1.md` erstellt. Er liegt dem Projektinhaber in der Projektbibliothek als `specs/product-stufe-1-version-1.1.md` vor, nicht im Repository.
+- Zuvor am selben Tag: Auftragstext für den Simulations-Agenten nach dem Feedback des Projektinhabers überarbeitet (Projektbibliothek, `auftraege/simulations-agent-o1-001.md`).
+- Im Repository wurde nur diese Berichtsdatei geändert.
+- Der Projektinhaber hat am selben Tag die Zeile „Stand“ der `README.md` direkt auf diesem Branch geändert (Commit `4c1261b`). Die Änderung wurde unverändert übernommen und fehlt noch auf `main`.
+
+### Besprochen und entschieden
+
+Die Nummern D27 bis D30 sind ein Vorschlag des Product Managers; der Inhalt stammt vom Projektinhaber.
+
+- **Entscheidung D27:** Gemessen wird der größte senkrechte Abstand einer der vier Fahrzeugecken zur jeweiligen Außengrenze.
+- **Entscheidung D28:** Der erste Grenzübertritt wird innerhalb eines Simulationsschritts erkannt; keine nachträgliche Korrektur der Position.
+- **Entscheidung D29:** Referenzpunkt ist der geometrische Fahrzeugmittelpunkt.
+- **Entscheidung D30:** Abbruch bereits bei exakt 2,00 m.
+
+### Annahmen und Vorschläge
+
+- **Annahme zur Halteposition (D28):** Das Fahrzeug bleibt in der Lage stehen, die es zum Zeitpunkt des Übertritts erreicht hat. Die Bewegung wird nur bis dorthin berechnet. Die Lage am Ende des Schritts würde der Vorgabe „Abbruch am ersten Zeitpunkt“ widersprechen.
+- **Annahme zum Referenzpunkt (D29):** Er gilt für Position und Drehung, weil die Rückfrage des Simulations-Agenten beides betraf.
+- **Vorschlag zur Version:** 1.1, weil die Entscheidung eine bestehende Lücke schließt.
+
+Kern des Textvorschlags (Abschnitt 5.7):
+
+> **Messregel [D27]**
+>
+> 1. Für jede der vier Fahrzeugecken, die außerhalb einer Außengrenze liegt, wird der senkrechte Abstand zu dieser Außengrenze gemessen. Die Außengrenze gilt dabei als in Längsrichtung unendlich fortgesetzte Gerade.
+> 2. Die Abbruchentfernung `d_max` ist der größte dieser Abstände über alle vier Ecken und beide Außengrenzen. Abstände zu beiden Seiten werden weder addiert noch verrechnet.
+> 3. Liegt keine Ecke außerhalb, ist `d_max = 0`.
+>
+> Die vier Ecken genügen: Bei einer geraden Außengrenze liegt der äußerste Punkt eines Rechtecks immer auf mindestens einer Ecke. Die Messung entspricht dem größten seitlichen Überstand des Fahrzeugs. **[FOLGERUNG]**
+>
+> **Abbruchbedingung [D28, D30]**
+>
+> ```text
+> d_max(t) ≥ 2,00 m
+> ```
+>
+> 1. Die Simulation bricht am ersten Zeitpunkt ab, an dem die Bedingung erfüllt ist. Exakt 2,00 m genügen.
+> 2. Dieser Zeitpunkt wird auch innerhalb eines Simulationsschritts erkannt. Eine Prüfung nur am Ende des Schritts genügt nicht.
+> 3. Die Bewegung wird nur bis zu diesem Zeitpunkt berechnet. Das Fahrzeug bleibt in der dort tatsächlich erreichten Lage stehen; der Rest des Schritts wird nicht ausgeführt.
+> 4. Die Fahrzeugposition wird nicht nachträglich korrigiert. Insbesondere wird keine weiter außen liegende Lage berechnet und danach auf die Abbruchgrenze zurückgesetzt.
+> 5. Die Simulation wechselt in den Zustand „Abgebrochen“ (Abschnitt 6).
+>
+> **[TECHNISCH OFFEN]** Bewegungsbahn innerhalb eines Simulationsschritts, Verfahren zur Bestimmung des ersten Zeitpunkts und numerische Toleranz. Das Verfahren muss bei gleichen Eingaben dasselbe Ergebnis liefern.
+
+### Offene Punkte
+
+- Version 1.1 ist nicht freigegeben. Bis zur Freigabe gilt Version 1 mit offenem O1-001.
+- PR #6 ist noch nicht zusammengeführt.
+- Technisch offen bleiben: Bewegungsbahn innerhalb eines Schritts, Suchverfahren und Toleranz für 2,00 m, Fahrzeug- und Fahrbahnmaße, Berührung der Fahrbahngrenze bei `offRoad`. D30 regelt Letzteres nicht.
+- Der Sonderfall einer Fahrzeugbreite von genau 2 m hat keine sichtbare Auswirkung mehr: Der Abbruch erfolgt in jedem Fall und die Markierung ist bei teilweisem wie vollständigem Verlassen rot.
+- Nächster Schritt: Übernahme und Freigabe von Version 1.1 durch den Projektinhaber, danach Auftrag für die technischen Spezifikationen.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Zu bestätigen – `specs/product-stufe-1.md`, 5.7:** Ist die Halteposition zum Zeitpunkt des Übertritts gemeint? Mit der Freigabe von Version 1.1 gilt das als bestätigt.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1.md`: durch Version 1.1 ersetzen. Betroffen sind Kopf, 1, 3.1 (P1-009, P1-010), 5.5, 5.6, 5.7, 8.2 (QA-17 bis QA-21, QA-31, neu QA-39 und QA-40), 9, 10, 11, 12 und Anhang A.
+- `README.md`, Freigabetabelle: Version 1.1 mit Status und Freigabedatum eintragen.
+- `docs/decisions.md`: D1 bis D30 eintragen.
+- `reports/simulation-berichte.md` (Simulations-Agent): Der Eintrag zu O1-001 weicht von Format A ab. Die Uhrzeit in der Kennung fehlt („22-xx“), der Auftrag steht nicht im Wortlaut, und die Abschnitte „Offene Punkte“ und „Abbruchgrund“ fehlen.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe. Dokumentprüfung des Textvorschlags: D1 bis D30 im Nachweis, QA-01 bis QA-40 lückenlos.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt; die Tabelle ist als Liste wiedergegeben.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt. Der Bericht des Simulations-Agenten wurde auf ausdrücklichen Wunsch vor der Zusammenführung auf dessen Branch gelesen.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Annahmen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde in dieser Sitzung erst am Ende angelegt, nicht fortlaufend.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
+
+## 2027-01-01_22-04_product-manager_feedback-version-1-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Textvorschlag für Version 1.1 von `specs/product-stufe-1.md` (Projektbibliothek); `main`, Commit `ec994e4`. Wortlaut des Projektinhabers:
+
+> Mein Feedback zu product-stufe-1-version1.1.md
+>
+> Drei Punkte:
+> Punkt 1 – Exakte Grenzberührung bei offRoad
+>
+> In Abschnitt 5.6 steht:
+> offRoad = false, wenn das gesamte Fahrzeugrechteck innerhalb der beiden Außengrenzen liegt.
+>
+> Gleichzeitig wird die technische Behandlung der exakten Berührung einer Außengrenze ausdrücklich als offen bezeichnet.
+>
+> Das ist grundsätzlich richtig erkannt. Allerdings könnte die Formulierung „innerhalb“ bereits als Festlegung verstanden werden, dass eine Berührung noch als innerhalb gilt.
+>
+> Ich würde den Product-Manager bitten, diese Formulierung ausdrücklich neutral zu halten. D30 entscheidet nur über die 2-Meter-Abbruchgrenze, nicht über den Zustand offRoad.
+>
+> Punkt 2 – Numerische Toleranz bei QA-39
+>
+> QA-39 verlangt, dass das Fahrzeug am ersten Grenzübertritt mit d_max = 2,00 m stehen bleibt.
+>
+> Das ist als Sollverhalten richtig. Allerdings ist die numerische Toleranz laut Abschnitt 8.1 noch offen.
+>
+> Das ist kein konzeptioneller Fehler, aber bei der späteren technischen Spezifikation muss geklärt werden, wie diese Gleichheit numerisch geprüft wird. Andernfalls könnte QA einen korrekten Algorithmus wegen Rundungsabweichungen beanstanden.
+>
+> Punkt 3 – Bewegungsbahn innerhalb eines Simulationsschritts
+>
+> Abschnitt 5.7 lässt die konkrete Bewegungsbahn und das Verfahren zur Bestimmung des ersten Grenzübertritts ausdrücklich offen.
+>
+> Das ist gut. Diese Frage gehört tatsächlich in die technische Spezifikation und sollte nicht nachträglich durch die Produktspezifikation vorweggenommen werden.
+>
+> Wichtig ist allerdings: Die technische Umsetzung muss auch bei Beschleunigung und veränderlicher Drehrate zuverlässig funktionieren. Die bisherige Analyse mit konstanten Werten innerhalb eines Zeitschritts reicht dafür nicht als allgemeiner Nachweis.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- `main` gemergt (enthält jetzt PR #6) und geprüft: `specs/product-stufe-1.md` ist dort weiterhin Version 1.
+- Punkt 1: Textvorschlag für Version 1.1 neutral formuliert. Geändert sind die Begriffsdefinition von `offRoad`, 5.6, 5.8, QA-18, QA-31 und die Erläuterung zu QA-31.
+- Punkte 2 und 3: Auftragsentwurf für die technischen Spezifikationen um die Abschnitte 4.1 (numerische Prüfung) und 4.2 (Nachweis bei veränderlicher Bewegung) ergänzt; 3.2 bis 3.4, Wertetabelle und Abschnitt 5 angepasst.
+- Zuvor am selben Tag: diesen Auftragsentwurf in der Projektbibliothek angelegt (`auftraege/product-manager-technische-spezifikationen-stufe-1.md`). Er ist nicht erteilt.
+- Im Repository wurde nur diese Berichtsdatei geändert. Beide Texte liegen in der Projektbibliothek.
+
+### Besprochen und entschieden
+
+- Der Projektinhaber stellt klar: D30 entscheidet nur über die Abbruchgrenze von 2,00 m, nicht über `offRoad`.
+- Numerische Prüfung und Bewegungsbahn gehören in die technische Spezifikation. Die Analyse mit konstanten Werten im Zeitschritt reicht nicht als allgemeiner Nachweis.
+
+### Annahmen und Vorschläge
+
+- **Vorschlag:** Rechentoleranz der Simulation und Prüftoleranz von QA getrennt festlegen. Keine der beiden verschiebt die Abbruchgrenze.
+- **Annahme:** Das Feedback zu QA-39 gilt auch für QA-20, weil dort ebenfalls bei genau 2,00 m geprüft wird.
+
+Kern der Neufassung von 5.6:
+
+> | `offRoad` | Bedingung |
+> |---|---|
+> | `false` | Das gesamte Fahrzeugrechteck liegt zwischen den beiden Außengrenzen und berührt keine von ihnen. |
+> | `true` | Mindestens ein Teil des Fahrzeugrechtecks ragt über eine Außengrenze hinaus. |
+> | nicht festgelegt | Das Fahrzeugrechteck berührt eine Außengrenze exakt, ohne über eine Außengrenze hinauszuragen. |
+
+### Offene Punkte
+
+- Version 1.1 ist nicht freigegeben; auf `main` gilt Version 1.
+- Der Wert von `offRoad` bei exakter Berührung ist offen. Er bestimmt auch, ob die rote Markierung in diesem Fall sichtbar ist.
+- Nächster Schritt: Übernahme und Freigabe von Version 1.1 durch den Projektinhaber, Löschen der fünf leeren Dateien, danach Auftrag für die technischen Spezifikationen.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine neuen Rückfragen.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1.md`: durch den überarbeiteten Textvorschlag für Version 1.1 ersetzen. Die neutrale Formulierung fehlt auch in Version 1.
+- `README.md`, Freigabetabelle: Version 1.1 mit Freigabedatum eintragen.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe. Dokumentprüfung des Textvorschlags: D1 bis D30, P1-001 bis P1-026 und QA-01 bis QA-40 vollständig; Tabellenspalten stimmig.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Annahmen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde erst nach der Überarbeitung angelegt, nicht fortlaufend.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
+
+## 2027-01-01_22-09_product-manager_redaktion-version-1-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Textvorschlag für Version 1.1 von `specs/product-stufe-1.md` (Projektbibliothek); `main`, Commit `ec994e4`, dort weiterhin Version 1. Wortlaut des Projektinhabers:
+
+> Eine kleine redaktionelle Unstimmigkeit gibt es noch in P1-019: „Die Straße besteht getrennte, ununterbrochene Fahrtests …“ sollte vermutlich „Es sind getrennte, ununterbrochene Fahrtests …“ heißen. Außerdem würde ich bei P1-010 D27 in der Quellenangabe ergänzen und D27 bei P1-009 entfernen. D27 beschreibt die Messregel der Abbruchgrenze, nicht die allgemeine Steuerbarkeit außerhalb der Fahrbahn.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- P1-019 im Textvorschlag: „Es sind getrennte, ununterbrochene Fahrtests von je mindestens fünf Minuten vorwärts und rückwärts möglich.“
+- P1-009: D27 aus der Quellenangabe entfernt.
+- P1-010: D27 stand bereits in der Quellenangabe; keine Änderung.
+- Alle Verweise auf D27 bis D30 geprüft. D29 fehlte als Quelle bei P1-007 und ist ergänzt; die übrigen Verweise stimmen.
+- Im Repository wurde nur diese Berichtsdatei geändert.
+
+### Besprochen und entschieden
+
+- D27 beschreibt nur die Messregel der Abbruchgrenze, nicht die allgemeine Steuerbarkeit außerhalb der Fahrbahn.
+
+### Annahmen und Vorschläge
+
+- **Annahme:** P1-019 endet auf „möglich“, damit der vom Projektinhaber angefangene Satz vollständig ist. Die Anforderung bleibt gleich.
+- **Vorschlag:** D29 als Quelle bei P1-007, weil der Referenzpunkt in 5.5 zur Lenkung gehört und QA-40 ihn unter P1-007 prüft.
+
+### Offene Punkte
+
+- Version 1.1 ist nicht freigegeben; auf `main` gilt Version 1.
+- Nächster Schritt: unverändert gegenüber dem vorigen Eintrag.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine.
+
+### Änderungsbedarf an bestehenden Dateien
+
+- `specs/product-stufe-1.md`: durch den Textvorschlag für Version 1.1 ersetzen. Der Satz zu P1-019 steht auch in Version 1. Nicht geändert, nur vorgeschlagen.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` gemergt: erfüllt; seit dem vorigen Eintrag unverändert.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Annahmen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach der Korrektur angelegt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
+
+## 2027-01-01_22-22_product-manager_entscheidungen-d27-d30
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: `specs/product-stufe-1.1.md` (Version 1.1, `main`, Commit `4af1018`); Analyse O1-001 in `reports/simulation-berichte.md`. Wortlaut (Aufzählung in Abschnitt 3, Punkt 4 zusammengezogen):
+
+> Arbeitsauftrag: Entscheidungen D27 bis D30 dokumentieren  
+> Adressat: Product-Manager  
+> Projekt: DriveSim / SSM  
+> Zielbereich: `docs/decision/`  
+> 1. Ausgangslage und Ziel  
+> Der Projektinhaber hat im Rahmen der Analyse O1-001 vier Entscheidungen zur geometrischen 2-Meter-Abbruchgrenze getroffen.  
+> Diese Entscheidungen sind bislang in der Produktspezifikation Version 1.1 als D27 bis D30 enthalten. Sie sollen zusätzlich zentral im Entscheidungsbereich des Projekts dokumentiert werden.  
+> Ziel ist eine nachvollziehbare, eigenständige Entscheidungsdokumentation. Die bereits getroffenen Entscheidungen dürfen dabei weder verändert noch durch neue Interpretationen erweitert werden.  
+> 2. Verbindliche Entscheidungen  
+> D27 – Geometrische Messregel  
+> Die Entfernung zur Fahrbahn wird anhand der vier Fahrzeugecken gemessen.  
+> Für jede Fahrzeugecke, die außerhalb einer der beiden äußeren Fahrbahngrenzen liegt, wird der senkrechte Abstand zur entsprechenden, geradlinig und unendlich verlängert gedachten Fahrbahngrenze bestimmt.  
+> Maßgeblich ist der größte dieser Abstände über alle vier Fahrzeugecken und beide Fahrbahnseiten.  
+> D28 – Erkennung innerhalb eines Zeitschritts  
+> Die Simulation muss den ersten Zeitpunkt erkennen, an dem die Abbruchbedingung innerhalb eines Zeitschritts erreicht wird.  
+> Die Simulation wird an diesem Zeitpunkt angehalten. Das Fahrzeug verbleibt an seiner tatsächlichen Position und Orientierung auf der berechneten Bewegungstrajektorie.  
+> Eine nachträgliche Positionskorrektur ist nicht zulässig.  
+> D29 – Geometrischer Fahrzeugmittelpunkt  
+> Der geometrische Mittelpunkt des Fahrzeugrechtecks ist der translatorische Referenzpunkt des Fahrzeugs.  
+> Die Position und die Rotation des Fahrzeugs beziehen sich auf diesen Mittelpunkt.  
+> D30 – Abbruch bei exakt 2,00 Metern  
+> Die Simulation wird abgebrochen, sobald der maximale geometrische Abstand den Wert von 2,00 Metern erreicht oder überschreitet.  
+> Die Abbruchbedingung lautet:  
+> `d_max(t) >= 2.00 m`  
+> Der Abbruch erfolgt somit bereits bei exakt 2,00 Metern.  
+> 3. Arbeitsumfang  
+> 1. Prüfe die bestehende Struktur im Verzeichnis `docs/decision/`.  
+> 2. Lege dort eine geeignete Entscheidungsdokumentation für D27 bis D30 an.  
+> 3. Übernimm die vier Entscheidungen vollständig und inhaltlich unverändert.  
+> 4. Dokumentiere für jede Entscheidung mindestens: Entscheidungs-ID; Titel; Status: beschlossen; Entscheidungsdatum: 01.01.2027; Entscheidungstext; Bezug zur Analyse O1-001; Bezug zur Produktspezifikation Version 1.1  
+> 5. Stelle sicher, dass die Dokumentation eindeutig erkennen lässt, dass es sich um Entscheidungen des Projektinhabers handelt.  
+> 4. Einschränkungen  
+> * Ändere keine bestehende Produktspezifikation.  
+> * Ändere keine technischen Schnittstellenspezifikationen.  
+> * Führe keine Implementierung durch.  
+> * Triff keine zusätzlichen Produkt- oder Technikentscheidungen.  
+> * Verändere nicht die inhaltliche Bedeutung von D27 bis D30.  
+> * Ändere keine README-Datei.  
+> * Falls die vorgesehene Verzeichnisstruktur nicht existiert oder bereits eine geeignete Entscheidungsdatei vorhanden ist, dokumentiere dies im Bericht und nimm keine eigenmächtige Umstrukturierung vor.  
+> 5. Erwartetes Ergebnis  
+> * Eine neue oder – sofern bereits vorhanden und passend – ergänzte Entscheidungsdokumentation unter `docs/decision/`.  
+> * Alle vier Entscheidungen D27 bis D30 sind vollständig und eindeutig dokumentiert.  
+> * Ein Arbeitsbericht in `reports/`, der die angelegte oder ergänzte Datei nennt und die Durchführung nachvollziehbar zusammenfasst.  
+> 6. Definition of Session Done  
+> Der Auftrag ist abgeschlossen, wenn:  
+> * D27, D28, D29 und D30 dokumentiert sind.  
+> * Die Texte inhaltlich mit den bestätigten Entscheidungen und der Produktspezifikation Version 1.1 übereinstimmen.  
+> * Keine nicht beauftragten Dateien verändert wurden.  
+> * Der Arbeitsbericht erstellt wurde.  
+> * Die Änderungen auf dem Branch des Product-Managers vorliegen und zur Prüfung bereitstehen.  
+> Wichtig: Dieser Auftrag dient ausschließlich der Dokumentation bereits getroffener Entscheidungen. Er erteilt keine Freigabe für Änderungen an der Produktspezifikation oder für die Implementierung.  
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- Struktur geprüft: `docs/decision/` existiert auf `main` nicht. Vorhanden ist die leere Datei `docs/decisions.md`, die laut README für Entscheidungen vorgesehen ist.
+- Keine Entscheidungsdatei im Repository angelegt oder ergänzt. Gründe stehen unter „Rückfragen und Folgeentscheidungen“.
+- Vollständige Dokumentation von D27 bis D30 unten als Eintragsvorschlag aufgenommen. Derselbe Text liegt in der Projektbibliothek als `docs/entscheidungen-d27-bis-d30.md`.
+- Die vier Texte mit `specs/product-stufe-1.1.md` verglichen: keine inhaltlichen Widersprüche.
+- Im Repository wurde nur diese Berichtsdatei geändert.
+
+### Besprochen und entschieden
+
+- **Entscheidung D27 bis D30:** Der Projektinhaber hat die Entscheidungstexte im Arbeitsauftrag ausformuliert. Maßgeblicher Wortlaut siehe Eintragsvorschlag.
+- Der Text zu D28 bestätigt die bisherige Annahme zur Halteposition: Das Fahrzeug bleibt dort stehen, wo es die Abbruchgrenze erreicht.
+
+### Annahmen und Vorschläge
+
+**Abgleich mit Version 1.1:** Die Spezifikation ist an zwei Stellen ausführlicher, ohne dem Auftrag zu widersprechen. Diese Zusätze sind nicht in die Entscheidungstexte übernommen.
+
+- D27: In 5.7 steht zusätzlich, dass Abstände beider Seiten weder addiert noch verrechnet werden und `d_max = 0` gilt, wenn keine Ecke außerhalb liegt.
+- D28: In 5.7 steht zusätzlich, dass eine Prüfung nur am Ende des Schritts nicht genügt und der Rest des Schritts nicht ausgeführt wird.
+
+**Eintragsvorschlag für `docs/decisions.md`:**
+
+> Der Projektinhaber hat diese Entscheidungen getroffen. Der Product Manager hat sie nur dokumentiert; die Entscheidungstexte stammen wörtlich aus dem Arbeitsauftrag des Projektinhabers vom 01.01.2027.
+>
+> ### D27 – Geometrische Messregel
+>
+> - **Entscheidungs-ID:** D27
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Messregel) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Die Entfernung zur Fahrbahn wird anhand der vier Fahrzeugecken gemessen.
+>
+> Für jede Fahrzeugecke, die außerhalb einer der beiden äußeren Fahrbahngrenzen liegt, wird der senkrechte Abstand zur entsprechenden, geradlinig und unendlich verlängert gedachten Fahrbahngrenze bestimmt.
+>
+> Maßgeblich ist der größte dieser Abstände über alle vier Fahrzeugecken und beide Fahrbahnseiten.
+>
+> ### D28 – Erkennung innerhalb eines Zeitschritts
+>
+> - **Entscheidungs-ID:** D28
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Abbruchbedingung) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Die Simulation muss den ersten Zeitpunkt erkennen, an dem die Abbruchbedingung innerhalb eines Zeitschritts erreicht wird.
+>
+> Die Simulation wird an diesem Zeitpunkt angehalten. Das Fahrzeug verbleibt an seiner tatsächlichen Position und Orientierung auf der berechneten Bewegungstrajektorie.
+>
+> Eine nachträgliche Positionskorrektur ist nicht zulässig.
+>
+> ### D29 – Geometrischer Fahrzeugmittelpunkt
+>
+> - **Entscheidungs-ID:** D29
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.5 (Referenzpunkt) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Der geometrische Mittelpunkt des Fahrzeugrechtecks ist der translatorische Referenzpunkt des Fahrzeugs.
+>
+> Die Position und die Rotation des Fahrzeugs beziehen sich auf diesen Mittelpunkt.
+>
+> ### D30 – Abbruch bei exakt 2,00 Metern
+>
+> - **Entscheidungs-ID:** D30
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Abbruchbedingung) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Die Simulation wird abgebrochen, sobald der maximale geometrische Abstand den Wert von 2,00 Metern erreicht oder überschreitet.
+>
+> Die Abbruchbedingung lautet:
+>
+> `d_max(t) >= 2.00 m`
+>
+> Der Abbruch erfolgt somit bereits bei exakt 2,00 Metern.
+
+### Offene Punkte
+
+- D27 bis D30 stehen noch nicht im Entscheidungsbereich `docs/`. Nächster Schritt: Übernahme durch den Projektinhaber.
+- D1 bis D26 sind dort ebenfalls nicht eingetragen.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend für die Ablage – `docs/decision/` oder `docs/decisions.md`:** Der Auftrag nennt als Ziel `docs/decision/`. Dieses Verzeichnis gibt es nicht, und es liegt außerhalb der Pfade, die README und Rollenanweisung dem Product Manager erlauben. Laut README ist die Zuständigkeitstabelle die Obergrenze, und kein Arbeitsauftrag verleiht Schreibrechte auf `docs/decisions.md`. Abschnitt 4 des Auftrags verlangt für diesen Fall eine Meldung statt einer Umstrukturierung. Trägt der Projektinhaber den Vorschlag in `docs/decisions.md` ein, oder erlaubt er ausdrücklich eine neue Datei unter `docs/decision/`?
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `docs/decisions.md`: Eintragsvorschlag übernehmen.
+- `README.md`, Freigabetabelle: Der Pfad lautet `specs/product-stufe-1.1md` statt `specs/product-stufe-1.1.md`, und als Version steht 1 statt 1.1.
+- `specs/product-stufe-1.1.md`, Kopf: Die Zeile „Dokument“ nennt noch `specs/product-stufe-1.md`.
+- `reports/simulation-berichte.md` (Simulations-Agent): Die Kennung des Eintrags zu O1-001 enthält „22-xx“ statt einer Uhrzeit. Ein Verweis auf die Kennung ist deshalb nicht eindeutig; der Vorschlag verweist auf die Datei.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Entscheidungstexte wörtlich übernommen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: von `agent/product-manager` nach `main` eröffnet. Er enthält auch die vorherigen Berichtseinträge und die README-Zeile „Stand“ des Projektinhabers (Commit `4c1261b`).
