@@ -2,7 +2,7 @@
 
 Prototyp eines Self-Driving-Car-Simulators in JavaScript. Ein Fahrzeug lernt mithilfe eines neuronalen Netzes und einer Try-and-Error-Schleife, auf einer dreispurigen, unendlich langen Straße mit zufälligem Verkehr zu fahren.
 
-**Stand:** Prototyp in Vorbereitung · Spezifikationen im Status Entwurf · Produktrahmen Version 0.1 in Überarbeitung
+**Stand:** Prototyp in Vorbereitung · Spezifikationen teilweise Freigegeben · Produktrahmen Version 0.1 in Überarbeitung
 
 ## Inhalt
 
