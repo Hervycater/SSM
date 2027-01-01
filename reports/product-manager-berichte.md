@@ -872,3 +872,54 @@ Keine Produkt- oder QA-Tests ausgeführt, weil der Auftrag nur Dokumentation umf
 9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: PR #1 aktualisiert.
+
+
+## 2027-01-01_21-06_product-manager_entwuerfe-archivieren
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Freigabeangaben in `README.md` und `specs/product-stufe-1.md` (`main`, Commit `91d0170`); die vier früheren Entwürfe zu Ausbaustufe 1 auf dem eigenen Branch; Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Jetzt müsste 1. vollkommen erledigt sein. Prüfe das.
+>
+> Nach der Prüfung schlage ich folgendes vor: ich würde die Entwürfe archivieren statt endgültig löschen. Dafür bietet sich beispielsweise dieser Pfad an:
+>
+> specs/history/product-stufe-1/
+>
+> Dort könnten die ursprünglichen Entwürfe gesammelt werden. Die freigegebene Fassung specs/product-stufe-1.md bleibt dagegen an ihrem aktuellen Ort.
+>
+> Wenn du keine Einwände hast, erstelle so einen Ordner und verschiebe die Entwürfe dorthin. Danach können wir an Punkt 2 (Plane deine Entscheidung zu O1-001 ein. Sie kommt in die Spezifikation, und du gibst die neue Version frei.) arbeiten.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+Noch offen
+
+### Besprochen und entschieden
+
+Noch offen
+
+### Annahmen und Vorschläge
+
+Noch offen
+
+### Offene Punkte
+
+Noch offen
+
+### Rückfragen und Folgeentscheidungen
+
+Noch offen
+
+### Änderungsbedarf an bestehenden Dateien
+
+Noch offen
+
+### Testergebnisse
+
+Noch offen
+
+### Selbstprüfung
+
+Noch offen
