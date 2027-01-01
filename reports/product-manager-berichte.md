@@ -1152,3 +1152,61 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe. Dokumentprüfung des Textv
 9. Bericht vollständig und committet: erfüllt. Er wurde erst nach der Überarbeitung angelegt, nicht fortlaufend.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
+
+## 2027-01-01_22-09_product-manager_redaktion-version-1-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Textvorschlag für Version 1.1 von `specs/product-stufe-1.md` (Projektbibliothek); `main`, Commit `ec994e4`, dort weiterhin Version 1. Wortlaut des Projektinhabers:
+
+> Eine kleine redaktionelle Unstimmigkeit gibt es noch in P1-019: „Die Straße besteht getrennte, ununterbrochene Fahrtests …“ sollte vermutlich „Es sind getrennte, ununterbrochene Fahrtests …“ heißen. Außerdem würde ich bei P1-010 D27 in der Quellenangabe ergänzen und D27 bei P1-009 entfernen. D27 beschreibt die Messregel der Abbruchgrenze, nicht die allgemeine Steuerbarkeit außerhalb der Fahrbahn.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- P1-019 im Textvorschlag: „Es sind getrennte, ununterbrochene Fahrtests von je mindestens fünf Minuten vorwärts und rückwärts möglich.“
+- P1-009: D27 aus der Quellenangabe entfernt.
+- P1-010: D27 stand bereits in der Quellenangabe; keine Änderung.
+- Alle Verweise auf D27 bis D30 geprüft. D29 fehlte als Quelle bei P1-007 und ist ergänzt; die übrigen Verweise stimmen.
+- Im Repository wurde nur diese Berichtsdatei geändert.
+
+### Besprochen und entschieden
+
+- D27 beschreibt nur die Messregel der Abbruchgrenze, nicht die allgemeine Steuerbarkeit außerhalb der Fahrbahn.
+
+### Annahmen und Vorschläge
+
+- **Annahme:** P1-019 endet auf „möglich“, damit der vom Projektinhaber angefangene Satz vollständig ist. Die Anforderung bleibt gleich.
+- **Vorschlag:** D29 als Quelle bei P1-007, weil der Referenzpunkt in 5.5 zur Lenkung gehört und QA-40 ihn unter P1-007 prüft.
+
+### Offene Punkte
+
+- Version 1.1 ist nicht freigegeben; auf `main` gilt Version 1.
+- Nächster Schritt: unverändert gegenüber dem vorigen Eintrag.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine.
+
+### Änderungsbedarf an bestehenden Dateien
+
+- `specs/product-stufe-1.md`: durch den Textvorschlag für Version 1.1 ersetzen. Der Satz zu P1-019 steht auch in Version 1. Nicht geändert, nur vorgeschlagen.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` gemergt: erfüllt; seit dem vorigen Eintrag unverändert.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Annahmen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach der Korrektur angelegt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
