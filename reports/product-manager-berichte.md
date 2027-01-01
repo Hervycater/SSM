@@ -1053,3 +1053,102 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe. Dokumentprüfung des Textv
 9. Bericht vollständig und committet: erfüllt. Er wurde in dieser Sitzung erst am Ende angelegt, nicht fortlaufend.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
+
+## 2027-01-01_22-04_product-manager_feedback-version-1-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Textvorschlag für Version 1.1 von `specs/product-stufe-1.md` (Projektbibliothek); `main`, Commit `ec994e4`. Wortlaut des Projektinhabers:
+
+> Mein Feedback zu product-stufe-1-version1.1.md
+>
+> Drei Punkte:
+> Punkt 1 – Exakte Grenzberührung bei offRoad
+>
+> In Abschnitt 5.6 steht:
+> offRoad = false, wenn das gesamte Fahrzeugrechteck innerhalb der beiden Außengrenzen liegt.
+>
+> Gleichzeitig wird die technische Behandlung der exakten Berührung einer Außengrenze ausdrücklich als offen bezeichnet.
+>
+> Das ist grundsätzlich richtig erkannt. Allerdings könnte die Formulierung „innerhalb“ bereits als Festlegung verstanden werden, dass eine Berührung noch als innerhalb gilt.
+>
+> Ich würde den Product-Manager bitten, diese Formulierung ausdrücklich neutral zu halten. D30 entscheidet nur über die 2-Meter-Abbruchgrenze, nicht über den Zustand offRoad.
+>
+> Punkt 2 – Numerische Toleranz bei QA-39
+>
+> QA-39 verlangt, dass das Fahrzeug am ersten Grenzübertritt mit d_max = 2,00 m stehen bleibt.
+>
+> Das ist als Sollverhalten richtig. Allerdings ist die numerische Toleranz laut Abschnitt 8.1 noch offen.
+>
+> Das ist kein konzeptioneller Fehler, aber bei der späteren technischen Spezifikation muss geklärt werden, wie diese Gleichheit numerisch geprüft wird. Andernfalls könnte QA einen korrekten Algorithmus wegen Rundungsabweichungen beanstanden.
+>
+> Punkt 3 – Bewegungsbahn innerhalb eines Simulationsschritts
+>
+> Abschnitt 5.7 lässt die konkrete Bewegungsbahn und das Verfahren zur Bestimmung des ersten Grenzübertritts ausdrücklich offen.
+>
+> Das ist gut. Diese Frage gehört tatsächlich in die technische Spezifikation und sollte nicht nachträglich durch die Produktspezifikation vorweggenommen werden.
+>
+> Wichtig ist allerdings: Die technische Umsetzung muss auch bei Beschleunigung und veränderlicher Drehrate zuverlässig funktionieren. Die bisherige Analyse mit konstanten Werten innerhalb eines Zeitschritts reicht dafür nicht als allgemeiner Nachweis.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- `main` gemergt (enthält jetzt PR #6) und geprüft: `specs/product-stufe-1.md` ist dort weiterhin Version 1.
+- Punkt 1: Textvorschlag für Version 1.1 neutral formuliert. Geändert sind die Begriffsdefinition von `offRoad`, 5.6, 5.8, QA-18, QA-31 und die Erläuterung zu QA-31.
+- Punkte 2 und 3: Auftragsentwurf für die technischen Spezifikationen um die Abschnitte 4.1 (numerische Prüfung) und 4.2 (Nachweis bei veränderlicher Bewegung) ergänzt; 3.2 bis 3.4, Wertetabelle und Abschnitt 5 angepasst.
+- Zuvor am selben Tag: diesen Auftragsentwurf in der Projektbibliothek angelegt (`auftraege/product-manager-technische-spezifikationen-stufe-1.md`). Er ist nicht erteilt.
+- Im Repository wurde nur diese Berichtsdatei geändert. Beide Texte liegen in der Projektbibliothek.
+
+### Besprochen und entschieden
+
+- Der Projektinhaber stellt klar: D30 entscheidet nur über die Abbruchgrenze von 2,00 m, nicht über `offRoad`.
+- Numerische Prüfung und Bewegungsbahn gehören in die technische Spezifikation. Die Analyse mit konstanten Werten im Zeitschritt reicht nicht als allgemeiner Nachweis.
+
+### Annahmen und Vorschläge
+
+- **Vorschlag:** Rechentoleranz der Simulation und Prüftoleranz von QA getrennt festlegen. Keine der beiden verschiebt die Abbruchgrenze.
+- **Annahme:** Das Feedback zu QA-39 gilt auch für QA-20, weil dort ebenfalls bei genau 2,00 m geprüft wird.
+
+Kern der Neufassung von 5.6:
+
+> | `offRoad` | Bedingung |
+> |---|---|
+> | `false` | Das gesamte Fahrzeugrechteck liegt zwischen den beiden Außengrenzen und berührt keine von ihnen. |
+> | `true` | Mindestens ein Teil des Fahrzeugrechtecks ragt über eine Außengrenze hinaus. |
+> | nicht festgelegt | Das Fahrzeugrechteck berührt eine Außengrenze exakt, ohne über eine Außengrenze hinauszuragen. |
+
+### Offene Punkte
+
+- Version 1.1 ist nicht freigegeben; auf `main` gilt Version 1.
+- Der Wert von `offRoad` bei exakter Berührung ist offen. Er bestimmt auch, ob die rote Markierung in diesem Fall sichtbar ist.
+- Nächster Schritt: Übernahme und Freigabe von Version 1.1 durch den Projektinhaber, Löschen der fünf leeren Dateien, danach Auftrag für die technischen Spezifikationen.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine neuen Rückfragen.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1.md`: durch den überarbeiteten Textvorschlag für Version 1.1 ersetzen. Die neutrale Formulierung fehlt auch in Version 1.
+- `README.md`, Freigabetabelle: Version 1.1 mit Freigabedatum eintragen.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe. Dokumentprüfung des Textvorschlags: D1 bis D30, P1-001 bis P1-026 und QA-01 bis QA-40 vollständig; Tabellenspalten stimmig.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Annahmen gekennzeichnet: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde erst nach der Überarbeitung angelegt, nicht fortlaufend.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
