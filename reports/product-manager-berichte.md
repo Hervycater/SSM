@@ -974,6 +974,7 @@ Bezug: `specs/product-stufe-1.md` (Version 1, `main`, Commit `bcec6ca`, unverän
 - Vollständigen Textvorschlag für Version 1.1 von `specs/product-stufe-1.md` erstellt. Er liegt dem Projektinhaber in der Projektbibliothek als `specs/product-stufe-1-version-1.1.md` vor, nicht im Repository.
 - Zuvor am selben Tag: Auftragstext für den Simulations-Agenten nach dem Feedback des Projektinhabers überarbeitet (Projektbibliothek, `auftraege/simulations-agent-o1-001.md`).
 - Im Repository wurde nur diese Berichtsdatei geändert.
+- Der Projektinhaber hat am selben Tag die Zeile „Stand“ der `README.md` direkt auf diesem Branch geändert (Commit `4c1261b`). Die Änderung wurde unverändert übernommen und fehlt noch auf `main`.
 
 ### Besprochen und entschieden
 
