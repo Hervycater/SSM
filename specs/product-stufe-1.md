@@ -1,6 +1,6 @@
 # Produktspezifikation – Ausbaustufe 1: Fahren
 
-**Status: ENTWURF – NICHT FREIGEGEBEN**
+**Status: FREIGEGEBEN – Version 1 – 01.01.2027**
 
 **Dokument:** `specs/product-stufe-1.md`  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1 „Fahren“ (auch „Produktstufe 1“)  
