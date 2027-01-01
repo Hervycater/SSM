@@ -1210,3 +1210,61 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe.
 9. Bericht vollständig und committet: erfüllt. Er wurde nach der Korrektur angelegt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: nicht verlangt. Der Bericht gelangt mit dem nächsten Pull Request nach `main`.
+
+## 2027-01-01_22-22_product-manager_entscheidungen-d27-d30
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: `specs/product-stufe-1.1.md` (Version 1.1, `main`, Commit `4af1018`); Analyse O1-001 in `reports/simulation-berichte.md`. Wortlaut (Aufzählung in Abschnitt 3, Punkt 4 zusammengezogen):
+
+> Arbeitsauftrag: Entscheidungen D27 bis D30 dokumentieren  
+> Adressat: Product-Manager  
+> Projekt: DriveSim / SSM  
+> Zielbereich: `docs/decision/`  
+> 1. Ausgangslage und Ziel  
+> Der Projektinhaber hat im Rahmen der Analyse O1-001 vier Entscheidungen zur geometrischen 2-Meter-Abbruchgrenze getroffen.  
+> Diese Entscheidungen sind bislang in der Produktspezifikation Version 1.1 als D27 bis D30 enthalten. Sie sollen zusätzlich zentral im Entscheidungsbereich des Projekts dokumentiert werden.  
+> Ziel ist eine nachvollziehbare, eigenständige Entscheidungsdokumentation. Die bereits getroffenen Entscheidungen dürfen dabei weder verändert noch durch neue Interpretationen erweitert werden.  
+> 2. Verbindliche Entscheidungen  
+> D27 – Geometrische Messregel  
+> Die Entfernung zur Fahrbahn wird anhand der vier Fahrzeugecken gemessen.  
+> Für jede Fahrzeugecke, die außerhalb einer der beiden äußeren Fahrbahngrenzen liegt, wird der senkrechte Abstand zur entsprechenden, geradlinig und unendlich verlängert gedachten Fahrbahngrenze bestimmt.  
+> Maßgeblich ist der größte dieser Abstände über alle vier Fahrzeugecken und beide Fahrbahnseiten.  
+> D28 – Erkennung innerhalb eines Zeitschritts  
+> Die Simulation muss den ersten Zeitpunkt erkennen, an dem die Abbruchbedingung innerhalb eines Zeitschritts erreicht wird.  
+> Die Simulation wird an diesem Zeitpunkt angehalten. Das Fahrzeug verbleibt an seiner tatsächlichen Position und Orientierung auf der berechneten Bewegungstrajektorie.  
+> Eine nachträgliche Positionskorrektur ist nicht zulässig.  
+> D29 – Geometrischer Fahrzeugmittelpunkt  
+> Der geometrische Mittelpunkt des Fahrzeugrechtecks ist der translatorische Referenzpunkt des Fahrzeugs.  
+> Die Position und die Rotation des Fahrzeugs beziehen sich auf diesen Mittelpunkt.  
+> D30 – Abbruch bei exakt 2,00 Metern  
+> Die Simulation wird abgebrochen, sobald der maximale geometrische Abstand den Wert von 2,00 Metern erreicht oder überschreitet.  
+> Die Abbruchbedingung lautet:  
+> `d_max(t) >= 2.00 m`  
+> Der Abbruch erfolgt somit bereits bei exakt 2,00 Metern.  
+> 3. Arbeitsumfang  
+> 1. Prüfe die bestehende Struktur im Verzeichnis `docs/decision/`.  
+> 2. Lege dort eine geeignete Entscheidungsdokumentation für D27 bis D30 an.  
+> 3. Übernimm die vier Entscheidungen vollständig und inhaltlich unverändert.  
+> 4. Dokumentiere für jede Entscheidung mindestens: Entscheidungs-ID; Titel; Status: beschlossen; Entscheidungsdatum: 01.01.2027; Entscheidungstext; Bezug zur Analyse O1-001; Bezug zur Produktspezifikation Version 1.1  
+> 5. Stelle sicher, dass die Dokumentation eindeutig erkennen lässt, dass es sich um Entscheidungen des Projektinhabers handelt.  
+> 4. Einschränkungen  
+> * Ändere keine bestehende Produktspezifikation.  
+> * Ändere keine technischen Schnittstellenspezifikationen.  
+> * Führe keine Implementierung durch.  
+> * Triff keine zusätzlichen Produkt- oder Technikentscheidungen.  
+> * Verändere nicht die inhaltliche Bedeutung von D27 bis D30.  
+> * Ändere keine README-Datei.  
+> * Falls die vorgesehene Verzeichnisstruktur nicht existiert oder bereits eine geeignete Entscheidungsdatei vorhanden ist, dokumentiere dies im Bericht und nimm keine eigenmächtige Umstrukturierung vor.  
+> 5. Erwartetes Ergebnis  
+> * Eine neue oder – sofern bereits vorhanden und passend – ergänzte Entscheidungsdokumentation unter `docs/decision/`.  
+> * Alle vier Entscheidungen D27 bis D30 sind vollständig und eindeutig dokumentiert.  
+> * Ein Arbeitsbericht in `reports/`, der die angelegte oder ergänzte Datei nennt und die Durchführung nachvollziehbar zusammenfasst.  
+> 6. Definition of Session Done  
+> Der Auftrag ist abgeschlossen, wenn:  
+> * D27, D28, D29 und D30 dokumentiert sind.  
+> * Die Texte inhaltlich mit den bestätigten Entscheidungen und der Produktspezifikation Version 1.1 übereinstimmen.  
+> * Keine nicht beauftragten Dateien verändert wurden.  
+> * Der Arbeitsbericht erstellt wurde.  
+> * Die Änderungen auf dem Branch des Product-Managers vorliegen und zur Prüfung bereitstehen.  
+> Wichtig: Dieser Auftrag dient ausschließlich der Dokumentation bereits getroffener Entscheidungen. Er erteilt keine Freigabe für Änderungen an der Produktspezifikation oder für die Implementierung.  
