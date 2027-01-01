@@ -872,3 +872,74 @@ Keine Produkt- oder QA-Tests ausgeführt, weil der Auftrag nur Dokumentation umf
 9. Bericht vollständig, fortlaufend, committet und mit korrektem Status: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: PR #1 aktualisiert.
+
+
+## 2027-01-01_21-06_product-manager_entwuerfe-archivieren
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Freigabeangaben in `README.md` und `specs/product-stufe-1.md` (`main`, Commit `91d0170`); die vier früheren Entwürfe zu Ausbaustufe 1 auf dem eigenen Branch; Fortschreibung dieser Berichtsdatei. Wortlaut:
+
+> Jetzt müsste 1. vollkommen erledigt sein. Prüfe das.
+>
+> Nach der Prüfung schlage ich folgendes vor: ich würde die Entwürfe archivieren statt endgültig löschen. Dafür bietet sich beispielsweise dieser Pfad an:
+>
+> specs/history/product-stufe-1/
+>
+> Dort könnten die ursprünglichen Entwürfe gesammelt werden. Die freigegebene Fassung specs/product-stufe-1.md bleibt dagegen an ihrem aktuellen Ort.
+>
+> Wenn du keine Einwände hast, erstelle so einen Ordner und verschiebe die Entwürfe dorthin. Danach können wir an Punkt 2 (Plane deine Entscheidung zu O1-001 ein. Sie kommt in die Spezifikation, und du gibst die neue Version frei.) arbeiten.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- Freigabeangaben auf `main` (Commit `91d0170`) geprüft. Erledigt sind Version, Datum und Status in der README-Tabelle, die Rücksetzung von `product.md` auf Entwurf, die Streichung des Absatzes „Verbindlichkeit“ und die Korrektur in Abschnitt 8.1. Nicht erledigt sind zwei Punkte, siehe „Änderungsbedarf“.
+- `main` in den Branch gemergt. Der Konflikt in `specs/product-stufe-1.md` wurde durch unveränderte Übernahme der Fassung von `main` gelöst.
+- Vier Entwürfe ohne inhaltliche Änderung nach `specs/history/product-stufe-1/` verschoben: `product-stufe-1-entwurf.md`, `product-stufe-1-entwurf2.md`, `product-stufe-1-ergaenzung-entwurf.md`, `product-stufe-1-ergaenzung-entwurf2.md`.
+- PR #5 von `agent/product-manager` nach `main` eröffnet. PR #1 war geschlossen und nicht zusammengeführt.
+
+### Besprochen und entschieden
+
+- **Entscheidung:** Die früheren Entwürfe werden unter `specs/history/product-stufe-1/` archiviert statt gelöscht. `specs/product-stufe-1.md` bleibt an ihrem Ort.
+- **Entscheidung:** Danach folgt die Arbeit an O1-001; die Entscheidung kommt in die Spezifikation, deren neue Version der Projektinhaber freigibt.
+
+### Annahmen und Vorschläge
+
+- **Annahme zur Zulässigkeit:** Die Verschiebung ist mit der README vereinbar. Die Dateien lagen nie auf `main`, gelten dort als neu hinzugefügt, bleiben inhaltlich unverändert und wurden ausdrücklich beauftragt.
+- **Annahme zum Pull Request:** Der Auftrag nennt keinen. Er wurde eröffnet, weil das Archiv nur so nach `main` gelangt.
+
+### Offene Punkte
+
+- Die Freigabe ist bis zur Korrektur der zwei Punkte unter „Änderungsbedarf“ nicht eindeutig.
+- O1-001 ist offen. Nächster Schritt: Der Projektinhaber korrigiert die zwei Punkte und erteilt dem Simulations-Agenten den Analyseauftrag.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend – O1-001 – `specs/product-stufe-1.md`, Abschnitt 10:** Messregel der 2-Meter-Abbruchgrenze. Entscheidung durch den Projektinhaber nach der Analyse des Simulations-Agenten.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `specs/product-stufe-1.md`, Zeile 3: „ENTWURF – NICHT FREIGEGEBEN“ durch „FREIGEGEBEN – Version 1 – 01.01.2027“ ersetzen. Die Angabe widerspricht Abschnitt 12 und der README.
+- `README.md`, Freigabetabelle: In zwei Zeilen steht `spec/` statt `specs/` (`product.md` und `product-stufe-1.md`).
+- Nicht dringend: `specs/product-stufe-1.md`, Anhang A, nennt die alten Pfade der Entwürfe. Die README beschreibt den Ordner `specs/history/` noch nicht und nennt in der Zeile „Stand“ alle Spezifikationen als Entwurf.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe. Git weist alle vier Verschiebungen als inhaltsgleich (100 %) aus.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag vollständig im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen: keine; die archivierten Dateien bleiben als Entwurf gekennzeichnet.
+5. Bestehende Spezifikationen inhaltlich unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig, committet und mit korrektem Status: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: PR #5 eröffnet.
