@@ -2,7 +2,7 @@
 
 Prototyp eines Self-Driving-Car-Simulators in JavaScript. Ein Fahrzeug lernt mithilfe eines neuronalen Netzes und einer Try-and-Error-Schleife, auf einer dreispurigen, unendlich langen Straße mit zufälligem Verkehr zu fahren.
 
-**Stand:** Prototyp in Vorbereitung · Spezifikationen im Status Entwurf · Produktrahmen Version 0.1 in Überarbeitung
+**Stand:** Prototyp in Vorbereitung · Spezifikationen teilweise Freigegeben · Produktrahmen Version 0.1 in Überarbeitung
 
 ## Inhalt
 
@@ -196,7 +196,7 @@ Eine vorhandene Spezifikationsdatei ist nicht automatisch verbindlich freigegebe
 
 | Spezifikation | Version | Status | Freigabe-Datum |
 |---|---|---|---|
-| `specs/product.md` | 0.1 | Entwurf | — |
+| `specs/product.md` | 0.1 | Entwurf | - |
 | `specs/simulation.md` | 0.1 | Entwurf | — |
 | `specs/road.md` | 0.1 | Entwurf | — |
 | `specs/traffic.md` | 0.1 | Entwurf | — |
@@ -204,6 +204,7 @@ Eine vorhandene Spezifikationsdatei ist nicht automatisch verbindlich freigegebe
 | `specs/neural-network.md` | 0.1 | Entwurf | — |
 | `specs/training.md` | 0.1 | Entwurf | — |
 | `specs/ui.md` | — | noch nicht angelegt | — |
+| `specs/product-stufe-1.1.md` | 1.1 | Freigegeben | 01.01.2027 |
 
 Auch `docs/architecture.md` braucht vor der Umsetzung die Freigabe des Projektinhabers. Stand: offen.
 
