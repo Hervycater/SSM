@@ -1398,3 +1398,396 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe.
 9. Bericht vollständig und committet: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: von `agent/product-manager` nach `main` eröffnet. Er enthält auch die vorherigen Berichtseinträge und die README-Zeile „Stand“ des Projektinhabers (Commit `4c1261b`).
+
+## 2027-01-01_23-02_product-manager_technische-spezifikationen-stufe-1
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: `main`, Commit `d10e390`; `specs/product-stufe-1.1.md` (Version 1.1, freigegeben); `docs/decisions.md` (D27 bis D30). Wortlaut:
+
+> Arbeitsauftrag: Technische Spezifikationen für Ausbaustufe 1 entwerfen  
+> Adressat: Product Manager  
+> Projekt: DriveSim / SSM  
+> Branch: `agent/product-manager`  
+> Zielbranch: `main`  
+> Ergebnis: Fünf technische Spezifikationsentwürfe, Version 0.1  
+> 1. Ausgangslage und Ziel  
+> Die Produktspezifikation für Ausbaustufe 1 wurde als Version 1.1 auf `main` freigegeben.  
+> Der nächste Schritt besteht darin, aus den freigegebenen Produktanforderungen technische Spezifikationen abzuleiten. Diese sollen den nachfolgenden Agenten (Simulation, UI und QA) eine gemeinsame, eindeutige technische Grundlage geben.  
+> Deine Aufgabe ist es, fünf neue technische Spezifikationsdateien als Entwürfe zu erstellen.  
+> Die Entwürfe dürfen keine neuen Produktentscheidungen treffen und müssen klar zwischen verbindlichen Anforderungen, technischen Vorschlägen und offenen Fragen unterscheiden.  
+> 2. Verbindliche Arbeitsgrundlage  
+> Arbeite ausschließlich auf Grundlage des aktuellen Stands von `main`.  
+> Berücksichtige insbesondere:  
+> * `README.md`  
+> * die geltenden Rollen- und Projektregeln  
+> * `specs/product-stufe-1.1.md` (Version 1.1, freigegeben)  
+> * `reports/simulation-berichte.md`, insbesondere die Analyse zu O1-001  
+> * `docs/decisions.md`  
+> Die Freigabetabelle in der README ist für DriveSim weiterhin verbindlich.  
+> Technische Rahmenbedingungen aus der README dürfen als Grundlage verwendet werden, sofern sie nicht im Widerspruch zu freigegebenen Entscheidungen stehen. Rahmenbedingungen, die nicht ausdrücklich beschlossen wurden, sind als Vorschläge zu kennzeichnen.  
+> Die fünf bisherigen leeren Spezifikationsdateien wurden bereits auf deiner Branch gelöscht. Lege die fünf Dateien neu an. Eine erneute Löschung ist nicht erforderlich.  
+> 3. Zu erstellende Dateien  
+> Erstelle die folgenden fünf Dateien in der angegebenen Reihenfolge:  
+> 3.1 `specs/product.md`  
+> Übergreifende technische Grundlagen:  
+> * Maßeinheiten und Zahlenformate  
+> * Koordinatensystem und Vorzeichenkonventionen  
+> * Winkeldefinition und Drehrichtung  
+> * Zeitmodell und Zeitschritte  
+> * IDs und Zustandsdefinitionen  
+> * Determinismus und Zufallszahlengenerierung  
+> * Seed-Verwendung  
+> * übergreifende technische Konventionen  
+> Achte darauf, bereits freigegebene Produktregeln nicht zu duplizieren oder abzuändern.  
+> Berücksichtige die Strukturvorgabe aus der README, insbesondere den dort referenzierten Abschnitt 6.  
+> 3.2 `specs/road.md`  
+> Technische Spezifikation der Fahrbahn:  
+> * Fahrbahnbreite und Fahrstreifen  
+> * Fahrbahnmittelpunkt und Begrenzungen  
+> * Geometrie der geraden, unendlich ausgedehnten Fahrbahn  
+> * Verhalten an der Fahrbahngrenze  
+> * Definition von `offRoad`  
+> * geometrische Grundlage der 2-Meter-Abbruchregel gemäß D27  
+> Die genaue Bedeutung von `offRoad` bei exaktem Kontakt mit der Fahrbahngrenze ist noch nicht abschließend entschieden. Behandle diesen Punkt als Vorschlag oder offene Frage, nicht als verbindliche Regel.  
+> 3.3 `specs/car.md`  
+> Technische Spezifikation des Fahrzeugs:  
+> * Fahrzeugabmessungen  
+> * Fahrzeugmittelpunkt als geometrischer Referenzpunkt gemäß D29  
+> * Fahrzeugrechteck und dessen vier Ecken  
+> * Beschleunigen, Bremsen und Ausrollen  
+> * Stillstand und Richtungswechsel  
+> * Geschwindigkeitsbegrenzung  
+> * Lenkverhalten vorwärts und rückwärts gemäß D26  
+> * Bewegungsmodell innerhalb eines Zeitschritts bei veränderlicher Geschwindigkeit und Giergeschwindigkeit  
+> Noch nicht freigegebene Fahrzeugparameter sind als Vorschläge zu kennzeichnen.  
+> 3.4 `specs/simulation.md`  
+> Technische Spezifikation der Simulation:  
+> * Simulationszustände und Zustandsübergänge  
+> * Ablauf eines Simulationsschritts  
+> * Verarbeitung von Eingaben  
+> * Verhalten bei Fokusverlust  
+> * Verhalten bei gleichzeitig eintretenden Abbruchbedingungen  
+> * Initialzustand  
+> * Abbruchbedingungen  
+> * Umgang mit ungültigen Befehlen  
+> * Trennung zwischen Simulation und UI  
+> Insbesondere sind D28 und D30 umzusetzen:  
+> * Die erste Überschreitung der 2-Meter-Abbruchgrenze innerhalb eines Zeitschritts ist zu erkennen.  
+> * Die Simulation hält an dem Zeitpunkt an, an dem die Abbruchbedingung erstmals erfüllt wird.  
+> * Es erfolgt keine nachträgliche Positionskorrektur.  
+> * Die Abbruchbedingung lautet `d_max(t) >= 2,00 m`.  
+> Beschreibe das notwendige Verfahren einschließlich seiner mathematischen Grundlagen und Grenzen.  
+> 3.5 `specs/ui.md`  
+> Technische Spezifikation der Benutzeroberfläche:  
+> * Tastatureingaben und deren Zuordnung  
+> * Tastaturfokus und Fokusverlust  
+> * Darstellung und Skalierung bei 1280 × 720  
+> * Zustandsabhängige Bedienelemente  
+> * rote Markierung und Meldungen  
+> * Geschwindigkeitsanzeige und Rundung  
+> * Anzeige der Fahrtrichtung im Stillstand  
+> * Schnittstelle zur Simulation  
+> Die UI darf keine eigene Physikberechnung, `offRoad`-Ermittlung oder Abbruchlogik implementieren.  
+> 4. Besondere technische Prüfaufträge  
+> 4.1 Parameter und Toleranzen  
+> Für folgende Werte können noch verbindliche Festlegungen fehlen:  
+> * Fahrzeuglänge und Fahrzeugbreite  
+> * Fahrstreifenbreite  
+> * Simulationszeitschritt  
+> * numerische Berechnungstoleranz für die Abbruchzeit  
+> * QA-Testtoleranzen  
+> Falls ein Wert nicht verbindlich festgelegt ist, entwickle einen begründeten technischen Vorschlag.  
+> Kennzeichne jeden solchen Wert ausdrücklich als nicht freigegebenen Vorschlag und dokumentiere die Begründung sowie die Auswirkungen.  
+> Unterscheide ausdrücklich zwischen:  
+> * numerischer Berechnungstoleranz der Simulation  
+> * Toleranz bei der Überprüfung von Testergebnissen  
+> Eine Toleranz darf die freigegebene Abbruchgrenze von exakt 2,00 m nicht verschieben. Insbesondere darf sie nicht dazu führen, dass die Simulation erst nachträglich korrigiert oder die Abbruchbedingung verändert wird.  
+> 4.2 Geometrische Abbruchregel innerhalb eines Zeitschritts  
+> Untersuche die Bewegung des Fahrzeugs innerhalb eines Zeitschritts bei veränderlicher Geschwindigkeit und Giergeschwindigkeit.  
+> Der Nachweis muss insbesondere berücksichtigen:  
+> * Beschleunigen und gleichzeitiges Lenken  
+> * Bremsen bis zum Stillstand und gleichzeitiges Lenken  
+> * Rückwärtsfahrt und gleichzeitiges Lenken  
+> * kurzzeitige Überschreitung der Abbruchgrenze mit anschließendem Zurückkehren unter die Grenze  
+> * Wechsel der maßgeblichen Fahrzeugecke  
+> * beide äußeren Fahrbahngrenzen  
+> * exakte Berührung der Abbruchgrenze  
+> Es muss nachvollziehbar geklärt werden, ob das vorgeschlagene Verfahren die erste Grenzüberschreitung zuverlässig erkennt oder ob zwischen zwei Messpunkten eine Überschreitung unentdeckt bleiben könnte.  
+> Wichtig: Behaupte keinen mathematischen Nachweis, wenn dieser nicht erbracht wurde. Wenn die Zuverlässigkeit nicht bewiesen werden kann, dokumentiere:  
+> 1. welche Fälle sicher abgedeckt sind,  
+> 2. welche Fälle nicht sicher abgedeckt sind,  
+> 3. welche Annahmen dem Verfahren zugrunde liegen,  
+> 4. welche offene technische Frage daraus entsteht.  
+> D28 und D30 bleiben dabei unverändert verbindlich.  
+> 5. Vollständigkeits- und Konsistenzprüfung  
+> Prüfe vor Abschluss:  
+> 1. Sind alle relevanten Anforderungen aus Abschnitt 9 und dem Bereich `TECHNISCH OFFEN` der Produktspezifikation berücksichtigt?  
+> 2. Sind sämtliche freigegebenen Entscheidungen D1 bis D30 korrekt berücksichtigt?  
+> 3. Widersprechen sich die fünf technischen Spezifikationen nicht?  
+> 4. Sind Produktregeln von technischen Implementierungsvorschlägen getrennt?  
+> 5. Sind die Anforderungen P1-001 bis P1-026 den technischen Spezifikationen zugeordnet?  
+> 6. Sind die QA-Testfälle QA-01 bis QA-40 den jeweiligen technischen Regeln zugeordnet?  
+> 7. Sind alle Testfälle technisch ausführbar, soweit die erforderlichen Festlegungen vorliegen?  
+> 8. Sind fehlende Voraussetzungen für einzelne QA-Testfälle ausdrücklich dokumentiert?  
+> 9. Sind alle Parameter und Toleranzen eindeutig als verbindlich oder vorgeschlagen gekennzeichnet?  
+> 10. Ist der Nachweis zur Erkennung der ersten Abbruchgrenzenüberschreitung erbracht oder sind seine Grenzen ausdrücklich dokumentiert?  
+> Umgang mit QA-01 bis QA-40  
+> Ordne jedem QA-Testfall die zugehörige technische Regel zu.  
+> Wenn ein Testfall aufgrund fehlender Produktentscheidungen oder technischer Festlegungen nicht eindeutig ausführbar ist:  
+> * kennzeichne ihn als noch nicht vollständig spezifiziert,  
+> * benenne die fehlende Festlegung,  
+> * formuliere die offene Frage,  
+> * triff keine eigene Entscheidung, um den Testfall scheinbar ausführbar zu machen.  
+> 6. Abgrenzung und Einschränkungen  
+> Du darfst:  
+> * neue technische Spezifikationsdateien erstellen,  
+> * technische Lösungsvorschläge entwickeln,  
+> * offene Fragen identifizieren,  
+> * Konsistenz- und Vollständigkeitsprüfungen durchführen.  
+> Du darfst nicht:  
+> * bestehende freigegebene Produktspezifikationen verändern,  
+> * die README verändern,  
+> * Rollen- oder Projektregeln verändern,  
+> * `docs/decisions.md` verändern,  
+> * Berichte anderer Agenten verändern,  
+> * Implementierungscode erstellen oder verändern,  
+> * Tests implementieren oder ausführen,  
+> * Produktentscheidungen treffen,  
+> * technische Vorschläge eigenständig als verbindlich festlegen,  
+> * Architekturentscheidungen vorwegnehmen, die nicht Teil dieses Auftrags sind.  
+> Technische Vorschläge, die das sichtbare Verhalten oder die Produktlogik beeinflussen, müssen ausdrücklich als Vorschläge oder offene Fragen gekennzeichnet werden.  
+> 7. Abschlussbericht  
+> Ergänze `reports/product-manager-berichte.md` nach dem geltenden Berichtsformat.  
+> Der Bericht muss enthalten:  
+> 7.1 Erstellte Dateien  
+> Für jede der fünf Dateien:  
+> * Dateiname  
+> * Zweck  
+> * wesentliche Inhalte  
+> * Status des Entwurfs  
+> 7.2 Übernommene Anforderungen  
+> Liste die verwendeten freigegebenen Anforderungen und Entscheidungen auf.  
+> 7.3 Technische Vorschläge  
+> Liste sämtliche nicht freigegebenen technischen Vorschläge auf, jeweils mit:  
+> * vorgeschlagenem Wert oder Verfahren  
+> * Begründung  
+> * Auswirkungen  
+> * erforderlicher Entscheidung  
+> 7.4 Offene Fragen  
+> Liste sämtliche offenen technischen und produktbezogenen Fragen auf.  
+> 7.5 QA-Zuordnung  
+> Dokumentiere die Zuordnung von QA-01 bis QA-40 und kennzeichne Testfälle, die noch nicht vollständig ausführbar sind.  
+> 7.6 Nachweis zur Abbruchregel  
+> Dokumentiere den mathematischen Nachweis oder die Grenzen des vorgeschlagenen Verfahrens.  
+> 7.7 Vorgeschlagene Entscheidungen  
+> Wenn technische Vorschläge eine Entscheidung des Projektinhabers erfordern, formuliere mögliche Einträge für `docs/decisions.md`.  
+> Ändere diese Datei nicht selbst.  
+> 7.8 Geänderte Dateien  
+> Liste alle neu angelegten und geänderten Dateien vollständig auf.  
+> 8. Definition of Session Done  
+> Der Auftrag ist abgeschlossen, wenn:  
+> * alle fünf technischen Spezifikationsdateien als Version 0.1 erstellt wurden,  
+> * die Vollständigkeits- und Konsistenzprüfung dokumentiert ist,  
+> * alle technischen Vorschläge ausdrücklich gekennzeichnet sind,  
+> * alle offenen Fragen dokumentiert sind,  
+> * die QA-Zuordnung vollständig vorliegt,  
+> * der Nachweis zur Abbruchregel erbracht oder seine Grenzen nachvollziehbar dokumentiert ist,  
+> * keine unzulässigen Dateien verändert wurden,  
+> * der Abschlussbericht vollständig ist,  
+> * ein Pull Request von `agent/product-manager` nach `main` erstellt wurde.  
+> Es ist keine Implementierung und keine Testausführung erforderlich.  
+> Wichtig: Alle fünf Spezifikationen sind Entwürfe. Sie gelten erst nach Prüfung und ausdrücklicher Freigabe durch den Projektinhaber als verbindlich.  
+> Der Projektinhaber übernimmt Review, Freigabe und Merge des Pull Requests.  
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+**Ausgangslage geprüft:** Version 1.1 ist in der Freigabetabelle als freigegeben eingetragen. `docs/decisions.md` enthält D27 bis D30. Die fünf leeren Dateien waren auf diesem Branch gelöscht, auf `main` sind sie noch vorhanden. Der Pull Request zeigt sie deshalb als geänderte statt als neue Dateien.
+
+**Erstellte Dateien (7.1)**, alle Version 0.1, ENTWURF, nicht freigegeben:
+
+| Datei | Zweck | Wesentliche Inhalte |
+|---|---|---|
+| `specs/product.md` | gemeinsame Grundlagen | Einheiten, Koordinaten, Zeit, Determinismus, Seed, Kennungen, Toleranzen in Abschnitt 6; Zuordnung P1-001 bis P1-026 |
+| `specs/road.md` | Straße | Maße, Endlosigkeit, `offRoad`, Berechnung von `d_max` |
+| `specs/car.md` | Fahrzeug | Maße, Ecken, Fahrphysik, Lenkung, Bewegungsbahn im Zeitschritt |
+| `specs/simulation.md` | Ablauf und Schnittstelle | Zustände, Schrittablauf, Abbruchverfahren mit Nachweis, Befehle, Zustandsfelder, zehn Prüffälle |
+| `specs/ui.md` | Oberfläche | Tasten, Fokus, Fahransicht, Schaltflächen, Meldungen, Anzeigen, Zeitsteuerung |
+
+**Übernommene Anforderungen (7.2):** P1-001 bis P1-026 und D1 bis D30 aus `product-stufe-1.1.md`, unverändert und nur durch Verweis. Abschnitt 9 und alle Stellen „TECHNISCH OFFEN“ sind einer Datei zugeordnet. Jede ist als Vorschlag festgelegt oder als Frage ausgewiesen.
+
+**Nachweis zur Abbruchregel (7.6):** `simulation.md`, 4.5, mit den Bahneigenschaften in `car.md`, 4.7.
+
+- Bewiesen, für die exakte Bahn und exakte Rechnung: Zwischen zwei Messpunkten bleibt kein Übertritt unentdeckt, der 2,00 m um mehr als rund 10⁻¹⁵ m übersteigt. Der Beweis nutzt eine obere Schranke von 32 m/s² für die seitliche Eckenbeschleunigung. Er gilt für Beschleunigen, Bremsen bis zum Stillstand, Richtungswechsel und Rückwärtsfahrt, jeweils mit Lenken, für kurze Übertritte, Wechsel der Ecke und beide Außengrenzen.
+- Nicht bewiesen: das Verhalten, wenn die Bahn 2,00 m nur berührt oder um weniger als den Rundungsfehler übersteigt (G1). Ebenso sind die Annahmen zu Rundungsfehlern (G2) und zur Näherung der Position (G3) nur rechnerisch belegt.
+- Zugesichert wird deshalb nur die Rechentoleranz von 10⁻⁹ m. Offene Frage dazu: TF-07.
+- D28 und D30 sind unverändert übernommen.
+
+**Geänderte Dateien (7.8):** neu `specs/product.md`, `specs/road.md`, `specs/car.md`, `specs/simulation.md`, `specs/ui.md`; fortgeschrieben `reports/product-manager-berichte.md`. Keine weiteren.
+
+### Besprochen und entschieden
+
+Keine neuen Entscheidungen. Der Projektinhaber hat den Auftrag erteilt und die leeren Dateien auf diesem Branch selbst gelöscht.
+
+### Annahmen und Vorschläge
+
+**Technische Vorschläge (7.3).** Keiner ist freigegeben. „Freigabe“ heißt: Der Vorschlag wird mit der Freigabe der Datei verbindlich. Steht zusätzlich eine TF-Nummer, ist vorher die Frage zu beantworten.
+
+| Nr. | Vorschlag | Begründung | Auswirkung | Entscheidung |
+|---|---|---|---|---|
+| TV-01 | SI-Einheiten und Radiant intern | einfache Formeln, eine Quelle je Größe | Umrechnung nur in der Oberfläche | Freigabe |
+| TV-02 | Zahlen doppelter Genauigkeit, keine Rundung in der Simulation | JavaScript-Standard | Rundung nur in Anzeigen | Freigabe |
+| TV-03 | `x` längs, `y` nach links, Winkel gegen den Uhrzeigersinn | mathematische Standardlage | legt Vorzeichen aller Schnittstellenwerte fest | Freigabe |
+| TV-04 | Zeitschritt 1/60 s | Vorschlag der README, passt zu 60 Hz | geht in die Schranken des Nachweises ein | Freigabe; TF-01 |
+| TV-05 | gleiche Eingabe je Schritt ergibt gleichen Zustand | Vorschlag der README | Grundlage für QA-38 | Freigabe; TF-01 |
+| TV-06 | Seed wird angenommen, in Stufe 1 ohne Wirkung; kein Zufallsgenerator | Stufe 1 hat keinen Zufall, README sieht den Seed vor | Schnittstelle bleibt für Stufe 2 passend | Freigabe; TF-01 |
+| TV-07 | englische technische Namen, Kennung `car-1`, vier Zustandsnamen | eindeutige Schnittstelle | gilt für Simulation, Oberfläche und QA | Freigabe |
+| TV-08 | Rechentoleranz 10⁻⁹ m; Prüftoleranz 10⁻⁶ (Länge, Winkel, Tempo, Zeit) | Trennung nach Auftrag 4.1 | macht QA-20 und QA-39 prüfbar, verschiebt 2,00 m nicht | Freigabe |
+| TV-09 | Spurbreite 3,50 m, Fahrbahn 10,50 m | übliche Breite, exakt darstellbar | sichtbares Platzangebot, Weg bis zur Grenze | Freigabe; TF-03 |
+| TV-10 | Straße ohne Abschnitte, unbegrenztes `x` | einfachste Form der Endlosigkeit | kein Speicherwachstum | Freigabe |
+| TV-11 | `offRoad = false` bei exakter Berührung | gleichbedeutend mit `d_max > 0` | rote Markierung erst bei echtem Überstand | Freigabe; TF-02 |
+| TV-12 | Fahrzeug 4,50 m × 1,75 m | Pkw-Größe, passt in die Spur, exakt darstellbar | vollständiges Verlassen vor dem Abbruch möglich | Freigabe; TF-03 |
+| TV-13 | Wechsel (Stillstand, Höchsttempo) mitten im Schritt | kein Fehler durch die Schrittlänge | Zeiten und Strecken wie in der Produktspezifikation | Freigabe |
+| TV-14 | Linkslenken rückwärts dreht im Uhrzeigersinn | Wortlaut von D13, Verhalten echter Autos | sichtbares Fahrverhalten rückwärts | Freigabe; TF-04 |
+| TV-15 | Bahn mit Gauß-Formeln, eine Bahn für Bewegung und Prüfung | veränderliches Tempo und Drehrate | Grundlage des Nachweises | Freigabe |
+| TV-16 | Befehle, Zustandsfelder, Rückmeldungen | README verlangt feste Namen | Vertrag zwischen Simulation und Oberfläche | Freigabe; TF-01 |
+| TV-17 | gehaltene Tasten wirken nach Start, Fortsetzen und Neustart | D2: aktiv, solange gedrückt | sofortiges Losfahren möglich | Freigabe; TF-05 |
+| TV-18 | Reihenfolge im Zeitschritt | eindeutiges Ergebnis bei mehreren Ereignissen | Abbruch geht einem späteren Fokusverlust vor | Freigabe |
+| TV-19 | Suche des ersten Übertritts durch Abschätzen und Halbieren | lückenlose Aussage zwischen Messpunkten | siehe Nachweis | Freigabe; TF-07 |
+| TV-20 | Startposition `x = 0`; Seed bleibt beim Neustart | einfachster Wert | Ausgangszustand vollständig bestimmt | Freigabe |
+| TV-21 | Tempo bleibt in Pause und nach Abbruch eingefroren | Fortsetzen braucht den Wert | Anzeige kann bei stehendem Bild ungleich 0 sein | Freigabe; TF-06 |
+| TV-22 | Prüfstart nur für QA | Lagen aus QA-20 und QA-39 sind durch Fahren nicht gezielt erreichbar | zusätzlicher Parameter, für Nutzer unsichtbar | Freigabe; TF-08 |
+| TV-23 | Tastenlage statt Zeichen; Fokusverlust über `blur` und `visibilitychange` | unabhängig von Umschalttaste | gehaltene Tasten nach Fokusverlust neu drücken | Freigabe |
+| TV-24 | vier feste Schaltflächen, nicht mögliche deaktiviert; Leertaste löst keine aus | Leertaste ist die Bremse | Bedienbarkeit | Freigabe |
+| TV-25 | Canvas 2D von oben, 15 px/m bei 1280 × 720, Fahrzeug längs mittig | README-Vorschlag, Bereich bis zur Grenze sichtbar | Aussehen der Fahransicht | Freigabe; TF-12, TF-01 |
+| TV-26 | Farben und Platz der Meldungen | deutliche Unterscheidung, Text zusätzlich zur Farbe | Aussehen | Freigabe |
+| TV-27 | ganze km/h, Plus- und Minuszeichen, 0 ohne Vorzeichen | Wortlaut „positives Vorzeichen“ | unter 0,5 km/h steht 0 | Freigabe; TF-09 |
+| TV-28 | „Vorwärts“, „Rückwärts“, „Stillstand“; Pfeil und Grad | Ausrichtung bleibt im Stillstand sichtbar | Anzeige im Stillstand geklärt | Freigabe |
+| TV-29 | Schritte nach Echtzeit, höchstens 15 je Bild, keine Interpolation | unabhängig von der Bildrate | zu langsame Rechner laufen verlangsamt | Freigabe; TF-10 |
+| TV-30 | lesender Prüfzugang `drivesim.getState()` | QA-37 braucht einen Vergleichswert | für Nutzer ohne Wirkung | Freigabe; TF-11 |
+
+**Vorschläge für `docs/decisions.md` (7.7).** Die Texte gelten nur, wenn der Projektinhaber so entscheidet. Nummern vergibt der Projektinhaber.
+
+1. *Maße:* Jede Spur ist 3,50 m breit. Das Fahrzeug ist 4,50 m lang und 1,75 m breit.
+2. *Zeitschritt:* Die Simulation rechnet mit einem festen Zeitschritt von 1/60 Sekunde.
+3. *Berührung der Außengrenze:* Bei exakter Berührung ohne Überstand ist `offRoad` `false`.
+4. *Rückwärtslenkung:* Bei Rückwärtsfahrt dreht eine Linkseingabe das Fahrzeug im Uhrzeigersinn, eine Rechtseingabe gegen den Uhrzeigersinn.
+5. *Toleranzen:* Die Rechentoleranz der Simulation beträgt 10⁻⁹ m, die Prüftoleranz von QA 10⁻⁶ m. Die Abbruchgrenze bleibt `d_max(t) ≥ 2,00 m`. Eine Berührung innerhalb der Rechentoleranz gilt nicht als Fehler.
+6. *Gehaltene Tasten:* Eine gedrückte Taste wirkt auch nach Start, Fortsetzen und Neustart. Nur der Fokusverlust setzt sie zurück.
+7. *Tempo beim Anhalten:* In „Pausiert“ und „Abgebrochen“ zeigt die Anzeige das Tempo beim Anhalten.
+8. *Geschwindigkeitsanzeige:* Ganze km/h mit Plus- oder Minuszeichen, 0 ohne Vorzeichen.
+9. *Prüfhilfen:* QA darf einen Prüfstart und einen lesenden Zugriff auf den Zustand nutzen. Die Oberfläche bietet beides dem Nutzer nicht an.
+10. *Langsame Rechner:* Kann die Echtzeit nicht gehalten werden, läuft die Simulation langsamer, ohne Schritte zu überspringen.
+11. *Fenstergröße:* 1280 × 720 bezeichnet die nutzbare Fläche im Browserfenster.
+12. *Technischer Rahmen:* Die Festlegungen der README unter „Technischer Rahmen“ sind verbindlich, soweit sie Ausbaustufe 1 betreffen.
+
+### Offene Punkte
+
+- Alle fünf Dateien sind Entwürfe. Umgesetzt werden darf erst nach Freigabe in der README-Tabelle.
+- `docs/architecture.md` ist leer und braucht laut README vor der Umsetzung ebenfalls eine Freigabe. Sie war nicht Teil des Auftrags.
+- Nächster Schritt: Fragen TF-01 bis TF-12 beantworten, danach Überarbeitung oder Freigabe.
+
+**Vollständigkeits- und Konsistenzprüfung (Auftrag, Abschnitt 5):**
+
+| Nr. | Ergebnis |
+|---:|---|
+| 1 | Ja. Abschnitt 9 und alle Stellen „TECHNISCH OFFEN“ sind zugeordnet. |
+| 2 | Ja. D1 bis D30 sind in den Dateien genannt und inhaltlich unverändert. |
+| 3 | Keine Widersprüche gefunden. Jede Regel steht an einer Stelle, alle Verweise zwischen den Dateien führen auf vorhandene Abschnitte. |
+| 4 | Ja, durch die Kennzeichnungen [P], [TV], [TF]. |
+| 5 | Ja, `product.md`, Abschnitt 4. |
+| 6 | Ja, Tabelle unten. |
+| 7 | Ja, sobald die jeweils genannten Festlegungen freigegeben sind. |
+| 8 | Ja, Tabelle unten. |
+| 9 | Ja. Alle Werte außerhalb der Produktspezifikation sind Vorschläge. |
+| 10 | Nachweis erbracht für die exakte Bahn, Grenzen G1 bis G3 dokumentiert. |
+
+**QA-Zuordnung (7.5).** 16 Prüfschritte sind mit den freigegebenen Produktregeln eindeutig, 24 noch nicht. „Vollständig spezifiziert“ heißt nicht, dass es schon etwas zu prüfen gibt; die Umsetzung fehlt.
+
+| QA | Technische Regel | Stand | Fehlende Festlegung |
+|---|---|---|---|
+| QA-01 | road 4.1; ui 4.3 | vollständig spezifiziert | – |
+| QA-02 | car 4.3, 4.4; ui 4.1 | vollständig spezifiziert | – |
+| QA-03 | car 4.3, 4.4; ui 4.1 | vollständig spezifiziert | – |
+| QA-04 | car 4.5; ui 4.1 | vollständig spezifiziert | – |
+| QA-05 | car 4.3, 4.4 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-06 | car 4.3, 4.5 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-07 | car 4.3, 4.5 | noch nicht vollständig spezifiziert | Drehsinn rückwärts (TF-04) |
+| QA-08 | car 4.3 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-09 | car 4.3, 4.4 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-10 | car 4.3, 4.4 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-11 | car 4.3, 4.4 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-12 | car 4.5 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-13 | car 4.5 | noch nicht vollständig spezifiziert | Drehsinn rückwärts (TF-04) |
+| QA-14 | car 4.5 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-15 | road 4.2; ui 4.3 | vollständig spezifiziert | – |
+| QA-16 | road 4.2; ui 4.3 | vollständig spezifiziert | – |
+| QA-17 | road 4.3 | noch nicht vollständig spezifiziert | Maße (TF-03); Ablesen von `offRoad` (TV-16, TF-11) |
+| QA-18 | road 4.3 | noch nicht vollständig spezifiziert | wie QA-17 |
+| QA-19 | simulation 4.3 | vollständig spezifiziert | – |
+| QA-20 | road 4.4; simulation 4.5, 4.8; ui 4.5 | noch nicht vollständig spezifiziert | Maße (TF-03), Toleranzen (TV-08), Prüfstart (TF-08) |
+| QA-21 | simulation 4.2, 4.6; ui 4.4 | vollständig spezifiziert | – |
+| QA-22 | simulation 4.2, 4.6 | vollständig spezifiziert | – |
+| QA-23 | simulation 4.2, 4.7 | vollständig spezifiziert | – |
+| QA-24 | simulation 4.6 | noch nicht vollständig spezifiziert | Startwerte und Zustandsfelder (TV-16, TV-20) |
+| QA-25 | simulation 4.7; ui 4.2 | vollständig spezifiziert | – |
+| QA-26 | ui 4.3, 4.4 | noch nicht vollständig spezifiziert | Bedeutung von 1280 × 720 (TF-12) |
+| QA-27 | ui 4.3, 4.8 | noch nicht vollständig spezifiziert | Bedeutung von 1280 × 720 (TF-12) |
+| QA-28 | ui 4.4 | vollständig spezifiziert | – |
+| QA-29 | ui 4.6 | noch nicht vollständig spezifiziert | Vorzeichen und Rundung (TF-09) |
+| QA-30 | ui 4.7 | vollständig spezifiziert | – |
+| QA-31 | road 4.3; ui 4.5 | noch nicht vollständig spezifiziert | Maße (TF-03): Ob vollständiges Verlassen möglich ist, hängt von der Breite ab |
+| QA-32 | ui 4.3, 4.4 | vollständig spezifiziert | – |
+| QA-33 | car 4.3, 4.4 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-34 | car 4.3, 4.4 | noch nicht vollständig spezifiziert | Messwerte und Prüftoleranz (TV-08, TV-16) |
+| QA-35 | ui 4.1 | vollständig spezifiziert | – |
+| QA-36 | simulation 4.2, 4.7; ui 4.2 | vollständig spezifiziert | – |
+| QA-37 | simulation 5.2; ui 4.6, 4.7, 4.9 | noch nicht vollständig spezifiziert | Vergleichswert im Browser (TF-11), Rundung (TF-09) |
+| QA-38 | product 6.3, 6.4; ui 4.8 | noch nicht vollständig spezifiziert | Zeitschritt und Eingabe je Schritt (TV-04, TV-16) |
+| QA-39 | car 4.6; simulation 4.5, 7 | noch nicht vollständig spezifiziert | Toleranzen (TV-08), Bahn (TV-15), Verfahren (TV-19), Prüfstart (TF-08) |
+| QA-40 | car 4.2, 4.6 | noch nicht vollständig spezifiziert | Maße (TF-03), Zustandsfelder (TV-16), Toleranz (TV-08) |
+
+### Rückfragen und Folgeentscheidungen
+
+Offene Fragen (7.4). Alle sind vor der Freigabe der genannten Datei zu klären; TF-02 bis TF-06 und TF-09 bis TF-12 betreffen sichtbares oder fühlbares Verhalten.
+
+1. **TF-01 – `product.md`:** Sollen der technische Rahmen der README und D1 bis D26 in `docs/decisions.md` eingetragen werden?
+2. **TF-02 – `road.md`:** Ist `offRoad` bei exakter Berührung `true` oder `false`? Vorschlag: `false`.
+3. **TF-03 – `car.md`, `road.md`:** Werden 4,50 m × 1,75 m und 3,50 m Spurbreite übernommen?
+4. **TF-04 – `car.md`:** Stimmt die Lesart der Rückwärtslenkung? Bei Linkseingabe dreht die Front nach rechts, das Fahrzeug verlagert sich rückwärts zur linken Straßenseite.
+5. **TF-05 – `simulation.md`:** Wirken gehaltene Tasten nach Start, Fortsetzen und Neustart sofort? Vorschlag: ja.
+6. **TF-06 – `simulation.md`, `ui.md`:** Zeigt die Anzeige nach Pause und Abbruch das letzte Tempo oder 0 km/h? Vorschlag: das letzte Tempo.
+7. **TF-07 – `simulation.md`:** Ist die Grenze von 10⁻⁹ m bei bloßer Berührung der Abbruchgrenze akzeptabel?
+8. **TF-08 – `simulation.md`:** Darf es einen Prüfstart für QA geben?
+9. **TF-09 – `ui.md`:** Ganze km/h und sichtbares Pluszeichen?
+10. **TF-10 – `ui.md`:** Darf die Simulation auf zu langsamen Rechnern verlangsamt laufen?
+11. **TF-11 – `ui.md`:** Darf es den lesenden Prüfzugang für QA geben?
+12. **TF-12 – `ui.md`:** Meint 1280 × 720 die Fläche im Browserfenster oder den Bildschirm?
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `README.md`, Freigabetabelle: `specs/ui.md` steht dort als „noch nicht angelegt“ und braucht nach der Zusammenführung Version 0.1, Entwurf. Die übrigen vier Zeilen passen bereits.
+- `docs/decisions.md`: nach Entscheidung die Einträge aus 7.7.
+- `specs/product-stufe-1.1.md`: kein Änderungsbedarf.
+
+### Testergebnisse
+
+Keine Tests implementiert oder ausgeführt. Zur Prüfung der Formeln hat der Product Manager außerhalb des Repositorys Vergleichsrechnungen durchgeführt: 40.000 zufällige Zeitschritte nahe der Abbruchgrenze ohne übersehenen Übertritt und die Sollwerte der Prüffälle mit einem zweiten Rechenverfahren. Das sind rechnerische Belege, keine Testergebnisse der Anwendung und kein Ersatz für die Prüfung durch QA.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben, verbindliche Dateien von `main` gelesen: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Entscheidungen nur vorgeschlagen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Abweichung: Er wurde erst nach den fünf Entwürfen angelegt, nicht zu Sitzungsbeginn. Der Stand wurde nach jeder Datei committet.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: von `agent/product-manager` nach `main` eröffnet.
