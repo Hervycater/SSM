@@ -196,7 +196,7 @@ Eine vorhandene Spezifikationsdatei ist nicht automatisch verbindlich freigegebe
 
 | Spezifikation | Version | Status | Freigabe-Datum |
 |---|---|---|---|
-| `specs/product.md` | 0.1 | Entwurf | — |
+| `specs/product.md` | 1 | Freigegeben | 01.12.2027 |
 | `specs/simulation.md` | 0.1 | Entwurf | — |
 | `specs/road.md` | 0.1 | Entwurf | — |
 | `specs/traffic.md` | 0.1 | Entwurf | — |
