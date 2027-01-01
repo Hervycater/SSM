@@ -2,7 +2,7 @@
 
 **Status: Version 1.1 – FREIGEGEBEN**
 
-**Dokument:** `specs/product-stufe-1.1md`  
+**Dokument:** `product-stufe-1.1.md`  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1 „Fahren“ (auch „Produktstufe 1“)  
 **Entscheidungsgrundlage:** README und die vom Projektinhaber bestätigten Entscheidungen D1 bis D30  
 **Offene Produktpunkte:** keine. O1-001 (Messregel der 2-Meter-Abbruchgrenze) ist durch D27 bis D30 entschieden (Abschnitt 10).  
