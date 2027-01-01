@@ -44,7 +44,7 @@ Drei Spuren, gerader Verlauf, genau zwei Außengrenzen. **[P: 5.1, D4, D9, D22]*
 
 ### 4.2 Endlose Straße
 
-Die Straße hat in Längsrichtung weder Anfang noch Ende. **[P: 5.1, D9]**
+Die Straße hat in Längsrichtung weder Anfang noch Ende; Nachweis durch zwei Fünf-Minuten-Tests. **[P: 5.1, D9, D10]**
 
 **[TV-10]** Die Straße wird nicht aus Abschnitten aufgebaut, sondern als Geometrie beschrieben, die für jedes `x` gleich ist. `x` ist nach oben und unten unbegrenzt und wird nicht zurückgesetzt. `offRoad` und `d_max` hängen nicht von `x` ab.
 

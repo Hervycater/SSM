@@ -85,9 +85,9 @@ u(τ) ≤ max(u(a), u(b)) + M · (b − a)² / 8
 
 Die Voraussetzungen sind mit E1 und E2 aus `car.md`, 4.7 für den ganzen Schritt erfüllt, mit `M = 32 m/s²`.
 
-#### Verfahren [TV-19]
+#### Verfahren
 
-`U(τ)` ist der größte der acht Werte bei `τ`. `ρ = 10⁻¹² m` ist eine Reserve für Rundung.
+**[TV-19]** `U(τ)` ist der größte der acht Werte bei `τ`. `ρ = 10⁻¹² m` ist eine Reserve für Rundung.
 
 1. Ist `U(0) ≥ G`, ist `τ* = 0`.
 2. Sonst wird der Bereich `[0, Δt]` untersucht:
