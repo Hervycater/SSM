@@ -1,11 +1,11 @@
 # Produktspezifikation – Ausbaustufe 1: Fahren
 
-**Status: FREIGEGEBEN – Version 1 – 01.01.2027**
+**Status: Version 1.1 – FREIGEGEBEN**
 
 **Dokument:** `specs/product-stufe-1.md`  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1 „Fahren“ (auch „Produktstufe 1“)  
-**Entscheidungsgrundlage:** README und die vom Projektinhaber bestätigten Entscheidungen D1 bis D26  
-**Offener Produktpunkt:** ausschließlich O1-001, Messregel der 2-Meter-Abbruchgrenze (Abschnitt 10)  
+**Entscheidungsgrundlage:** README und die vom Projektinhaber bestätigten Entscheidungen D1 bis D30  
+**Offene Produktpunkte:** keine. O1-001 (Messregel der 2-Meter-Abbruchgrenze) ist durch D27 bis D30 entschieden (Abschnitt 10).  
 
 
 ## 1. Zweck und Leseschlüssel
@@ -17,12 +17,11 @@ Hinter jeder Regel steht ihre Quelle:
 | Kennzeichnung | Bedeutung |
 |---|---|
 | **[README]** | Vorgabe der README für Ausbaustufe 1. |
-| **[D1] bis [D26]** | Bestätigte Entscheidung des Projektinhabers. |
+| **[D1] bis [D30]** | Bestätigte Entscheidung des Projektinhabers. |
 | **[FOLGERUNG]** | Ergibt sich zwingend aus den genannten Entscheidungen. Keine zusätzliche Produktregel. |
 | **[TECHNISCH OFFEN]** | Das Produktverhalten ist festgelegt; die technische Festlegung gehört in eine Schnittstellenspezifikation (Abschnitt 9). |
-| **[O1-001]** | Hängt von der einzigen offenen Produktentscheidung ab (Abschnitt 10). |
 
-Kennungen: `P1-…` sind Anforderungen, `QA-…` sind Prüfschritte. P1-001 bis P1-020 und QA-01 bis QA-32 behalten die Nummern aus `specs/product-stufe-1-entwurf2.md`. Höhere Nummern sind neu.
+Kennungen: `P1-…` sind Anforderungen, `QA-…` sind Prüfschritte. P1-001 bis P1-020 und QA-01 bis QA-32 behalten die Nummern aus `specs/history/product-stufe-1/product-stufe-1-entwurf2.md`. Höhere Nummern sind neu.
 
 ### Begriffe
 
@@ -36,8 +35,10 @@ Kennungen: `P1-…` sind Anforderungen, `QA-…` sind Prüfschritte. P1-001 bis 
 | Jeweiliges Höchsttempo | 20 m/s bei Vorwärtsfahrt, 5 m/s bei Rückwärtsfahrt |
 | Drehrate | Drehgeschwindigkeit der Fahrzeugausrichtung (Yaw-Rate) in Grad pro Sekunde |
 | Lenkfaktor | Anteil der maximalen Drehrate, 0 bis 1 |
-| `offRoad` | Simulationszustand: mindestens ein Teil des Fahrzeugs liegt außerhalb der Fahrbahn |
-| Abbruchgrenze | Grenze von 2 Metern außerhalb der Fahrbahn, bei der die Simulation endet |
+| `offRoad` | Simulationszustand: mindestens ein Teil des Fahrzeugs liegt außerhalb der Fahrbahn; die exakte Berührung einer Außengrenze ist technisch offen (5.6) |
+| Abbruchgrenze | Grenze von 2,00 Metern außerhalb der Fahrbahn, bei der die Simulation endet |
+| Abbruchentfernung | Größter senkrechter Abstand einer außerhalb liegenden Fahrzeugecke zur jeweiligen Außengrenze, `d_max`; Definition in 5.7 |
+| Referenzpunkt | Geometrischer Mittelpunkt des Fahrzeugrechtecks; Bezugspunkt für Position und Drehung |
 
 ## 2. Produktziel und Nutzererlebnis
 
@@ -76,10 +77,10 @@ Die README nennt kein zahlenbasiertes Erfolgskriterium für Stufe 1. Das dort vo
 | P1-004 | README, D1, D2 | Das Fahrzeug fährt auf Tastatureingabe vorwärts und rückwärts. | 4.1, 4.2 |
 | P1-005 | README, D3 | Das Fahrzeug beschleunigt mit 5 m/s² und erreicht höchstens 72 km/h vorwärts und 18 km/h rückwärts. Es erreicht das Höchsttempo nicht augenblicklich. | 5.3 |
 | P1-006 | README, D1–D3 | Die Leertaste bremst das Fahrzeug mit 9 m/s² und hat Vorrang vor dem Gas. | 4.2, 5.3 |
-| P1-007 | README, D13, D20, D25, D26 | Das Fahrzeug lenkt abhängig vom Tempo relativ zum jeweiligen Höchsttempo. | 5.5 |
+| P1-007 | README, D13, D20, D25, D26, D29 | Das Fahrzeug lenkt abhängig vom Tempo relativ zum jeweiligen Höchsttempo. | 5.5 |
 | P1-008 | README, D4, D5, D22 | Das Verlassen der Fahrbahn wird an beiden Außengrenzen anhand des Fahrzeugrechtecks als fortlaufender Zustand erkannt. | 5.6 |
 | P1-009 | D4, D7 | Außerhalb der Fahrbahn bleibt das Fahrzeug bis zur Abbruchgrenze voll steuerbar. | 5.7 |
-| P1-010 | D4, D7, D8, D17 | Bei Erreichen der Abbruchgrenze hält die Simulation an. Fortsetzen ist nicht möglich. Weitergefahren wird erst nach „Neustart“ und erneutem „Start“. | 5.7, 6 |
+| P1-010 | D4, D7, D8, D17, D27, D28, D30 | Die Simulation hält am ersten Zeitpunkt an, an dem die Abbruchentfernung 2,00 m erreicht, auch innerhalb eines Simulationsschritts. Fortsetzen ist nicht möglich. Weitergefahren wird erst nach „Neustart“ und erneutem „Start“. | 5.7, 6 |
 | P1-011 | D6, D18 | Teilweises und vollständiges Verlassen der Fahrbahn sowie der Abbruch werden sichtbar angezeigt. | 5.8 |
 | P1-012 | D8, D17 | Die Anwendung beginnt im Zustand „Bereit“ und bietet Start, Pause, Fortsetzen und Neustart. | 6.1, 6.2 |
 | P1-013 | D8, D17, D23 | Ein Neustart stellt den festgelegten Ausgangszustand her, startet die Simulation nicht und verändert nichts außer Fahrzeug- und Simulationszustand. | 6.3 |
@@ -88,7 +89,7 @@ Die README nennt kein zahlenbasiertes Erfolgskriterium für Stufe 1. Das dort vo
 | P1-016 | D12 | Die Geschwindigkeit wird in km/h angezeigt: vorwärts positiv, rückwärts negativ, im Stillstand 0 km/h. | 5.9 |
 | P1-017 | D12 | Die Fahrzeugausrichtung wird angezeigt; Vorwärts- und Rückwärtsfahrt sind unterscheidbar. | 5.9 |
 | P1-018 | D14, D19 | Bei Fokusverlust werden aktive Eingaben zurückgesetzt und eine laufende Simulation wird pausiert. Die Zustände „Bereit“ und „Abgebrochen“ bleiben erhalten. | 6.4 |
-| P1-019 | D10 | Die Straße besteht getrennte, ununterbrochene Fahrtests von je mindestens fünf Minuten vorwärts und rückwärts. | 5.1 |
+| P1-019 | D10 | Es sind getrennte, ununterbrochene Fahrtests von je mindestens fünf Minuten vorwärts und rückwärts möglich. | 5.1 |
 | P1-020 | README | Die Stufe ist im Browser ausführbar und vom Projektinhaber beurteilbar. | 2.2 |
 | P1-021 | D15, D24 | Ohne Gas und Bremse verliert das Fahrzeug konstant 1 m/s² bis zum Stillstand. | 5.3 |
 | P1-022 | D16 | Bei ausschließlicher Gegenrichtung bremst das Fahrzeug mit 9 m/s² bis zum Stillstand und beschleunigt erst dann mit 5 m/s² in die neue Richtung. | 5.4 |
@@ -257,30 +258,52 @@ Sollwerte, aus der Funktion berechnet und gerundet **[FOLGERUNG]**:
 | 80 % | 57,6 km/h | 14,4 km/h | 0,48 | 21,7°/s |
 | 100 % | 72 km/h | 18 km/h | 0,30 | 13,5°/s |
 
-**[TECHNISCH OFFEN]** Lage des Drehpunkts im Fahrzeug, interne Winkeleinheit.
+**Referenzpunkt [D29]:** Position und Drehung des Fahrzeugs beziehen sich auf den geometrischen Fahrzeugmittelpunkt. Lenken dreht das Fahrzeug um diesen Punkt, während er sich in Fahrtrichtung weiterbewegt.
+
+**[TECHNISCH OFFEN]** Interne Winkeleinheit.
 
 ### 5.6 Verlassen der Fahrbahn [D4, D5, D22]
 
 | `offRoad` | Bedingung |
 |---|---|
-| `false` | Das gesamte Fahrzeugrechteck liegt innerhalb der beiden Außengrenzen. |
-| `true` | Mindestens ein Teil des Fahrzeugrechtecks liegt außerhalb einer Außengrenze. |
+| `false` | Das gesamte Fahrzeugrechteck liegt zwischen den beiden Außengrenzen und berührt keine von ihnen. |
+| `true` | Mindestens ein Teil des Fahrzeugrechtecks ragt über eine Außengrenze hinaus. |
+| nicht festgelegt | Das Fahrzeugrechteck berührt eine Außengrenze exakt, ohne über eine Außengrenze hinauszuragen. |
 
 - Das Verlassen ist ein fortlaufender Simulationszustand, kein einmaliges Ereignis. Er wird bei jedem relevanten Simulationsschritt aktualisiert.
-- `offRoad` bleibt `true`, bis das gesamte Rechteck wieder innerhalb liegt.
+- `offRoad` bleibt `true`, solange ein Teil des Rechtecks über eine Außengrenze hinausragt. Spätestens wenn das gesamte Rechteck wieder zwischen den Außengrenzen liegt und keine berührt, ist `offRoad` `false`.
 - Die Regel gilt an beiden Außengrenzen und unabhängig von der Bewegungsrichtung.
 - Innere Spurmarkierungen lösen den Zustand nicht aus.
 
-**[TECHNISCH OFFEN]** Rechnerische Behandlung der exakten Berührung einer Außengrenze.
+**[TECHNISCH OFFEN]** Ob `offRoad` bei exakter Berührung einer Außengrenze `true` oder `false` ist. Dieses Dokument legt das an keiner Stelle fest, auch nicht durch Wörter wie „innerhalb“, „außerhalb“ oder „vollständig auf der Fahrbahn“. D30 entscheidet nur über die Abbruchgrenze von 2,00 m. Auch `d_max = 0` (5.7) sagt nichts über den Wert von `offRoad` bei Berührung aus.
 
 ### 5.7 Fahren außerhalb der Fahrbahn und Abbruchgrenze [D4, D5, D7]
 
 - Das Fahrzeug darf die Fahrbahn verlassen. Bis zur Abbruchgrenze läuft die Simulation normal weiter; Beschleunigen, Bremsen und Lenken bleiben möglich.
 - Es gibt keine automatische Rückführung und keine automatische Korrektur von Position oder Bewegungsrichtung.
-- Maßgeblich für die Abbruchgrenze ist die größte Entfernung zwischen der äußeren Fahrbahngrenze und dem äußersten Punkt des Fahrzeugrechtecks.
-- Erreicht diese Entfernung 2 Meter, hält die Simulation an und wechselt in den Zustand „Abgebrochen“ (Abschnitt 6).
+- Maßgeblich für die Abbruchgrenze ist die größte Entfernung zwischen der äußeren Fahrbahngrenze und dem äußersten Punkt des Fahrzeugrechtecks. Sie wird nach der folgenden Messregel bestimmt.
 
-> **[O1-001 – OFFEN – PROJEKTINHABER]** Wie diese Entfernung geometrisch gemessen wird, ist noch nicht entschieden. Siehe Abschnitt 10. Alle übrigen Regeln dieses Abschnitts gelten unabhängig davon.
+**Messregel [D27]**
+
+1. Für jede der vier Fahrzeugecken, die außerhalb einer Außengrenze liegt, wird der senkrechte Abstand zu dieser Außengrenze gemessen. Die Außengrenze gilt dabei als in Längsrichtung unendlich fortgesetzte Gerade.
+2. Die Abbruchentfernung `d_max` ist der größte dieser Abstände über alle vier Ecken und beide Außengrenzen. Abstände zu beiden Seiten werden weder addiert noch verrechnet.
+3. Liegt keine Ecke außerhalb, ist `d_max = 0`.
+
+Die vier Ecken genügen: Bei einer geraden Außengrenze liegt der äußerste Punkt eines Rechtecks immer auf mindestens einer Ecke. Die Messung entspricht dem größten seitlichen Überstand des Fahrzeugs. **[FOLGERUNG]**
+
+**Abbruchbedingung [D28, D30]**
+
+```text
+d_max(t) ≥ 2,00 m
+```
+
+1. Die Simulation bricht am ersten Zeitpunkt ab, an dem die Bedingung erfüllt ist. Exakt 2,00 m genügen.
+2. Dieser Zeitpunkt wird auch innerhalb eines Simulationsschritts erkannt. Eine Prüfung nur am Ende des Schritts genügt nicht.
+3. Die Bewegung wird nur bis zu diesem Zeitpunkt berechnet. Das Fahrzeug bleibt in der dort tatsächlich erreichten Lage stehen; der Rest des Schritts wird nicht ausgeführt.
+4. Die Fahrzeugposition wird nicht nachträglich korrigiert. Insbesondere wird keine weiter außen liegende Lage berechnet und danach auf die Abbruchgrenze zurückgesetzt.
+5. Die Simulation wechselt in den Zustand „Abgebrochen“ (Abschnitt 6).
+
+**[TECHNISCH OFFEN]** Bewegungsbahn innerhalb eines Simulationsschritts, Verfahren zur Bestimmung des ersten Zeitpunkts und numerische Toleranz. Das Verfahren muss bei gleichen Eingaben dasselbe Ergebnis liefern.
 
 ### 5.8 Sichtbare Rückmeldung [D6, D18, D22]
 
@@ -291,7 +314,7 @@ Sollwerte, aus der Funktion berechnet und gerundet **[FOLGERUNG]**:
 | Vollständig außerhalb | `true` | deutlich rot markiert | „Außerhalb der Fahrbahn“ |
 | Abbruchgrenze erreicht | `true` | deutlich rot markiert | zusätzlich „Simulation beendet – Fahrbahnbegrenzung überschritten“ |
 
-- Die rote Markierung erscheint, sobald das Fahrzeug teilweise außerhalb liegt, und verschwindet erst, wenn es wieder vollständig auf der Fahrbahn ist. Das gilt an beiden Außengrenzen.
+- Die rote Markierung ist genau dann sichtbar, wenn `offRoad` `true` ist. Das gilt an beiden Außengrenzen. Für die exakte Berührung folgt sie der technischen Festlegung zu 5.6.
 - **[FOLGERUNG]** Nach einem Abbruch bleibt die Markierung bis zum Neustart bestehen, weil das Fahrzeug weiterhin außerhalb steht.
 
 ### 5.9 Geschwindigkeits- und Richtungsanzeige [D12]
@@ -430,14 +453,20 @@ Ein Fokusverlust liegt vor, wenn das Browserfenster den Fokus verliert, der Tab 
 
 **Verlassen der Fahrbahn und Abbruch**
 
-| ID | Bezug | Prüfschritt | Erwartetes Ergebnis | Abhängigkeit von O1-001 |
-|---|---|---|---|---|
-| QA-17 | P1-008 | Fahrzeug an jeder der beiden Außengrenzen knapp teilweise hinausbewegen, ohne die Abbruchgrenze zu erreichen; außerdem nur eine innere Markierung überfahren. | Außengrenze: `offRoad = true`. Innere Markierung: `offRoad = false`. | nein |
-| QA-18 | P1-008 | Fahrzeug nach QA-17 wieder vollständig auf die Fahrbahn bewegen. | `offRoad` wird erst `false`, wenn das gesamte Rechteck innerhalb liegt. | nein |
-| QA-19 | P1-009 | Außerhalb der Fahrbahn, unterhalb der Abbruchgrenze, beschleunigen, bremsen und lenken. | Voll steuerbar; keine Rückführung, keine Korrektur. | nur nahe der Abbruchgrenze |
-| QA-20 | P1-010, P1-011 | Abbruchgrenze von 2 Metern erreichen, mit parallelem und mit gedrehtem Fahrzeug. | Darunter läuft die Simulation weiter; bei Erreichen hält sie an und zeigt exakt „Simulation beendet – Fahrbahnbegrenzung überschritten“. | **ja; bis zur Entscheidung nicht vollständig ausführbar** |
-| QA-21 | P1-010, P1-012, P1-013 | Nach dem Abbruch „Fortsetzen“ versuchen, dann „Neustart“, warten, dann „Start“. | Fortsetzen bleibt wirkungslos; Neustart führt in den Ausgangszustand nach 6.3; die Simulation läuft erst nach „Start“. | nur das Auslösen des Abbruchs |
-| QA-31 | P1-008, P1-011 | Fahrzeug teilweise hinaus-, möglichst vollständig hinaus- und vollständig zurückbewegen. | Ab teilweisem Verlassen durchgehend rot mit „Außerhalb der Fahrbahn“; beides endet erst bei vollständiger Rückkehr. | ob „vollständig außerhalb“ vor dem Abbruch erreichbar ist, hängt auch von der Fahrzeugbreite ab |
+| ID | Bezug | Prüfschritt | Erwartetes Ergebnis |
+|---|---|---|---|
+| QA-17 | P1-008 | Fahrzeug an jeder der beiden Außengrenzen knapp teilweise hinausbewegen, ohne die Abbruchgrenze zu erreichen; außerdem nur eine innere Markierung überfahren. | Außengrenze: `offRoad = true`. Innere Markierung: `offRoad = false`. |
+| QA-18 | P1-008 | Fahrzeug nach QA-17 wieder vollständig auf die Fahrbahn bewegen. | `offRoad` bleibt `true`, solange ein Teil hinausragt, und ist `false`, wenn das gesamte Rechteck ohne Berührung zwischen den Außengrenzen liegt. |
+| QA-19 | P1-009 | Außerhalb der Fahrbahn, unterhalb der Abbruchgrenze, beschleunigen, bremsen und lenken. | Voll steuerbar; keine Rückführung, keine Korrektur. |
+| QA-20 | P1-010, P1-011 | Abbruchgrenze an beiden Außengrenzen mit parallelem und gedrehtem Fahrzeug anfahren (0°, 30°, 45°, 90°); dabei `d_max` bei knapp unter und bei genau 2,00 m aus den Eckpositionen nachrechnen. | Unter 2,00 m läuft die Simulation weiter. Ab genau 2,00 m ist sie abgebrochen und zeigt exakt „Simulation beendet – Fahrbahnbegrenzung überschritten“. |
+| QA-21 | P1-010, P1-012, P1-013 | Nach dem Abbruch „Fortsetzen“ versuchen, dann „Neustart“, warten, dann „Start“. | Fortsetzen bleibt wirkungslos; Neustart führt in den Ausgangszustand nach 6.3; die Simulation läuft erst nach „Start“. |
+| QA-31 | P1-008, P1-011 | Fahrzeug teilweise hinaus-, möglichst vollständig hinaus- und vollständig zurückbewegen. | Ab teilweisem Verlassen durchgehend rot mit „Außerhalb der Fahrbahn“; beides bleibt, solange ein Teil hinausragt, und ist beendet, wenn das Fahrzeug ohne Berührung zwischen den Außengrenzen steht. |
+| QA-39 | P1-010 | Die Abbruchgrenze so anfahren, dass sie innerhalb eines Simulationsschritts erreicht wird; außerdem einen Fall prüfen, in dem `d_max` innerhalb des Schritts 2,00 m erreicht, an dessen rechnerischem Ende aber darunter läge. | In beiden Fällen Abbruch am ersten Zeitpunkt. Das Fahrzeug steht in der dort erreichten Lage mit `d_max` = 2,00 m; keine Korrektur der Position. |
+| QA-40 | P1-007, P1-010 | Während der Fahrt lenken und die Lage der vier Ecken aus Position und Ausrichtung nachrechnen. | Die Drehung erfolgt um den geometrischen Fahrzeugmittelpunkt. |
+
+Zu QA-31: Ein parallel zur Straße stehendes Fahrzeug kann vor dem Abbruch nur bei einer Breite unter 2 m vollständig außerhalb der Fahrbahn stehen. Bei genau 2 m berührt die innere Fahrzeugkante im Moment des Abbruchs gerade die Außengrenze, darüber kommt der Abbruch zuerst. **[FOLGERUNG aus D27, D30]**
+
+QA-17, QA-18 und QA-31 prüfen die exakte Berührung nicht. Dafür ist zuerst die technische Festlegung zu 5.6 nötig.
 
 **Ablauf und Fokusverlust**
 
@@ -471,38 +500,28 @@ Die folgenden Punkte sind keine offenen Produktentscheidungen. Würde ihre Festl
 
 | Spezifikation | Festzulegen | Anforderungen |
 |---|---|---|
-| `specs/simulation.md` | Zustandsnamen, Übergänge und Verarbeitungsreihenfolge; Befehle und Zustandsfelder einschließlich `offRoad`, Abbruch, Geschwindigkeit, Ausrichtung und Bewegungsrichtung; Einheiten; Zeitfortschreibung; Koordinatenwert der Startposition | P1-004 bis P1-013, P1-016 bis P1-018, P1-021 bis P1-023, P1-025, P1-026 |
-| `specs/road.md` | Breite von Spuren und Fahrbahn; Lage der Außengrenzen; technische Umsetzung der Endlosigkeit; exakte Berührung einer Grenze; Messregel nach Entscheidung zu O1-001 | P1-001, P1-002, P1-008 bis P1-011, P1-019 |
-| `specs/car.md` | Länge und Breite; Umsetzung von Beschleunigung, Bremsung, Ausrollen und Richtungswechsel; exakter Stillstand und Begrenzung auf das Höchsttempo; Umsetzung der Lenkfunktion; Drehpunkt | P1-003 bis P1-010, P1-021 bis P1-023 |
+| `specs/simulation.md` | Zustandsnamen, Übergänge und Verarbeitungsreihenfolge; Befehle und Zustandsfelder einschließlich `offRoad`, Abbruch, Geschwindigkeit, Ausrichtung und Bewegungsrichtung; Einheiten; Zeitfortschreibung; Erkennung des Abbruchzeitpunkts innerhalb eines Schritts einschließlich Toleranz; Koordinatenwert der Startposition | P1-004 bis P1-013, P1-016 bis P1-018, P1-021 bis P1-023, P1-025, P1-026 |
+| `specs/road.md` | Breite von Spuren und Fahrbahn; Lage der Außengrenzen; technische Umsetzung der Endlosigkeit; exakte Berührung einer Grenze bei `offRoad`; Umsetzung der Messregel | P1-001, P1-002, P1-008 bis P1-011, P1-019 |
+| `specs/car.md` | Länge und Breite; Umsetzung von Beschleunigung, Bremsung, Ausrollen und Richtungswechsel; exakter Stillstand und Begrenzung auf das Höchsttempo; Umsetzung der Lenkfunktion mit Drehung um den Fahrzeugmittelpunkt; Bewegungsbahn innerhalb eines Simulationsschritts | P1-003 bis P1-010, P1-021 bis P1-023 |
 | `specs/ui.md` | Tastenerfassung und Fokuserkennung; Schaltflächen; Darstellung der Tastenbelegung; Fahransicht und Skalierung; rote Markierung und Meldungen; Rundung und Gestaltung der Anzeigen | P1-011 bis P1-020, P1-024, P1-025 |
 | `specs/product.md` | Übergreifende Regeln zu Einheiten und Zeitangaben, soweit vom Projektinhaber vorgesehen | alle |
 
 Zusätzlich sind numerische Toleranzen und reproduzierbare Messverfahren festzulegen. Dieses Dokument ändert keine dieser Dateien und erteilt keinen Implementierungsauftrag. Laut README wird zuerst die Simulation nach `main` zusammengeführt, danach die Oberfläche umgesetzt.
 
-## 10. Offener Produktpunkt O1-001: Messregel der 2-Meter-Abbruchgrenze
+## 10. Entschieden: O1-001, Messregel der 2-Meter-Abbruchgrenze
 
-**[OFFEN – PROJEKTINHABER]** Dies ist der einzige offene Produktpunkt dieser Spezifikation.
+O1-001 war bis Version 1 der einzige offene Produktpunkt. Der Projektinhaber hat ihn am 01.01.2027 entschieden. Grundlage war die Analyse des Simulations-Agenten in `reports/simulation-berichte.md`.
 
-**Betroffene Anforderung:** P1-010. Die Simulation hält an, wenn die größte Entfernung zwischen der äußeren Fahrbahngrenze und dem äußersten Punkt des Fahrzeugrechtecks 2 Meter erreicht (D4, D7).
+| Entscheidung | Frage | Festlegung |
+|---|---|---|
+| D27 | Wie wird gemessen? | Größter senkrechter Abstand einer der vier Fahrzeugecken zur jeweiligen Außengrenze |
+| D28 | Wann wird geprüft? | Erster Grenzübertritt innerhalb eines Simulationsschritts; keine nachträgliche Korrektur der Position |
+| D29 | Worauf beziehen sich Position und Drehung? | Geometrischer Fahrzeugmittelpunkt |
+| D30 | Ab wann wird abgebrochen? | Bereits bei exakt 2,00 m: `d_max(t) ≥ 2,00 m` |
 
-**Warum eine Definition fehlt:** Bei einem gedrehten Fahrzeug liegen die Punkte des Rechtecks unterschiedlich weit außerhalb. Der Wortlaut legt nicht eindeutig fest, wie die Entfernung eines Punktes zur Grenze zu bestimmen ist. Unterschiedliche Lesarten könnten bei gleicher Fahrzeuglage zu unterschiedlichen Abbruchzeitpunkten führen. Simulation und QA müssen dieselbe Definition verwenden.
+Die verbindlichen Regeln stehen in 5.5 (Referenzpunkt) und 5.7 (Messregel und Abbruch), die Prüfschritte in 8.2 (QA-19 bis QA-21, QA-31, QA-39, QA-40). Die Messregel gilt für die gerade Straße der Ausbaustufe 1. Für spätere Kurven ist sie neu zu prüfen.
 
-**Zu entscheiden ist:**
-
-1. Wie wird die Entfernung eines außerhalb liegenden Punktes zur Außengrenze gemessen: als kürzester senkrechter Abstand zur unendlich fortgesetzten Grenzlinie oder nach einer anderen Definition?
-2. Wie wird das Maximum über alle außerhalb liegenden Punkte des Rechtecks gebildet?
-3. Was gilt, wenn Punkte außerhalb beider Außengrenzen liegen?
-
-**Was davon abhängt und was nicht:**
-
-| Abhängig von der Messregel | Unabhängig und vollständig festgelegt |
-|---|---|
-| Genauer Zeitpunkt des Abbruchs (P1-010) | Wert der Abbruchgrenze: 2 Meter |
-| Bis zu welcher Lage das Fahrzeug steuerbar bleibt (P1-009) | Erkennung `offRoad`, rote Markierung und Statusanzeige (P1-008, P1-011) |
-| Zeitpunkt der Abbruchmeldung (P1-011) | Wortlaut der Meldung, Endzustand „Abgebrochen“, kein Fortsetzen |
-| QA-20 vollständig; QA-19, QA-21 und QA-31 wie in 8.2 angegeben | Neustart, Fokusverlust und alle übrigen Prüfschritte |
-
-**Wer entscheidet:** Ausschließlich der Projektinhaber. Dieses Dokument legt keine Messmethode fest und empfiehlt keine. Bis zur Entscheidung darf weder die Umsetzung noch QA eine eigene Methode als verbindlich annehmen.
+Damit enthält diese Spezifikation keinen offenen Produktpunkt. Die technischen Festlegungen aus Abschnitt 9 stehen weiterhin aus.
 
 ## 11. Nachweis der Entscheidungen
 
@@ -534,14 +553,18 @@ Zusätzlich sind numerische Toleranzen und reproduzierbare Messverfahren festzul
 | D24 | Ausrollverzögerung 1 m/s² | 5.3 |
 | D25 | Lenkfaktor 30 % beim Höchsttempo | 5.5 |
 | D26 | Mathematische Lenkfunktion | 5.5 |
+| D27 | Messregel der Abbruchentfernung | 5.7, 10 |
+| D28 | Erkennung des ersten Grenzübertritts innerhalb eines Simulationsschritts, keine Positionskorrektur | 5.7, 10 |
+| D29 | Fahrzeugmittelpunkt als Referenzpunkt | 5.5, 10 |
+| D30 | Abbruch bereits bei exakt 2,00 m | 5.7, 10 |
 
 ## 12. Freigaberegel
 
-Dieses Dokument ist vom Projektleiter **freigegeben**.
+Version 1 wurde am 01.01.2027 freigegeben. Version 1.1 wurde am 01.01.2027 freigegeben.
 
 ## Anhang A: Herkunft und aufgelöste Widersprüche
 
-Grundlagen: `specs/product-stufe-1-entwurf.md`, `specs/product-stufe-1-entwurf2.md`, `specs/product-stufe-1-ergaenzung-entwurf.md` und `specs/product-stufe-1-ergaenzung-entwurf2.md`. Sie bleiben unverändert.
+Grundlagen: `product-stufe-1-entwurf.md`, `product-stufe-1-entwurf2.md`, `product-stufe-1-ergaenzung-entwurf.md` und `product-stufe-1-ergaenzung-entwurf2.md`, archiviert unter `specs/history/product-stufe-1/`.
 
 | Frühere Aussage | Auflösung | Grundlage |
 |---|---|---|
@@ -555,6 +578,7 @@ Grundlagen: `specs/product-stufe-1-entwurf.md`, `specs/product-stufe-1-entwurf2.
 | Bewegung bleibt nach dem Loslassen „zunächst bestehen“ (D3) | Sie bleibt bestehen und nimmt mit 1 m/s² ab | D15, D24 |
 | Keine automatische Reaktion auf das Straßenverlassen (erster Entwurf) | Weiterfahrt bis 2 Meter, dann Abbruch | D4, D7 |
 | Bedienung, Fahrphysik, Anzeigen, Kurven, Browser offen (erster Entwurf) | Entschieden | D1 bis D14 |
+| Messregel der Abbruchgrenze offen (O1-001, Version 1) | Entschieden | D27 bis D30 |
 
 Die Abnahmekriterien AC1 bis AC11 des ersten Entwurfs sind so aufgegangen: AC1 in QA-22 und QA-26, AC2 in QA-01, AC3 in QA-02, AC4 in QA-03, AC5 in QA-05, AC6 in QA-04, QA-12 und QA-13, AC7 in QA-15, AC8 in QA-16, AC9 in QA-17 und QA-20, AC10 in QA-31, AC11 in QA-32.
 
