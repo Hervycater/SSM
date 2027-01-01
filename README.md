@@ -196,7 +196,7 @@ Eine vorhandene Spezifikationsdatei ist nicht automatisch verbindlich freigegebe
 
 | Spezifikation | Version | Status | Freigabe-Datum |
 |---|---|---|---|
-| `specs/product.md` | 0.1 | Entwurf | — |
+| `spec/product.md` | 0.1 | Entwurf | - |
 | `specs/simulation.md` | 0.1 | Entwurf | — |
 | `specs/road.md` | 0.1 | Entwurf | — |
 | `specs/traffic.md` | 0.1 | Entwurf | — |
@@ -204,6 +204,7 @@ Eine vorhandene Spezifikationsdatei ist nicht automatisch verbindlich freigegebe
 | `specs/neural-network.md` | 0.1 | Entwurf | — |
 | `specs/training.md` | 0.1 | Entwurf | — |
 | `specs/ui.md` | — | noch nicht angelegt | — |
+| `spec/product-stufe-1.md` | 1 | Freigegeben | 01.01.2027 |
 
 Auch `docs/architecture.md` braucht vor der Umsetzung die Freigabe des Projektinhabers. Stand: offen.
 

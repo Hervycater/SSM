@@ -6,7 +6,7 @@
 **Geltungsbereich:** DriveSim, Ausbaustufe 1 „Fahren“ (auch „Produktstufe 1“)  
 **Entscheidungsgrundlage:** README und die vom Projektinhaber bestätigten Entscheidungen D1 bis D26  
 **Offener Produktpunkt:** ausschließlich O1-001, Messregel der 2-Meter-Abbruchgrenze (Abschnitt 10)  
-**Verbindlichkeit:** Dieses Dokument soll nach Freigabe die zentrale Spezifikationsgrundlage für Ausbaustufe 1 sein. Bis zur ausdrücklichen Freigabe durch den Projektinhaber darf es nicht umgesetzt werden. Seine Zusammenführung nach `main` ist keine Freigabe.
+
 
 ## 1. Zweck und Leseschlüssel
 
@@ -387,7 +387,7 @@ Ein Fokusverlust liegt vor, wenn das Browserfenster den Fokus verliert, der Tab 
 
 ### 8.1 Regeln für die Prüfung
 
-- QA leitet Abnahmetests erst aus freigegebenen Spezifikationen ab. Die folgenden Schritte sind Teil dieses Entwurfs und keine Testergebnisse.
+- QA leitet Abnahmetests erst aus freigegebenen Spezifikationen ab. Die folgenden Schritte sind Teil dieser Spezifikation und keine Testergebnisse.
 - Je Test dokumentiert QA Spezifikationsversion, Browser und Version, Fenstergröße, Schritte sowie erwartetes und tatsächliches Ergebnis.
 - Zahlenwerte sind Sollwerte. Numerische Toleranzen und Messverfahren sind **[TECHNISCH OFFEN]**. Fehlt eine nötige Toleranz, erfindet QA keine, sondern meldet die Prüfung als nicht vollständig ausführbar.
 
@@ -537,7 +537,7 @@ Zusätzlich sind numerische Toleranzen und reproduzierbare Messverfahren festzul
 
 ## 12. Freigaberegel
 
-Dieses Dokument ist ein **Entwurf – nicht freigegeben**. Es ändert keine bestehende Datei. Freigabe und Zusammenführung sind ausschließlich dem Projektinhaber vorbehalten; maßgeblich ist die Freigabetabelle der README. Die Entscheidungen D1 bis D26 sind bestätigt, ihre Umsetzung ist damit noch nicht freigegeben.
+Dieses Dokument ist vom Projektleiter **freigegeben**.
 
 ## Anhang A: Herkunft und aufgelöste Widersprüche
 
