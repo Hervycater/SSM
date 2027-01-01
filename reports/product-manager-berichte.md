@@ -1213,7 +1213,7 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe.
 
 ## 2027-01-01_22-22_product-manager_entscheidungen-d27-d30
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: `specs/product-stufe-1.1.md` (Version 1.1, `main`, Commit `4af1018`); Analyse O1-001 in `reports/simulation-berichte.md`. Wortlaut (Aufzählung in Abschnitt 3, Punkt 4 zusammengezogen):
 
@@ -1268,3 +1268,133 @@ Bezug: `specs/product-stufe-1.1.md` (Version 1.1, `main`, Commit `4af1018`); Ana
 > * Der Arbeitsbericht erstellt wurde.  
 > * Die Änderungen auf dem Branch des Product-Managers vorliegen und zur Prüfung bereitstehen.  
 > Wichtig: Dieser Auftrag dient ausschließlich der Dokumentation bereits getroffener Entscheidungen. Er erteilt keine Freigabe für Änderungen an der Produktspezifikation oder für die Implementierung.  
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- Struktur geprüft: `docs/decision/` existiert auf `main` nicht. Vorhanden ist die leere Datei `docs/decisions.md`, die laut README für Entscheidungen vorgesehen ist.
+- Keine Entscheidungsdatei im Repository angelegt oder ergänzt. Gründe stehen unter „Rückfragen und Folgeentscheidungen“.
+- Vollständige Dokumentation von D27 bis D30 unten als Eintragsvorschlag aufgenommen. Derselbe Text liegt in der Projektbibliothek als `docs/entscheidungen-d27-bis-d30.md`.
+- Die vier Texte mit `specs/product-stufe-1.1.md` verglichen: keine inhaltlichen Widersprüche.
+- Im Repository wurde nur diese Berichtsdatei geändert.
+
+### Besprochen und entschieden
+
+- **Entscheidung D27 bis D30:** Der Projektinhaber hat die Entscheidungstexte im Arbeitsauftrag ausformuliert. Maßgeblicher Wortlaut siehe Eintragsvorschlag.
+- Der Text zu D28 bestätigt die bisherige Annahme zur Halteposition: Das Fahrzeug bleibt dort stehen, wo es die Abbruchgrenze erreicht.
+
+### Annahmen und Vorschläge
+
+**Abgleich mit Version 1.1:** Die Spezifikation ist an zwei Stellen ausführlicher, ohne dem Auftrag zu widersprechen. Diese Zusätze sind nicht in die Entscheidungstexte übernommen.
+
+- D27: In 5.7 steht zusätzlich, dass Abstände beider Seiten weder addiert noch verrechnet werden und `d_max = 0` gilt, wenn keine Ecke außerhalb liegt.
+- D28: In 5.7 steht zusätzlich, dass eine Prüfung nur am Ende des Schritts nicht genügt und der Rest des Schritts nicht ausgeführt wird.
+
+**Eintragsvorschlag für `docs/decisions.md`:**
+
+> Der Projektinhaber hat diese Entscheidungen getroffen. Der Product Manager hat sie nur dokumentiert; die Entscheidungstexte stammen wörtlich aus dem Arbeitsauftrag des Projektinhabers vom 01.01.2027.
+>
+> ### D27 – Geometrische Messregel
+>
+> - **Entscheidungs-ID:** D27
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Messregel) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Die Entfernung zur Fahrbahn wird anhand der vier Fahrzeugecken gemessen.
+>
+> Für jede Fahrzeugecke, die außerhalb einer der beiden äußeren Fahrbahngrenzen liegt, wird der senkrechte Abstand zur entsprechenden, geradlinig und unendlich verlängert gedachten Fahrbahngrenze bestimmt.
+>
+> Maßgeblich ist der größte dieser Abstände über alle vier Fahrzeugecken und beide Fahrbahnseiten.
+>
+> ### D28 – Erkennung innerhalb eines Zeitschritts
+>
+> - **Entscheidungs-ID:** D28
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Abbruchbedingung) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Die Simulation muss den ersten Zeitpunkt erkennen, an dem die Abbruchbedingung innerhalb eines Zeitschritts erreicht wird.
+>
+> Die Simulation wird an diesem Zeitpunkt angehalten. Das Fahrzeug verbleibt an seiner tatsächlichen Position und Orientierung auf der berechneten Bewegungstrajektorie.
+>
+> Eine nachträgliche Positionskorrektur ist nicht zulässig.
+>
+> ### D29 – Geometrischer Fahrzeugmittelpunkt
+>
+> - **Entscheidungs-ID:** D29
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.5 (Referenzpunkt) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Der geometrische Mittelpunkt des Fahrzeugrechtecks ist der translatorische Referenzpunkt des Fahrzeugs.
+>
+> Die Position und die Rotation des Fahrzeugs beziehen sich auf diesen Mittelpunkt.
+>
+> ### D30 – Abbruch bei exakt 2,00 Metern
+>
+> - **Entscheidungs-ID:** D30
+> - **Status:** beschlossen
+> - **Entscheidungsdatum:** 01.01.2027
+> - **Entschieden durch:** Projektinhaber
+> - **Analyse:** O1-001, `reports/simulation-berichte.md`
+> - **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Abbruchbedingung) und Abschnitt 10
+>
+> **Entscheidungstext**
+>
+> Die Simulation wird abgebrochen, sobald der maximale geometrische Abstand den Wert von 2,00 Metern erreicht oder überschreitet.
+>
+> Die Abbruchbedingung lautet:
+>
+> `d_max(t) >= 2.00 m`
+>
+> Der Abbruch erfolgt somit bereits bei exakt 2,00 Metern.
+
+### Offene Punkte
+
+- D27 bis D30 stehen noch nicht im Entscheidungsbereich `docs/`. Nächster Schritt: Übernahme durch den Projektinhaber.
+- D1 bis D26 sind dort ebenfalls nicht eingetragen.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Blockierend für die Ablage – `docs/decision/` oder `docs/decisions.md`:** Der Auftrag nennt als Ziel `docs/decision/`. Dieses Verzeichnis gibt es nicht, und es liegt außerhalb der Pfade, die README und Rollenanweisung dem Product Manager erlauben. Laut README ist die Zuständigkeitstabelle die Obergrenze, und kein Arbeitsauftrag verleiht Schreibrechte auf `docs/decisions.md`. Abschnitt 4 des Auftrags verlangt für diesen Fall eine Meldung statt einer Umstrukturierung. Trägt der Projektinhaber den Vorschlag in `docs/decisions.md` ein, oder erlaubt er ausdrücklich eine neue Datei unter `docs/decision/`?
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `docs/decisions.md`: Eintragsvorschlag übernehmen.
+- `README.md`, Freigabetabelle: Der Pfad lautet `specs/product-stufe-1.1md` statt `specs/product-stufe-1.1.md`, und als Version steht 1 statt 1.1.
+- `specs/product-stufe-1.1.md`, Kopf: Die Zeile „Dokument“ nennt noch `specs/product-stufe-1.md`.
+- `reports/simulation-berichte.md` (Simulations-Agent): Die Kennung des Eintrags zu O1-001 enthält „22-xx“ statt einer Uhrzeit. Ein Verweis auf die Kennung ist deshalb nicht eindeutig; der Vorschlag verweist auf die Datei.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt.
+4. Neue Spezifikationen im Repository: keine.
+5. Bestehende Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen; Entscheidungstexte wörtlich übernommen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: von `agent/product-manager` nach `main` eröffnet. Er enthält auch die vorherigen Berichtseinträge und die README-Zeile „Stand“ des Projektinhabers (Commit `4c1261b`).
