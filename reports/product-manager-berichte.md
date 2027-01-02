@@ -2586,3 +2586,58 @@ Keine Produkttests. `docs/decisions.md` wurde per Skript auf Kennungen, Spaltenz
 9. Bericht vollständig und committet: erfüllt. Er wurde nach der Prüfung angelegt, nicht zu Sitzungsbeginn.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält diesen Eintrag.
+
+## 2027-01-02_13-35_product-manager_entwuerfe-neue-tf-nummern
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: voriger Eintrag, Pull Request #9. Auftrag des Koordinators, **nicht** des Projektinhabers:
+
+> Bitte setze deine Empfehlung jetzt um und warte nicht auf das Einfügen in docs/decisions.md: Lege die drei Entwürfe mit Hervys Nummern als -entwurf-4.md in PR 9 an, ohne inhaltliche Änderungen. Alle bisherigen Entwürfe bleiben unverändert, und der PR bleibt offen. Das ist meine Entscheidung als Koordinator, weil die Zuordnung Hervys eigener Vorschlag ist und der Schritt sich leicht zurücknehmen lässt.
+
+**Abbruchgrund und nächster Schritt:** Entfällt. Nächster Schritt ist die Prüfung durch den Projektinhaber.
+
+### Erledigt
+
+- `specs/product-entwurf-4.md`, `specs/simulation-entwurf-4.md` und `specs/ui-entwurf-4.md` angelegt (Version 0.4, NICHT FREIGEGEBEN). Geändert sind nur TF-Nummern, Verweise und Angaben zum Entwurfsstand. `product-entwurf-4.md`, Abschnitt 3 stellt frühere und jetzige Nummern gegenüber.
+- **Maßgebliche Entwürfe:** `product-entwurf-4.md`, `road-entwurf-2.md`, `car-entwurf-2.md`, `simulation-entwurf-4.md`, `ui-entwurf-4.md`.
+
+### Besprochen und entschieden
+
+Keine neue Entscheidung des Projektinhabers.
+
+### Annahmen und Vorschläge
+
+- Die Zuordnung ist der Vorschlag des Projektinhabers vom 02.01.2027. Weicht sein Eintrag in `docs/decisions.md` davon ab, sind die drei Dateien anzupassen.
+
+### Offene Punkte
+
+1. `docs/decisions.md` mit dem Text aus dem vorigen Eintrag anpassen (Projektinhaber).
+2. Freigabe der fünf maßgeblichen Entwürfe und Umgang mit den Dateinamen.
+3. Forschungsmeilenstein FM-1, Prüfung von Sinus und Kosinus je Browser, Auftrag für `docs/architecture.md`.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Wie im vorigen Eintrag.
+
+### Testergebnisse
+
+Keine Produkttests. Ein Textvergleich der Versionen 0.3 und 0.4 ohne TF-Nummern und Dateistände zeigt nur die genannten Angaben. Regeln, Werte und die 40 QA-Fälle sind gleich. Der Abgleich der Verweise, Kennungen und Tabellen ergab keine Lücke.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur drei neue Dateien und dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `1c9bfa9`, unverändert).
+4. Neue Spezifikationen als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Entwürfe, Spezifikationen und Entscheidungen unverändert: erfüllt.
+6. Widersprüche dokumentiert: erfüllt.
+7. Keine Produktentscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach dem Anlegen der Dateien geschrieben, nicht zu Sitzungsbeginn.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält die Änderungen, bleibt offen.
