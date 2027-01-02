@@ -2347,3 +2347,31 @@ Keine Produkttests ausgeführt, weil es noch keine Anwendung gibt. Geprüft wurd
 9. Bericht zu Sitzungsbeginn angelegt, vollständig und committet: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält die Änderungen, bleibt offen und wurde nicht zusammengeführt.
+
+## 2027-01-02_13-21_product-manager_entscheidungen-tf-13-bis-tf-15
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Rückfragen TF-13 bis TF-15 des vorigen Eintrags, Pull Request #9.
+
+> Danke für die Rückfragen. Hier sind meine Entscheidungen:
+> 1. Schrittgenaue Vorgabe von Startlage und Eingaben im Browser
+> Nein. Der Browser muss QA keine schrittgenaue Vorgabe von Startlage und Eingaben ermöglichen. Die betroffenen Aspekte von QA-31 und QA-38 werden direkt an der Simulation geprüft.
+> Die Ausgangsbedingungen der QA-Fälle müssen trotzdem vollständig und nachvollziehbar dokumentiert sein. Eine geeignete technische Test-Schnittstelle kann zur Herstellung dieser Bedingungen verwendet werden.
+> 2. Verständlichkeit der Tastenbelegung bei QA-35
+> Das Kriterium wird objektiviert. Maßgeblich ist die vollständige Sichtbarkeit des festgelegten Textes zur Tastenbelegung.
+> Konkret: Der vollständige Text muss bei der Mindestauflösung von 1280 × 720 Pixeln sichtbar sein und darf weder abgeschnitten noch verdeckt werden. Eine subjektive Bewertung der Verständlichkeit ist nicht erforderlich.
+> 3. Farbige Hinterlegung bei angezeigten 0 km/h
+> Ja. Die farbige Hinterlegung richtet sich nach der tatsächlichen Geschwindigkeit, nicht nach dem gerundeten Anzeigewert.
+> Es gilt:
+>
+> * Positive tatsächliche Geschwindigkeit: gelbe Hinterlegung.
+> * Negative tatsächliche Geschwindigkeit: blaue Hinterlegung.
+> * Tatsächlicher Stillstand: keine verpflichtende farbige Hinterlegung.
+>
+> Daher darf beispielsweise `0 km/h` angezeigt werden, während das Fahrzeug noch langsam rollt. In diesem Fall bleibt die entsprechende gelbe oder blaue Hinterlegung bestehen.
+> Bitte arbeite diese drei Entscheidungen in den betreffenden Entwürfen und QA-Fällen ein. Bestehende freigegebene Spezifikationen und Entscheidungen bleiben unverändert. Dokumentiere notwendige Änderungen als neue Entwurfsstände und weise die betroffenen Stellen nachvollziehbar aus.
+>
+> D37 und D40 habe ich ebenfalls überarbeitet.
+
+**Abbruchgrund und nächster Schritt:** In Arbeit. Nächster Schritt: betroffene Entwürfe als neue Stände anlegen.
