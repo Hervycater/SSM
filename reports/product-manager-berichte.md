@@ -1893,20 +1893,59 @@ Keine Tests implementiert oder ausgeführt. Die neuen Ausgangslagen für QA-20 u
 
 ## 2027-01-02_12-41_product-manager_restfragen-tf-05-tf-07
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: Rückfragen 1 und 2 des vorigen Eintrags, Pull Request #9. Der Projektinhaber hat auf die Frage „Genügt dir dieser Nachweis der 2-Meter-Regel?“ gewählt:
 
 > Ja, der Nachweis genügt
 
+Auf die Frage „Soll eine beim Klick auf ‚Start‘ schon gehaltene Taste sofort wirken?“ hat er gewählt:
+
+> Ja, sofort
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
 ### Erledigt
 
 - TF-07 in `specs/simulation.md` und `specs/product.md` als beantwortet eingetragen, Eintragstext für `docs/decisions.md` um D40 (vorgeschlagene Nummer) ergänzt.
+- TF-05 ebenso eingetragen, Eintragstext um D41 ergänzt.
 
 ### Besprochen und entschieden
 
 - **Entscheidung TF-07:** Der Nachweis für die berechnete Bewegungsbahn genügt. Forschungsmeilenstein und Learning entfallen.
+- **Entscheidung TF-05:** Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort.
+
+### Annahmen und Vorschläge
+
+- Die Auswahl zu TF-05 nannte auch „Fortsetzen“ und den Start nach einem Neustart sowie den Fokusverlust. D41 gibt das so wieder.
 
 ### Offene Punkte
 
-- TF-05: Wirkung einer beim Klick auf „Start“ schon gehaltenen Taste.
+- Keine offenen Fragen mehr zu TF-01 bis TF-12. Technische Vorschläge ohne Kennzeichnung `[E: …]` werden mit der Freigabe der jeweiligen Datei bestätigt.
+- Nächster Schritt: `docs/decisions.md` ergänzen, Pull Request #9 zusammenführen, die fünf Dateien in der README-Tabelle freigeben. Danach Auftrag für `docs/architecture.md`.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine.
+
+### Änderungsbedarf an bestehenden Dateien
+
+- Wie im vorigen Eintrag; der Eintragstext für `docs/decisions.md` enthält jetzt D40 und D41.
+
+### Testergebnisse
+
+Keine Tests ausgeführt; reine Dokumentationsaufgabe.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` gemergt: erfüllt; seit dem vorigen Eintrag unverändert.
+4. Neue Spezifikationen als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen auf `main` unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Entscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält die Änderungen.

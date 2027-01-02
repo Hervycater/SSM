@@ -43,7 +43,7 @@ Halten, Loslassen, Zusammenführen und Vorrang: **[P: 4.2]**, Umsetzung in `car.
 
 **[TV-16]** Die Oberfläche meldet mit `setInput` immer alle fünf Eingaben zusammen. Die Meldung ersetzt die vorige vollständig und gilt ab dem nächsten Schritt. Eingaben werden in jedem Zustand angenommen; eine Wirkung haben sie nur in `running`.
 
-**[TV-17]** Gehaltene Tasten bleiben aktiv, solange sie gedrückt sind, auch über Start, Pause, Fortsetzen und Neustart hinweg. Wer W hält und „Start“ drückt, fährt sofort los. Dieser Punkt ist noch nicht entschieden. Einzige Ausnahme ist der Fokusverlust: Er setzt alle Eingaben zurück. **[P: 6.4]** Siehe TF-05.
+**[TV-17]** **[E: TF-05]** Gehaltene Tasten bleiben aktiv, solange sie gedrückt sind, auch über Start, Pause, Fortsetzen und Neustart hinweg. Wer W hält und „Start“ drückt, fährt sofort los. Einzige Ausnahme ist der Fokusverlust: Er setzt alle Eingaben zurück. **[P: 6.4]**
 
 ### 4.4 Ablauf eines Zeitschritts
 
@@ -327,7 +327,9 @@ Für QA-12 bis QA-14 wird `car.yawRate` nach einem Schritt mit der Formel bei de
 
 ## 8. Offene Punkte
 
-- **[TF-05], teilweise offen:** Beantwortet ist der gehaltene Richtungswechsel (`car.md`, 4.3). Offen bleibt: Wirkt eine Taste, die beim Klick auf „Start“, „Fortsetzen“ oder „Neustart“ schon gedrückt ist, sofort (TV-17), oder muss sie neu gedrückt werden?
+Keine. Beantwortet sind:
+
+- **[TF-05], beantwortet:** Der gehaltene Richtungswechsel wirkt nach vollständigem Abbremsen (`car.md`, 4.3). Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort (TV-17).
 - **[TF-06], beantwortet:** Das Tempo bleibt bei Pause und Abbruch erhalten.
 - **[TF-07], beantwortet:** Der Nachweis in 4.5 genügt dem Projektinhaber. Ein Forschungsmeilenstein entfällt.
 - **[TF-08], beantwortet:** QA erhält eindeutige Ausgangsbedingungen über den Prüfstart und die Tabellen in Abschnitt 7.
