@@ -28,7 +28,7 @@ Lage der vier Fahrzeugecken `(x_i, y_i)` nach `car.md`, 4.2.
 
 Drei Spuren, gerader Verlauf, genau zwei Außengrenzen. **[P: 5.1, D4, D9, D22]**
 
-**[TV-09]** Alle drei Spuren sind gleich breit: 3,50 m. Daraus folgt **[FOLGERUNG]**:
+**[TV-09]** **[E: TF-03]** Alle drei Spuren sind gleich breit: 3,50 m. Daraus folgt **[FOLGERUNG]**:
 
 | Element | Lage |
 |---|---|
@@ -62,13 +62,13 @@ s_max = max über die vier Ecken von ( |y_i| − W/2 )
 |---|---|---|
 | `s_max > 0`: mindestens ein Teil ragt hinaus | `true` | **[P: 5.6, D5]** |
 | `s_max < 0`: ganz zwischen den Außengrenzen, keine Berührung | `false` | **[P: 5.6, D5]** |
-| `s_max = 0`: exakte Berührung, nichts ragt hinaus | `false` | **[TV-11], nicht entschieden, siehe TF-02** |
+| `s_max = 0`: exakte Berührung, nichts ragt hinaus | `false` | **[TV-11]** **[E: TF-02]** |
 
 - `offRoad` wird nach jedem Zeitschritt und beim Setzen des Ausgangszustands neu bestimmt.
 - Innere Markierungen haben keinen Einfluss. **[P: 5.6, D22]**
 - Der Vergleich erfolgt ohne Toleranz.
 
-**Zu TV-11:** Mit `false` gilt `offRoad` genau dann, wenn `d_max > 0` ist. Die rote Markierung erscheint dann erst, wenn wirklich etwas hinausragt. Mit `true` wäre das Auto schon bei der Berührung rot. Der Unterschied betrifft nur den einen Zahlenwert und ist beim Fahren praktisch nicht zu sehen. D30 entscheidet diesen Punkt nicht.
+**Zu TV-11:** `offRoad` gilt erst, wenn das Fahrzeugrechteck tatsächlich hinausragt, also genau dann, wenn `d_max > 0` ist. Bei bloßer Berührung bleibt das Fahrzeug normal dargestellt. Die Produktspezifikation 1.1 lässt diesen Fall in 5.6 ausdrücklich technisch offen, die Antwort füllt diese Lücke. Die Abbruchgrenze nach D30 ist davon unabhängig: Dort genügt das Erreichen von 2,00 m.
 
 ### 4.4 Abbruchentfernung `d_max`
 
@@ -104,8 +104,8 @@ Alle Beispiele setzen TV-09 und TV-12 voraus.
 4. Fahrzeug parallel bei `y = 1,75 m`: steht auf der inneren Markierung, `offRoad = false`. (QA-17)
 5. Fahrzeug parallel bei `y = 4,25 m`: `offRoad = false`. (QA-18)
 6. Fahrzeug parallel bei `y = 6,25 m`: vollständig außerhalb, `d_max = 1,875 m`, kein Abbruch. (QA-31)
-7. Exakte Berührung bei `y = 4,375 m`: Prüfung erst nach Entscheidung zu TF-02.
+7. Exakte Berührung, Fahrzeug parallel bei `y = 4,375 m`: `s_max = 0` ohne Rundungsfehler, `offRoad = false`. Bei `y = 4,376 m`: `offRoad = true`. Spiegelbildlich rechts. Die Produktspezifikation hat dafür keinen eigenen Prüfschritt.
 
 ## 8. Offene Punkte
 
-- **[TF-02]** Gilt `offRoad` bei exakter Berührung einer Außengrenze als `true` oder `false`? Der Vorschlag ist `false` (TV-11). Die Antwort bestimmt auch die rote Markierung und die Meldung in genau dieser Lage.
+- **[TF-02], beantwortet:** `offRoad` gilt erst bei tatsächlichem Herausragen des Fahrzeugrechtecks.

@@ -65,17 +65,17 @@ Auslöser sind der Verlust des Fensterfokus, Tabwechsel und Minimieren. **[P: 6.
 
 Mindestgröße 1280 × 720, Anpassung an die Fenstergröße. **[P: 7.1, D11]**
 
-**[TV-25]** Canvas 2D, Ansicht von oben (Vorschlag der README).
+**[TV-25]** Canvas 2D, Ansicht von oben (technischer Rahmen der README, **[E: TF-01]**).
 
 - `+x` zeigt nach oben, `+y` nach links. Die Front zeigt im Ausgangszustand nach oben, ein Lenken nach links bewegt sie nach links.
 - In Längsrichtung bleibt das Fahrzeug in der Bildmitte; die Straße läuft durch. Seitlich bleibt die Fahrbahnmitte in der Bildmitte; das Fahrzeug bewegt sich sichtbar über die Spuren und darüber hinaus.
-- 1280 × 720 ist die nutzbare Fläche im Browserfenster in CSS-Pixeln, siehe TF-12.
+- Die Mindestauflösung ist 1280 × 720 Pixel. **[P: 7.1]** **[E: TF-12]** Auf einem Bildschirm dieser Größe belegen Browser und Betriebssystem einen Teil der Höhe. Damit die Zusage in jedem Fall hält, muss die Oberfläche schon ab einer nutzbaren Fensterfläche von 1280 × 560 CSS-Pixeln vollständig sichtbar und bedienbar sein.
 - Die Fahransicht ist so breit wie das Fenster; 120 px der Höhe gehören Anzeigen und Schaltflächen.
-- Maßstab in Pixel je Meter: `min(Breite / 32, Höhe / 40)` der Fahransicht. Bei 1280 × 720 sind das 15 px/m: 40 m Straße in der Länge, das Fahrzeug 68 × 26 px. Damit ist seitlich immer mehr als der Bereich bis zur Abbruchgrenze (±7,25 m) sichtbar.
+- Maßstab in Pixel je Meter: `min(Breite / 32, Höhe / 40)` der Fahransicht. Bei einer Fensterfläche von 1280 × 720 sind das 15 px/m, das Fahrzeug ist dann 68 × 26 px groß. Bei 1280 × 560 sind es 11 px/m und 50 × 19 px. Sichtbar sind immer 40 m Straße in der Länge. Damit ist seitlich immer mehr als der Bereich bis zur Abbruchgrenze (±7,25 m) sichtbar.
 - Außengrenzen: durchgezogene Linien. Innere Markierungen: gestrichelt, 4 m Strich und 8 m Lücke, fest an `x` gebunden, damit die Bewegung erkennbar ist. Gezeichnet wird nur der sichtbare Bereich; ein Ende der Straße gibt es dabei nicht.
 - Die Abbruchgrenze wird nicht eingezeichnet, weil die Produktspezifikation das nicht verlangt.
 - Die Zeichenfläche berücksichtigt `devicePixelRatio`. Eine Größenänderung ändert nur Maßstab und Zeichenfläche und sendet keinen Befehl. **[P: 7.1]**
-- Unterhalb von 1280 × 720 gibt es keine Zusage.
+- Unterhalb einer Fensterfläche von 1280 × 560 gibt es keine Zusage.
 
 ### 4.4 Schaltflächen
 
@@ -102,7 +102,7 @@ Wortlaut und Bedeutung sind verbindlich: **[P: 5.8, D6, D18]**
 | `offRoad = true`, nicht `aborted` | deutlich rot | „Außerhalb der Fahrbahn“ |
 | `aborted` | deutlich rot | „Außerhalb der Fahrbahn“ und „Simulation beendet – Fahrbahnbegrenzung überschritten“ |
 
-**[TV-26]** Gestaltung: Das Fahrzeug ist normal blau (`#1F5FBF`) und bei `offRoad` vollständig rot (`#D62828`), auf grauer Fahrbahn und grünem Umfeld. Eine helle Markierung zeigt die Front. Die Meldungen stehen über der Fahransicht und verdecken das Fahrzeug nicht. Weil zusätzlich Text erscheint, hängt die Aussage nicht allein an der Farbe.
+**[TV-26]** Gestaltung: Das Fahrzeug ist normal weiß (`#F2F2F2`) und bei `offRoad` vollständig rot (`#D62828`), auf grauer Fahrbahn und grünem Umfeld. Eine dunkle Markierung zeigt die Front. Blau und Gelb werden beim Fahrzeug nicht verwendet, weil sie in der Geschwindigkeitsanzeige eine Bedeutung haben. Die Meldungen stehen über der Fahransicht und verdecken das Fahrzeug nicht. Weil zusätzlich Text erscheint, hängt die Aussage nicht allein an der Farbe.
 
 Markierung und Meldung wechseln im selben gezeichneten Bild wie `offRoad`. Nach Neustart sind beide weg, weil `offRoad` dann `false` ist.
 
@@ -110,16 +110,18 @@ Markierung und Meldung wechseln im selben gezeichneten Bild wie `offRoad`. Nach 
 
 km/h, vorwärts mit positivem und rückwärts mit negativem Vorzeichen, im Stillstand 0 km/h. **[P: 5.9, D12]**
 
-**[TV-27]** Angezeigt wird `car.speed · 3,6`, auf ganze km/h gerundet, bei genau ,5 vom Nullpunkt weg.
+**[TV-27]** Die Geschwindigkeit wird mit sichtbarem Vorzeichen angezeigt; negative Werte sind blau, positive gelb. **[E: TF-09]** Die Farben gelten für die Zahl in der Anzeige, nicht für das Fahrzeug. Als Vorschlag kommen hinzu: Rundung von `car.speed · 3,6` auf ganze km/h, bei genau ,5 vom Nullpunkt weg, und Weiß für die 0.
 
-| `car.speed` | Anzeige |
-|---:|---|
-| 20 m/s | `+72 km/h` |
-| 0 | `0 km/h` |
-| −5 m/s | `−18 km/h` |
-| 0,1 m/s | `0 km/h` |
+| `car.speed` | Anzeige | Farbe |
+|---:|---|---|
+| 20 m/s | `+72 km/h` | Gelb (`#FFD60A`) |
+| 0 | `0 km/h` | Weiß (`#F2F2F2`) |
+| −5 m/s | `−18 km/h` | Blau (`#5AA9FF`) |
+| 0,1 m/s | `0 km/h` | Weiß |
 
-Ein gerundeter Wert von 0 erscheint immer ohne Vorzeichen. Bei sehr langsamer Fahrt unter 0,5 km/h steht deshalb „0 km/h“, obwohl das Fahrzeug noch rollt; die Richtungsanzeige zeigt dann weiter „Vorwärts“ oder „Rückwärts“. In `paused` und `aborted` wird der gelieferte Wert angezeigt, siehe TF-06 in `simulation.md`.
+Der Hintergrund der Anzeige ist dunkel (`#1B1F24`), damit alle drei Farben gut lesbar sind.
+
+Ein gerundeter Wert von 0 erscheint immer ohne Vorzeichen. Bei sehr langsamer Fahrt unter 0,5 km/h steht deshalb „0 km/h“, obwohl das Fahrzeug noch rollt; die Richtungsanzeige zeigt dann weiter „Vorwärts“ oder „Rückwärts“. In `paused` und `aborted` bleibt das Tempo beim Anhalten stehen. **[E: TF-06]**
 
 ### 4.7 Richtungsanzeige
 
@@ -137,7 +139,7 @@ Die Ergebnisse dürfen nicht von Bildrate oder Fenstergröße abhängen. **[P: 7
 **[TV-29]** In `running` zählt die Oberfläche die vergangene Echtzeit und ruft je voller 1/60 s einmal `step()` auf. Danach zeichnet sie den letzten gelieferten Zustand.
 
 - Restzeit unter 1/60 s bleibt für das nächste Bild stehen. Beim Wechsel nach `running` beginnt die Zählung bei 0.
-- Höchstens 15 Schritte je Bild. Darüber hinausgehende Zeit verfällt: Auf einem zu langsamen Rechner läuft die Simulation langsamer, statt zu springen. Siehe TF-10.
+- Höchstens 15 Schritte je Bild. Darüber hinausgehende Zeit verfällt: Auf einem zu langsamen Rechner läuft die Simulation langsamer, statt zu springen. Der Zeitschritt bleibt immer 1/60 s. **[E: TF-10]**
 - Es wird nicht zwischen zwei Zuständen interpoliert, weil die Oberfläche keine eigenen Lagen berechnen darf. Bei Bildraten über 60 Hz wird ein Zustand mehrfach gezeichnet.
 - Wird die Simulation `aborted`, endet der Aufruf sofort, auch wenn noch Schritte fällig wären.
 
@@ -145,7 +147,7 @@ Die Ergebnisse dürfen nicht von Bildrate oder Fenstergröße abhängen. **[P: 7
 
 ### 4.9 Prüfzugang für QA
 
-**[TV-30]** Die Oberfläche stellt in der Entwicklerkonsole `drivesim.getState()` bereit. Es liefert dieselbe schreibgeschützte Momentaufnahme, die zuletzt gezeichnet wurde. Befehle sind darüber nicht möglich. Siehe TF-11.
+**[TV-30]** **[E: TF-11]** QA-Agenten erhalten nur lesenden Zugriff. Die Oberfläche stellt in der Entwicklerkonsole `drivesim.getState()` bereit. Es liefert dieselbe schreibgeschützte Momentaufnahme, die zuletzt gezeichnet wurde. Befehle sind darüber nicht möglich. Der Zugriff gibt QA keine Entscheidungsbefugnis: QA meldet Befunde, der Projektinhaber entscheidet.
 
 ## 5. Fehlerfälle
 
@@ -166,12 +168,14 @@ Die Oberfläche ändert nur die Anzeige und ihre eigene Liste gedrückter Tasten
 6. Schaltflächen nach 4.4, per Maus bedienbar; die Leertaste löst keine aus. (QA-21 bis QA-23, QA-28)
 7. Markierung und Meldungen nach 4.5, an beiden Seiten, im genauen Wortlaut. (QA-20, QA-31)
 8. Anzeigen nach 4.6 und 4.7. (QA-29, QA-30)
-9. Vollständig sichtbar und bedienbar bei 1280 × 720 in Chrome, Firefox und Edge; Größenänderung während der Fahrt ohne Einfluss auf die Simulation. (QA-26, QA-27)
+9. Vollständig sichtbar und bedienbar auf einem Bildschirm mit 1280 × 720 und ab einer Fensterfläche von 1280 × 560 in Chrome, Firefox und Edge; Größenänderung während der Fahrt ohne Einfluss auf die Simulation. (QA-26, QA-27)
 10. Angezeigte Werte stimmen nach Umrechnung und Rundung mit `drivesim.getState()` überein. (QA-37)
 
 ## 8. Offene Punkte
 
-- **[TF-09]** Geschwindigkeitsanzeige: Sollen ganze km/h genügen, und soll bei Vorwärtsfahrt ein Pluszeichen stehen? Die Produktspezifikation nennt ein „positives Vorzeichen“, das auch ohne sichtbares Plus gelesen werden kann.
-- **[TF-10]** Darf die Simulation auf einem zu langsamen Rechner langsamer als in Echtzeit laufen (TV-29)?
-- **[TF-11]** Darf die Oberfläche den lesenden Prüfzugang (TV-30) anbieten? Ohne ihn kann QA die Anzeige im Browser nicht mit den Werten der Simulation vergleichen.
-- **[TF-12]** Meint „Mindestauflösung 1280 × 720“ die nutzbare Fläche im Browserfenster (TV-25) oder die Bildschirmauflösung? Bei einem Bildschirm dieser Größe bleibt für die Seite weniger Höhe übrig.
+Keine. Beantwortet sind:
+
+- **[TF-09]:** vorzeichenbehaftete Geschwindigkeit, Blau für negative und Gelb für positive Werte.
+- **[TF-10]:** fester Zeitschritt von 1/60 s. Das Verhalten auf zu langsamen Rechnern bleibt ein Vorschlag innerhalb von TV-29.
+- **[TF-11]:** lesender Zugriff für QA-Agenten, keine Entscheidungsbefugnis.
+- **[TF-12]:** Mindestauflösung 1280 × 720 Pixel.

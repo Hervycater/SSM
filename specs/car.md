@@ -27,7 +27,7 @@ Festlegung der Fahrzeuggeometrie, der Fahrphysik und der Bewegungsbahn innerhalb
 
 Das Fahrzeug ist ein Rechteck und muss vollständig in eine Spur passen. **[P: 5.2, D4, D23]**
 
-**[TV-12]** Länge `L = 4,50 m`, Breite `B = 1,75 m`.
+**[TV-12]** **[E: TF-03]** Länge `L = 4,50 m`, Breite `B = 1,75 m`.
 
 - **Begründung:** Übliche Größe eines Pkw ohne Spiegel. In der 3,50 m breiten Spur bleiben je Seite 0,875 m. Alle Werte sind ohne Rundungsfehler darstellbar, sodass sich „genau 2,00 m“ exakt prüfen lässt.
 - **Auswirkung:** Weil `B` unter 2 m liegt, kann ein parallel stehendes Fahrzeug vollständig neben der Fahrbahn stehen, bevor der Abbruch kommt. Ab 2 m Breite wäre das nicht möglich.
@@ -58,6 +58,8 @@ Als Ablauf, von oben nach unten; die erste zutreffende Zeile gilt:
 | 3 | genau eine Richtung aktiv und das Fahrzeug bewegt sich in die andere | Abnahme mit 9 m/s² bis 0, danach weiter mit Zeile 4 |
 | 4 | genau eine Richtung aktiv, aus dem Stillstand oder in Bewegungsrichtung | Zunahme mit 5 m/s² bis `V`, danach `V` |
 
+Bleibt die Gegenrichtung gedrückt, beginnt die Beschleunigung in die neue Richtung nach vollständigem Abbremsen ohne erneuten Tastendruck. **[P: 5.4]** **[E: TF-05]**
+
 ### 4.4 Wechsel innerhalb eines Zeitschritts
 
 **[TV-13]** Die Eingabe ist während eines Schritts gleichbleibend. Erreicht das Fahrzeug innerhalb des Schritts den Stillstand oder das Höchsttempo, wird der Schritt an diesem Zeitpunkt in Abschnitte geteilt:
@@ -84,14 +86,14 @@ Drehrate  θ'(τ) = ℓ · sgn(v) · ω_max · f(|v(τ)| / V)
 - Im Stillstand ist die Drehrate 0. **[P: 5.5, Punkt 1]**
 - `V` richtet sich nach der tatsächlichen Bewegungsrichtung, auch während des Abbremsens beim Richtungswechsel. **[P: 5.4]**
 
-**[TV-14]** Lesart der Rückwärtslenkung: „Eine Linkseingabe führt zur Kurvenbewegung nach rechts“ bedeutet, dass sich das Fahrzeug bei Linkseingabe rückwärts im Uhrzeigersinn dreht. Das entspricht einem echten Auto mit nach links eingeschlagenen Rädern.
+**[TV-14]** **[E: TF-04]** Die Rückwärtslenkung ist relativ zur Fahrtrichtung zu verstehen. „Eine Linkseingabe führt zur Kurvenbewegung nach rechts“ (Produktspezifikation 5.5, Punkt 3) heißt: In Fahrtrichtung gesehen, also mit Blick nach hinten, fährt das Fahrzeug eine Rechtskurve. Es dreht sich dabei im Uhrzeigersinn. Das entspricht einem echten Auto mit nach links eingeschlagenen Rädern.
 
 | Bewegung | links | rechts |
 |---|---|---|
 | vorwärts | `θ` nimmt zu (gegen den Uhrzeigersinn) | `θ` nimmt ab |
 | rückwärts | `θ` nimmt ab (im Uhrzeigersinn) | `θ` nimmt zu |
 
-**Sichtbare Folge:** Fährt das Fahrzeug parallel zur Straße rückwärts und lenkt links, dreht sich die Front nach rechts und das Heck nach links. Von oben gesehen verlagert es sich dabei zur linken Straßenseite. Siehe TF-04.
+**Sichtbare Folge:** Fährt das Fahrzeug parallel zur Straße rückwärts und lenkt links, dreht sich die Front nach rechts und das Heck nach links. Von oben gesehen verlagert es sich dabei zur linken Straßenseite; mit Blick in Fahrtrichtung ist das rechts. Die umgekehrte Lesart, Linkseingabe gleich Linkskurve in Fahrtrichtung, widerspräche der freigegebenen Produktspezifikation.
 
 ### 4.6 Bewegungsbahn innerhalb eines Zeitschritts
 
@@ -129,7 +131,15 @@ Für `x` und `y` gibt es bei veränderlicher Drehrate keine einfache geschlossen
 
 **Eine Bahn für alles:** Endlage des Schritts, Grenzprüfung und Halteposition werden mit derselben Berechnung bestimmt. Eine vereinfachte Bahn nur für die Grenzprüfung ist unzulässig. Ebenso unzulässig ist es, zwischen Anfangs- und Endlage geradlinig zu interpolieren.
 
-**Genauigkeit:** In einer Vergleichsrechnung mit 1.000 zufälligen Schritten wich das Ergebnis höchstens 4 · 10⁻¹⁵ m von derselben Rechnung mit 64-facher Unterteilung ab. Das ist ein rechnerischer Beleg, kein Beweis.
+**Genauigkeit, mit Herleitung:** Die Gauß-Formel mit vier Stützstellen hat auf einem Abschnitt der Länge `h` höchstens den Fehler
+
+```text
+h⁹ · (4!)⁴ / (9 · (8!)³) · max|g⁽⁸⁾| ≈ 5,7 · 10⁻¹⁰ · h⁹ · max|g⁽⁸⁾|      mit g = v · sin θ oder g = v · cos θ
+```
+
+`v` ist in einem Abschnitt linear und `θ` ein Polynom, `g` lässt sich also auf komplexe Zeiten fortsetzen. Im Abstand von 0,2 s um jeden Punkt des Abschnitts gilt: `|v| ≤ 22`, `|θ'| ≤ 9,6`, damit `|Im θ| ≤ 1,92` und `|sin θ|, |cos θ| ≤ 3,5`, also `|g| ≤ 77`. Nach der Abschätzung von Cauchy folgt `max|g⁽⁸⁾| ≤ 8! · 77 / 0,2⁸ ≤ 1,3 · 10¹²`. Mit `h ≤ 1/60 s` ist der Fehler je Schritt kleiner als `10⁻¹³ m`. Ein Schritt mit mehreren Abschnitten hat keinen größeren Fehler, weil die Summe der `h⁹` höchstens `Δt⁹` ist.
+
+Eine Vergleichsrechnung mit 1.000 zufälligen Schritten bestätigt das: Die größte Abweichung von derselben Rechnung mit 64-facher Unterteilung war 4 · 10⁻¹⁵ m.
 
 ### 4.7 Eigenschaften der Bahn für die Grenzprüfung
 
@@ -177,5 +187,5 @@ Vergleich mit den Prüftoleranzen aus `product.md`, 6.7.
 
 ## 8. Offene Punkte
 
-- **[TF-03]** Werden die Maße 4,50 m × 1,75 m (TV-12) und die Spurbreite 3,50 m (TV-09) übernommen? Sie prägen das Fahrgefühl und das Aussehen und entscheiden, ob das Fahrzeug vor dem Abbruch ganz neben der Straße stehen kann.
-- **[TF-04]** Ist die Lesart der Rückwärtslenkung in TV-14 richtig, einschließlich der sichtbaren Folge?
+- **[TF-03], beantwortet:** Die Maße aus TV-12 und die Spurbreite aus TV-09 werden wie vom Product Manager vorgeschlagen verwendet.
+- **[TF-04], beantwortet:** Die Rückwärtslenkung gilt relativ zur Fahrtrichtung, umgesetzt in TV-14.

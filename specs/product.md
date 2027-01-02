@@ -15,7 +15,8 @@ Dieses Dokument legt die Regeln fest, die für alle technischen Spezifikationen 
 | Kennzeichnung | Bedeutung |
 |---|---|
 | **[P: …]** | Freigegebene Produktregel aus `product-stufe-1.1.md`, mit Abschnitt oder Entscheidung. Verbindlich. |
-| **[TV-nn]** | Technischer Vorschlag. Nicht freigegeben. |
+| **[E: TF-nn]** | Antwort des Projektinhabers vom 02.01.2027 auf die genannte Frage. Inhaltlich entschieden; verbindlich für die Umsetzung wird sie mit der Freigabe dieser Datei. |
+| **[TV-nn]** | Technischer Vorschlag. Nicht freigegeben, außer ein Zusatz [E: …] sagt etwas anderes. |
 | **[TF-nn]** | Offene Frage an den Projektinhaber. |
 | **[FOLGERUNG]** | Ergibt sich rechnerisch aus den genannten Regeln und Vorschlägen. |
 
@@ -28,7 +29,7 @@ Dieses Dokument legt die Regeln fest, die für alle technischen Spezifikationen 
 | `specs/product.md` | Einheiten, Koordinaten, Zeit, Zufall, Kennungen, Toleranzen | TV-01 bis TV-08 | TF-01 |
 | `specs/road.md` | Fahrbahn, Außengrenzen, `offRoad`, `d_max` | TV-09 bis TV-11 | TF-02 |
 | `specs/car.md` | Abmessungen, Ecken, Fahrphysik, Lenkung, Bewegungsbahn | TV-12 bis TV-15 | TF-03, TF-04 |
-| `specs/simulation.md` | Zustände, Befehle, Schrittablauf, Abbruch, Zustandsfelder | TV-16 bis TV-22 | TF-05 bis TF-08 |
+| `specs/simulation.md` | Zustände, Befehle, Schrittablauf, Abbruch, Zustandsfelder | TV-16 bis TV-22 | TF-05 bis TF-08 (offen: TF-05, TF-07) |
 | `specs/ui.md` | Eingaben, Darstellung, Meldungen, Anzeigen | TV-23 bis TV-30 | TF-09 bis TF-12 |
 
 ## 4. Zuordnung der Produktanforderungen
@@ -104,7 +105,7 @@ Hinweis: Die Analyse zu O1-001 nennt die Grenze bei `y = +W/2` rechts. Hier lieg
 
 ### 6.3 Zeitmodell
 
-**[TV-04]** Die Simulation rechnet mit dem festen Zeitschritt `Δt = 1/60 s` (Vorschlag der README).
+**[TV-04]** **[E: TF-10]** Die Simulation rechnet mit dem festen Zeitschritt `Δt = 1/60 s`.
 
 - Die Simulationszeit nach `n` vollständigen Schritten ist `t = n · Δt`. Sie wird aus der Schrittzahl berechnet und nicht aufsummiert.
 - Ein Zeitpunkt innerhalb eines Schritts heißt `τ`, mit `0 ≤ τ ≤ Δt`.
@@ -116,11 +117,11 @@ Auswirkung: 1/60 s passt zur üblichen Bildrate. Ein kleinerer Schritt ändert d
 
 ### 6.4 Determinismus
 
-**[TV-05]** Gleiche Version, gleicher Ausgangszustand und gleiche Eingabe je Schritt ergeben in derselben Browser- oder Node.js-Version denselben Zustand. Zwischen Versionen sind kleinste Rundungsunterschiede möglich (README). Die Simulation verwendet weder `Math.random()` noch die Systemuhr.
+**[TV-05]** **[E: TF-01]** Gleiche Version, gleicher Ausgangszustand und gleiche Eingabe je Schritt ergeben in derselben Browser- oder Node.js-Version denselben Zustand. Zwischen Versionen sind kleinste Rundungsunterschiede möglich (README). Die Simulation verwendet weder `Math.random()` noch die Systemuhr.
 
 ### 6.5 Zufall und Seed
 
-**[TV-06]** In Ausbaustufe 1 gibt es keinen Zufall, und es wird kein Zufallsgenerator gebaut. Die Simulation nimmt beim Erzeugen einen Seed an, weil die README das für die Schnittstelle vorsieht.
+**[TV-06]** **[E: TF-01]** In Ausbaustufe 1 gibt es keinen Zufall, und es wird kein Zufallsgenerator gebaut. Die Simulation nimmt beim Erzeugen einen Seed an, weil die README das für die Schnittstelle vorsieht.
 
 - Der Seed ist eine ganze Zahl von 0 bis 4294967295; ohne Angabe gilt 0.
 - Er steht unverändert im Zustand und hat in Stufe 1 keine Wirkung auf das Ergebnis.
@@ -173,4 +174,4 @@ Ein abgebrochener Lauf muss im mittleren Bereich liegen. Für die Prüfung „be
 
 ## 8. Offene Punkte
 
-- **[TF-01]** Der technische Rahmen der README und die Entscheidungen D1 bis D26 stehen nicht in `docs/decisions.md`. Die README erklärt ihren Rahmen erst mit diesem Eintrag für verbindlich. Soll er zusammen mit den freigegebenen `TV` eingetragen werden? Betroffen sind hier TV-04 bis TV-06 sowie TV-16 und TV-25.
+- **[TF-01], beantwortet:** Der technische Rahmen der README ist für Ausbaustufe 1 verbindlich, und D1 bis D26 werden zusätzlich in `docs/decisions.md` eingetragen. Laut README wird der Rahmen mit dem Eintrag durch den Projektinhaber wirksam. Betroffen sind hier TV-04 bis TV-06 sowie TV-16 (Verbindung über `index.mjs`) und TV-25 (Canvas 2D).

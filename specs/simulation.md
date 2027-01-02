@@ -43,7 +43,7 @@ Halten, Loslassen, Zusammenführen und Vorrang: **[P: 4.2]**, Umsetzung in `car.
 
 **[TV-16]** Die Oberfläche meldet mit `setInput` immer alle fünf Eingaben zusammen. Die Meldung ersetzt die vorige vollständig und gilt ab dem nächsten Schritt. Eingaben werden in jedem Zustand angenommen; eine Wirkung haben sie nur in `running`.
 
-**[TV-17]** Gehaltene Tasten bleiben aktiv, solange sie gedrückt sind, auch über Start, Pause, Fortsetzen und Neustart hinweg. Wer W hält und „Start“ drückt, fährt sofort los. Einzige Ausnahme ist der Fokusverlust: Er setzt alle Eingaben zurück. **[P: 6.4]** Siehe TF-05.
+**[TV-17]** Gehaltene Tasten bleiben aktiv, solange sie gedrückt sind, auch über Start, Pause, Fortsetzen und Neustart hinweg. Wer W hält und „Start“ drückt, fährt sofort los. Dieser Punkt ist noch nicht entschieden. Einzige Ausnahme ist der Fokusverlust: Er setzt alle Eingaben zurück. **[P: 6.4]** Siehe TF-05.
 
 ### 4.4 Ablauf eines Zeitschritts
 
@@ -87,26 +87,42 @@ Die Voraussetzungen sind mit E1 und E2 aus `car.md`, 4.7 für den ganzen Schritt
 
 #### Verfahren
 
-**[TV-19]** `U(τ)` ist der größte der acht Werte bei `τ`. `ρ = 10⁻¹² m` ist eine Reserve für Rundung.
+**[TV-19]** `U(τ)` ist der größte der acht Werte bei `τ`, berechnet mit der Bahn aus `car.md`, 4.6. `ρ = 10⁻¹² m` ist eine Reserve für Rechenfehler. Der Schritt ist in `2²⁰` gleiche kleinste Bereiche der Länge `δ = Δt / 2²⁰ ≈ 1,6 · 10⁻⁸ s` geteilt; ihre Randpunkte `τ_j = j · δ` heißen Rasterpunkte.
 
-1. Ist `U(0) ≥ G`, ist `τ* = 0`.
+1. Ist `U(0) ≥ G`, ist `τ* = 0`. Steht das Fahrzeug während des ganzen Schritts, endet die Prüfung hier, weil sich die Lage nicht ändert.
 2. Sonst wird der Bereich `[0, Δt]` untersucht:
    - **Frei:** Ist `max(U(a), U(b)) + M · (b − a)²/8 + ρ < G`, gibt es in `[a, b]` keinen Übertritt.
    - **Teilen:** Sonst wird der Bereich halbiert. Zuerst wird die linke Hälfte vollständig untersucht, die rechte nur, wenn links kein Übertritt gefunden wurde.
-   - **Kleinster Bereich:** Nach 20 Halbierungen (`δ = Δt / 2²⁰ ≈ 1,6 · 10⁻⁸ s`) wird nicht weiter unterteilt. Ist `U(b) ≥ G`, liegt der Übertritt in diesem Bereich. Sonst gilt er als frei.
+   - **Kleinster Bereich:** Nach 20 Halbierungen wird nicht weiter unterteilt. Ist `U(b) ≥ G`, liegt der Übertritt in diesem Bereich. Sonst gilt er als frei.
 3. Im gefundenen kleinsten Bereich wird mit 24 weiteren Halbierungen zwischen einem Punkt mit `U < G` und einem Punkt mit `U ≥ G` eingegrenzt. `τ*` ist der zuletzt gefundene Punkt mit `U ≥ G`.
 
 Die Halteposition ist die Bahn bei `τ*`. Sie wird nicht verschoben und nicht auf 2,00 m gerundet.
 
 `ρ` und die Zahl der Halbierungen steuern nur, wie genau gesucht wird. Ein Abbruch erfolgt nie, solange der berechnete Wert unter `G` liegt.
 
-#### Was nachgewiesen ist
+#### Nachweis
 
-Der Nachweis gilt für die mathematisch exakte Bahn und exakte Rechnung:
+**Rechenfehler.** Der berechnete Wert `U` weicht vom mathematisch exakten Wert höchstens um `ρ/2 = 5 · 10⁻¹³ m` ab:
 
-- **N1.** Als „frei“ eingestufte Bereiche enthalten keinen Übertritt. Das folgt direkt aus dem Hilfssatz.
-- **N2.** Weil links zuerst vollständig gesucht wird, liegt vor dem gefundenen kleinsten Bereich kein Übertritt, der 2,00 m um mehr als `M · δ²/8 ≈ 10⁻¹⁵ m` übersteigt. `τ*` liegt höchstens `δ` nach dem ersten solchen Übertritt.
-- **N3.** Ein Übertritt innerhalb eines Schritts, der an beiden Schrittenden unter 2,00 m liegt, ist höchstens `M · Δt²/8 ≈ 1,11 mm` hoch.
+| Quelle | Schranke |
+|---|---:|
+| Gauß-Formel, hergeleitet in `car.md`, 4.6 | 10⁻¹³ m |
+| Rundung der Position: Zuwachs je Schritt höchstens 0,34 m, rund 30 Rechenschritte mit relativem Fehler 1,2 · 10⁻¹⁶ | 2 · 10⁻¹⁵ m |
+| Fehler des Winkels bis 5 · 10⁻¹⁵ rad und von Sinus und Kosinus bis 10⁻¹⁵, Hebelarm höchstens 2,42 m zuzüglich 0,34 m | 2 · 10⁻¹⁴ m |
+| Addition der Ecken bei Werten unter 16 m | 10⁻¹⁴ m |
+| Summe | unter 1,4 · 10⁻¹³ m |
+
+Die Anfangslage eines Schritts ist der gespeicherte Zustand und hat deshalb keinen Fehler.
+
+**Satz.** Das Verfahren findet den ersten Rasterpunkt `τ_j` mit `U(τ_j) ≥ G`, oder es stellt richtig fest, dass es in diesem Schritt keinen gibt.
+
+*Beweis.* Sei `[a, b]` als „frei“ eingestuft. Der exakte Wert überschreitet an den Rändern die berechneten Werte höchstens um `ρ/2`. Nach dem Hilfssatz liegt er im ganzen Bereich höchstens bei `max(U(a), U(b)) + ρ/2 + M · (b − a)²/8`. Der berechnete Wert an jedem Rasterpunkt darin liegt höchstens noch einmal `ρ/2` darüber, also unter `G`. Freie Bereiche enthalten damit keinen gesuchten Rasterpunkt. In kleinsten Bereichen wird der rechte Randpunkt direkt geprüft, der linke gehört zum Bereich davor oder ist `τ = 0`. Weil die linke Hälfte immer vollständig vor der rechten untersucht wird, ist der erste gefundene Punkt der erste überhaupt. Die Zahl der Bereiche ist endlich, das Verfahren endet also immer. ∎
+
+**Folgen:**
+
+- **N1.** Liegt der exakte `d_max` irgendwo im Schritt um mehr als `2 · 10⁻¹² m` über 2,00 m, wird abgebrochen. Zwischen zwei Rasterpunkten kann der exakte Wert die Randwerte höchstens um `M · δ²/8 ≈ 10⁻¹⁵ m` übersteigen.
+- **N2.** Schritt 3 hält im Bereich zwischen dem letzten Rasterpunkt unter der Grenze und dem ersten an ihr. `τ*` liegt dort an einem Punkt mit berechnetem `d_max ≥ 2,00 m`, und zwar höchstens `10⁻¹² m` darüber. Ausgenommen ist ein Start jenseits der Grenze.
+- **N3.** Ein Übertritt, bei dem beide Schrittenden unter 2,00 m liegen, ist höchstens `M · Δt²/8 ≈ 1,11 mm` hoch.
 
 | Fall aus dem Auftrag | Warum abgedeckt |
 |---|---|
@@ -117,25 +133,26 @@ Der Nachweis gilt für die mathematisch exakte Bahn und exakte Rechnung:
 | kurzes Überschreiten und Zurückkehren | Hilfssatz gilt für den ganzen Bereich, nicht nur für Messpunkte |
 | Wechsel der maßgeblichen Ecke | alle acht Funktionen werden einzeln abgeschätzt; der Hilfssatz wird nie auf das Maximum selbst angewendet |
 | beide Außengrenzen | beide Vorzeichen sind in den acht Funktionen enthalten |
+| exakte Berührung von 2,00 m | an jedem Rasterpunkt entscheidet der berechnete Wert, 2,00 m genügt; zur Grenze dieser Aussage siehe unten |
 
 Die Zeile „Frei“ darf mit `U` gerechnet werden: Jede Einzelfunktion ist an den Rändern höchstens `U(a)` beziehungsweise `U(b)`.
 
-#### Was nicht nachgewiesen ist
+#### Reichweite des Nachweises
 
-- **G1 – Berührung im Rundungsbereich.** Erreicht eine Bahn 2,00 m nur gerade eben und kehrt dann um, kann das Verfahren einen Übertritt übersehen, der im Bereich der Rundung liegt, oder ihn durch Rundung um diesen Betrag zu früh melden. Das betrifft auch die exakte Berührung von 2,00 m an einem Umkehrpunkt. D30 verlangt dort den Abbruch; garantiert werden kann er mit Zahlen endlicher Genauigkeit nicht. Siehe TF-07.
-- **G2 – Rundungsfehler.** Dass die Rundungsfehler der Lageberechnung unter `ρ = 10⁻¹² m` bleiben, ist angenommen und nicht bewiesen. Seitliche Werte bleiben im zweistelligen Meterbereich, dort beträgt der Darstellungsfehler rund 10⁻¹⁵ m. Die Annahme lässt damit einen Abstand von etwa drei Größenordnungen.
-- **G3 – Näherung der Position.** Der Nachweis setzt die exakte Bahn voraus. Die Gauß-Formel aus `car.md`, 4.6 weicht rechnerisch um weniger als 10⁻¹⁴ m davon ab; das ist belegt, aber nicht bewiesen.
+**Vollständig** ist der Nachweis für die Bahn, die die Simulation tatsächlich berechnet, mit der Zeitauflösung `δ`. Auf diese „berechnete Bewegungstrajektorie“ bezieht sich D28.
 
-G1 bis G3 zusammen begründen die zugesicherte Rechentoleranz `ε_sim = 10⁻⁹ m` (`product.md`, 6.7).
+**Nicht erreichbar** ist eine fehlerfreie Aussage über die gedachte, unendlich genaue Bahn, wenn deren höchster Wert weniger als `2 · 10⁻¹² m` von 2,00 m entfernt ist. Dort kann die Simulation einen exakten Übertritt auslassen oder einen Abbruch melden, obwohl der exakte Wert um höchstens `5 · 10⁻¹³ m` darunter liegt. Ein Beispiel ist eine Ecke, die 2,00 m genau berührt und sofort umkehrt. Der Grund ist die endliche Genauigkeit der Zahlen. Kleinere Schranken verkleinern diesen Bereich, beseitigen ihn aber nicht. `2 · 10⁻¹² m` ist weniger als der Durchmesser eines Atoms.
 
-**Rechnerischer Beleg, kein Beweis:** Eine Vergleichsrechnung des Product Managers mit 40.000 zufälligen Schritten nahe der Grenze fand jeden der Übertritte, die eine Abtastung mit 401 Punkten zeigte. Darunter waren 150 Fälle, in denen `d_max` am Schrittende wieder unter 2,00 m lag. Die Halteposition lag höchstens 2 · 10⁻¹⁴ m über 2,00 m. Nötig waren höchstens rund 1.000 Lageberechnungen in einem Schritt, in den allermeisten Schritten genügen zwei.
+Die zugesicherte Rechentoleranz `ε_sim = 10⁻⁹ m` (`product.md`, 6.7) ist damit mit großem Abstand eingehalten.
+
+**Rechnerischer Beleg zusätzlich zum Nachweis:** Eine Vergleichsrechnung des Product Managers mit 40.000 zufälligen Schritten nahe der Grenze fand jeden der Übertritte, die eine Abtastung mit 401 Punkten zeigte. Darunter waren 150 Fälle, in denen `d_max` am Schrittende wieder unter 2,00 m lag. Die Halteposition lag höchstens 2 · 10⁻¹⁴ m über 2,00 m. Nötig waren höchstens rund 1.000 Lageberechnungen in einem Schritt, in den allermeisten Schritten genügen zwei.
 
 #### Annahmen des Verfahrens
 
 - A1: Die Eingabe ist im Schritt gleichbleibend (TV-13).
 - A2: Die Straße ist gerade (D9). Für Kurven gilt weder die Messung noch der Nachweis.
 - A3: `M` passt zu Maßen und Fahrwerten. Bei Änderungen ist `M` neu zu berechnen.
-- A4: G2 und G3.
+- A4: Sinus und Kosinus der Laufzeitumgebung sind auf `10⁻¹⁵` genau. Der JavaScript-Standard schreibt keine Genauigkeit vor. Die Annahme ist deshalb für jede unterstützte Umgebung durch Vergleich mit genauen Werten zu prüfen; sie lässt sich nicht allgemein beweisen. Selbst bei hundertfach größerem Fehler bliebe die Summe unter `ρ/2`.
 
 Ein anderes Verfahren ist zulässig, wenn es dieselben Zusicherungen aus `product.md`, 6.7 erfüllt und für den Bereich zwischen Messpunkten einen gleichwertigen Nachweis führt.
 
@@ -155,17 +172,18 @@ Mittlere Spur, mittig, parallel, Front vorwärts, Tempo 0, Zustand Bereit; gilt 
 
 `focusLost` setzt in jedem Zustand alle fünf Eingaben auf `false` und führt `running` nach `paused`. **[P: 6.4, D14, D19]** Mehrfache Meldungen haben keine weitere Wirkung. Die Rückkehr des Fokus ist kein Befehl und ändert nichts.
 
-**[TV-21]** In `paused` und `aborted` bleiben alle Fahrzeugwerte eingefroren, auch `speed`. Das Fahrzeug bewegt sich nicht, `speed` nennt das Tempo beim Anhalten. Nach `resume` geht die Fahrt mit diesem Tempo weiter; die Produktspezifikation verlangt, dass der Fortschritt wieder aufgenommen wird. Siehe TF-06.
+**[TV-21]** **[E: TF-06]** In `paused` und `aborted` bleiben alle Fahrzeugwerte eingefroren, auch `speed`. Das Fahrzeug bewegt sich nicht, `speed` nennt das Tempo beim Anhalten. Nach `resume` geht die Fahrt mit diesem Tempo weiter; die Produktspezifikation verlangt, dass der Fortschritt wieder aufgenommen wird.
 
 ### 4.8 Prüfstart für QA
 
 Die Winkel und Abstände aus QA-20 und QA-39 lassen sich durch Fahren nicht gezielt genau herstellen. Mit 0° kann ein Fahrzeug die Grenze durch Geradeausfahrt gar nicht erreichen, weil es sich nicht seitwärts bewegt.
 
-**[TV-22]** Beim Erzeugen der Simulation kann ein Prüfstart mit `x`, `y`, `θ` und `v` angegeben werden.
+**[TV-22]** **[E: TF-08]** QA braucht eindeutige Ausgangsbedingungen. Beim Erzeugen der Simulation kann ein Prüfstart mit `x`, `y`, `θ` und `v` angegeben werden.
 
 - Er ersetzt nur die Lage und das Tempo im ersten Zustand `ready`. Alles andere läuft unverändert, auch die Abbruchprüfung.
 - Der erste Neustart führt in den normalen Ausgangszustand nach 4.6.
-- Die Oberfläche bietet ihn nicht an. Siehe TF-08.
+- Die Oberfläche bietet ihn nicht an.
+- Jeder zahlenmäßige Prüfschritt beginnt entweder im Ausgangszustand nach 4.6 oder in einem in Abschnitt 7 genannten Prüfstart.
 
 ### 4.9 Ungültige Befehle
 
@@ -179,7 +197,7 @@ Teil von TV-16:
 
 ## 5. Schnittstelle
 
-Die Oberfläche nutzt ausschließlich `app/simulation/index.mjs` (Vorschlag der README). Namen und Felder sind Teil von TV-16.
+Die Oberfläche nutzt ausschließlich `app/simulation/index.mjs` (technischer Rahmen der README, **[E: TF-01]**). Namen und Felder sind Teil von TV-16.
 
 ### 5.1 Befehle
 
@@ -278,11 +296,38 @@ Sollwerte am Ende:
 
 Die Werte für F1, F3 bis F6 und F9 wurden mit einem zweiten, unabhängigen Rechenverfahren (Runge-Kutta mit 40.000 Teilschritten) auf neun Nachkommastellen bestätigt. F2 ist das Spiegelbild von F1.
 
-Für QA-20 bei 30° und 45° liegt die Grenze bei `y ≈ 5,367227772` und `y ≈ 5,040291309`. Diese Lagen sind nicht ohne Rundung darstellbar; geprüft wird dort mit Abständen von mindestens 10⁻⁵ m zur Grenze auf beiden Seiten.
+### Ausgangsbedingungen für weitere Prüfschritte
+
+Immer `x = 0`, ohne Angabe `y = 0`, `θ = 0`. Eingabe ab dem ersten Schritt.
+
+**QA-20**, je Winkel ein Schritt ohne Eingabe mit `v = 0`; für die rechte Seite `y` und `θ` mit umgekehrtem Vorzeichen:
+
+| `θ` | `y` knapp darunter: kein Abbruch | `y` an der Grenze: Abbruch |
+|---:|---:|---:|
+| 0 | 6,374 | 6,375 (genau 2,00 m) |
+| π/6 (30°) | 5,36722 | 5,36723 |
+| π/4 (45°) | 5,04028 | 5,04030 |
+| π/2 (90°) | 4,999 | 5 (genau 2,00 m) |
+
+Bei 30° und 45° ist die genaue Grenzlage nicht ohne Rundung darstellbar. Die Werte liegen deshalb knapp auf beiden Seiten.
+
+**Fahrphysik und Lenkung:**
+
+| Prüfschritt | `v` zu Beginn | Eingabe |
+|---|---:|---|
+| QA-05, QA-08 | 20 und −5 | Bremse; bei QA-08 zusätzlich vorwärts, rückwärts, beide |
+| QA-06 | 20 und −5 | vorwärts und rückwärts; getrennt davon links und rechts |
+| QA-09, QA-10 | 0 | vorwärts; rückwärts |
+| QA-11 | 20 und −5 | keine; danach Bremse |
+| QA-33 | 20 und −5 | nur Gegenrichtung |
+| QA-34 | 20 | erst vorwärts und rückwärts, nach 60 Schritten nur rückwärts |
+| QA-12, QA-13, QA-14 | 0 sowie jedes Tempo der Tabelle in 5.5 der Produktspezifikation, rückwärts negativ | links; rechts |
+
+Für QA-12 bis QA-14 wird `car.yawRate` nach einem Schritt mit der Formel bei dem dann gelieferten `car.speed` verglichen.
 
 ## 8. Offene Punkte
 
-- **[TF-05]** Sollen gehaltene Tasten nach „Start“, „Fortsetzen“ und „Neustart“ sofort wirken (TV-17), oder muss neu gedrückt werden?
-- **[TF-06]** Welches Tempo soll nach Pause und Abbruch angezeigt werden: das Tempo beim Anhalten (TV-21) oder 0 km/h? Das Fahrzeug bewegt sich in beiden Zuständen nicht, und die Produktspezifikation nennt nur für den Stillstand 0 km/h.
-- **[TF-07]** Ist die in G1 beschriebene Grenze von höchstens 10⁻⁹ m bei einer bloßen Berührung akzeptabel? Technisch lässt sie sich verkleinern, aber mit üblichen Zahlen nicht beseitigen.
-- **[TF-08]** Darf es den Prüfstart (TV-22) geben? Ohne ihn sind QA-20 und QA-39 nicht wie beschrieben ausführbar.
+- **[TF-05], teilweise offen:** Beantwortet ist der gehaltene Richtungswechsel (`car.md`, 4.3). Offen bleibt: Wirkt eine Taste, die beim Klick auf „Start“, „Fortsetzen“ oder „Neustart“ schon gedrückt ist, sofort (TV-17), oder muss sie neu gedrückt werden?
+- **[TF-06], beantwortet:** Das Tempo bleibt bei Pause und Abbruch erhalten.
+- **[TF-07], zu bestätigen:** Der Projektinhaber verlangt einen vollständigen Nachweis der 2-Meter-Regel, andernfalls einen Forschungsmeilenstein. Genügt der Nachweis in 4.5, der für die berechnete Bahn vollständig ist?
+- **[TF-08], beantwortet:** QA erhält eindeutige Ausgangsbedingungen über den Prüfstart und die Tabellen in Abschnitt 7.
