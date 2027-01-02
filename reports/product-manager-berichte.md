@@ -1949,3 +1949,230 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe.
 9. Bericht vollständig und committet: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält die Änderungen.
+
+## 2027-01-02_12-57_product-manager_nachbesserung-technische-spezifikationen
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Pull Request #9. Tabellen und Formeln sind in Markdown übertragen.
+
+> Arbeitsauftrag: Nachbesserung der technischen Spezifikationen
+> Adressat: Product-Manager
+> Projekt: DriveSim / SSM
+> Branch: agent/product-manager
+> Referenz: Bestehender Pull Request #9
+> Status: Ergänzender Arbeitsauftrag – keine Freigabe zur Zusammenführung
+>
+> **1. Ziel und Ausgangslage**
+>
+> Die bisherige technische Ausarbeitung ist grundsätzlich weiterzuverwenden. Es sind vier gezielte Nachbesserungen erforderlich.
+>
+> Die bestehenden Entwürfe müssen unverändert erhalten bleiben. Die überarbeiteten Spezifikationen werden unter neuen Dateinamen angelegt.
+>
+> Die vier Aufgaben sind:
+> 1. Fünf überarbeitete Spezifikationen unter den vereinbarten neuen Dateinamen anlegen.
+> 2. Die Geschwindigkeitsanzeige mit gelber beziehungsweise blauer Hinterlegung umsetzen.
+> 3. Die QA-Matrix vollständig aktualisieren und die Ausgangsbedingungen aller 40 QA-Fälle nachvollziehbar dokumentieren.
+> 4. Den Nachweis der 2-Meter-Abbruchregel präzise als numerischen Nachweis einschließlich seiner anerkannten Genauigkeitsgrenze dokumentieren.
+>
+> **2. Aufgabe 1: Fünf neue Spezifikationsdateien anlegen**
+>
+> Die fünf überarbeiteten technischen Spezifikationen sind unter folgenden Dateinamen neu anzulegen:
+>
+> | Bestehender Entwurf | Neue Spezifikation |
+> |---|---|
+> | specs/product.md | specs/product-entwurf-2.md |
+> | specs/road.md | specs/road-entwurf-2.md |
+> | specs/car.md | specs/car-entwurf-2.md |
+> | specs/simulation.md | specs/simulation-entwurf-2.md |
+> | specs/ui.md | specs/ui-entwurf-2.md |
+>
+> Verbindliche Vorgaben:
+> - Die bisherigen fünf Dateien bleiben vollständig unverändert erhalten.
+> - Die neuen Dateien enthalten die überarbeiteten Fassungen.
+> - Bereits erarbeitete technische Inhalte und Begründungen sollen übernommen werden.
+> - Offene technische Fragen und noch nicht freigegebene Vorschläge müssen eindeutig als solche gekennzeichnet bleiben.
+> - Es dürfen keine Produktentscheidungen eigenständig getroffen oder als freigegeben dargestellt werden.
+>
+> Die neuen Spezifikationen sind weiterhin Entwürfe und benötigen die anschließende Prüfung und Freigabe durch den Projekteigentümer.
+>
+> **3. Aufgabe 2: Geschwindigkeitsanzeige korrigieren**
+>
+> Die bisherige Umsetzung verwendet eine Änderung der Schriftfarbe. Das entspricht nicht der getroffenen Entscheidung.
+>
+> Die Anzeige muss stattdessen eine farbige Hinterlegung erhalten.
+>
+> | Fahrzustand | Geschwindigkeit | Hintergrund |
+> |---|---|---|
+> | Vorwärtsfahrt | Positiv | Gelb |
+> | Rückwärtsfahrt | Negativ | Blau |
+> | Stillstand | 0 | Keine verpflichtende farbige Hinterlegung |
+>
+> Weitere Vorgaben:
+> - Die Hintergrundfarbe muss den jeweiligen Fahrzustand eindeutig anzeigen.
+> - Die Ziffern müssen auf beiden Hintergründen gut lesbar bleiben.
+> - Die Geschwindigkeit bleibt vorzeichenbehaftet: positiv für Vorwärtsfahrt, negativ für Rückwärtsfahrt.
+> - Während einer Pause bleibt die zuletzt angezeigte Geschwindigkeit erhalten.
+> - Beim Abbruch wird die Geschwindigkeit zum exakten Abbruchzeitpunkt angezeigt.
+> - Es erfolgt kein automatisches Zurücksetzen der Anzeige auf null.
+>
+> Die technische Umsetzung und die relevanten Anforderungen sind in der neuen UI-Spezifikation zu dokumentieren.
+>
+> **4. Aufgabe 3: QA-Matrix vollständig aktualisieren**
+>
+> Die QA-Matrix muss sämtliche 40 vorgesehenen Testfälle enthalten:
+>
+> QA-01 bis QA-40.
+>
+> Für jeden einzelnen Testfall sind die Ausgangsbedingungen und die Durchführung so zu dokumentieren, dass ein QA-Agent den Test nachvollziehbar und reproduzierbar ausführen kann.
+>
+> Mindestens folgende Informationen sind je nach Relevanz aufzunehmen:
+>
+> | Information | Beschreibung |
+> |---|---|
+> | QA-ID | Eindeutige Kennung QA-01 bis QA-40 |
+> | Zugehörige Anforderung | Verknüpfung mit der entsprechenden Produktanforderung oder Regel |
+> | Testziel | Was soll überprüft werden? |
+> | Ausgangsposition | Position des Fahrzeugs |
+> | Ausrichtung | Orientierung des Fahrzeugs |
+> | Geschwindigkeit | Anfangsgeschwindigkeit einschließlich Vorzeichen |
+> | Tastenstatus | Welche Eingaben sind zu Beginn aktiv? |
+> | Simulationszeit | Ausgangszeitpunkt beziehungsweise relevante Zeitbedingungen |
+> | Simulationszustand | Beispielsweise laufend, pausiert oder abgebrochen |
+> | Zufalls-Seed | Falls für den Test relevant |
+> | Testdurchführung | Konkrete Eingaben und deren Reihenfolge |
+> | Erwartetes Ergebnis | Beobachtbares Sollverhalten |
+> | Bestehenskriterium | Eindeutige Bedingung für bestanden oder nicht bestanden |
+>
+> Nicht jede Information muss für jeden Testfall relevant sein. In diesem Fall ist die Angabe entsprechend als nicht relevant zu kennzeichnen.
+>
+> Besonders wichtig:
+> - Fehlende Produktentscheidungen dürfen nicht eigenständig ergänzt oder erfunden werden.
+> - Wenn eine Ausgangsbedingung aufgrund einer offenen Entscheidung noch nicht eindeutig festgelegt werden kann, muss dies ausdrücklich dokumentiert werden.
+> - Die Testfälle müssen untereinander widerspruchsfrei sein.
+> - Die QA-Matrix muss vollständig mit den Produktanforderungen und technischen Spezifikationen abgeglichen werden.
+>
+> Der Bericht muss außerdem eine nachvollziehbare Übersicht enthalten:
+> - Anzahl vollständig spezifizierter Testfälle
+> - Anzahl teilweise spezifizierter Testfälle
+> - Anzahl noch offener Testfälle
+> - Konkrete Gründe für verbleibende Lücken
+>
+> Die bisherige pauschale Aussage, dass 24 von 40 Testfällen nicht vollständig spezifiziert seien, reicht nicht aus. Die tatsächliche Situation muss anhand der überarbeiteten Matrix neu bewertet werden.
+>
+> **5. Aufgabe 4: Numerischen Nachweis der 2-Meter-Abbruchregel dokumentieren**
+>
+> Die technische Spezifikation muss den entwickelten numerischen Ansatz zur Erkennung der 2-Meter-Abbruchgrenze präzise dokumentieren.
+>
+> Ausgangspunkt ist die verbindliche Produktentscheidung:
+>
+> Das Fahrzeug muss die Simulation abbrechen, sobald der maximale geometrische Abstand einer seiner vier Fahrzeugecken zur jeweiligen äußeren Fahrbahngrenze mindestens 2,00 Meter erreicht:
+>
+> `d_{\max}(t) \geq 2{,}00\,m`
+>
+> Dabei gelten die bereits festgelegten geometrischen und zeitlichen Regeln:
+> - Das Fahrzeug wird als Rechteck betrachtet.
+> - Der geometrische Fahrzeugmittelpunkt ist der Bezugspunkt für Translation und Rotation.
+> - Die Abbruchgrenze wird anhand aller vier Fahrzeugecken bestimmt.
+> - Die Messung erfolgt senkrecht zur jeweiligen äußeren Fahrbahngrenze.
+> - Maßgeblich ist die erste Überschreitung beziehungsweise das erste Erreichen der Abbruchgrenze innerhalb eines Simulationsschritts.
+> - Der Abbruch erfolgt zum ermittelten Zeitpunkt entlang der berechneten Fahrzeugtrajektorie. Eine nachträgliche Positionskorrektur ist nicht zulässig.
+>
+> **5.1 Dokumentation des numerischen Verfahrens**
+>
+> Beschreibe nachvollziehbar:
+> 1. Den verwendeten mathematischen Ansatz.
+> 2. Die numerische Such- beziehungsweise Prüfstrategie.
+> 3. Die verwendete zeitliche Auflösung.
+> 4. Die Herleitung der angegebenen Genauigkeitsgrenze.
+> 5. Den Zusammenhang zwischen zeitlicher Auflösung und räumlichem Fehler.
+> 6. Die Behandlung von Rundungsfehlern.
+> 7. Die Behandlung des exakten Grenzkontakts.
+> 8. Die bekannten Einschränkungen und möglichen Grenzfälle.
+>
+> **5.2 Genauigkeitsgrenze ausdrücklich anerkennen**
+>
+> In der bisherigen Ausarbeitung wurden unter anderem folgende Größen genannt:
+> - Zeitliche Auflösung: ungefähr `1{,}6 \times 10^{-8}` Sekunden
+> - Abgeleitete räumliche Fehlergrenze: ungefähr `2 \times 10^{-12}` Meter
+>
+> Diese Werte müssen mathematisch und technisch eingeordnet werden.
+>
+> Insbesondere ist zu unterscheiden zwischen:
+> - einem mathematisch exakten Nachweis,
+> - einem numerischen Nachweis mit begrenzter und hergeleiteter Fehlergrenze,
+> - und nicht vollständig abgesicherten Sonder- oder Grenzfällen.
+>
+> Es darf keine universelle Garantie behauptet werden, wenn diese durch das Verfahren nicht tatsächlich nachgewiesen wurde.
+>
+> Auch die Frage, ob ein exakter Grenzkontakt zwischen zwei numerischen Prüfzeitpunkten zuverlässig erkannt wird, muss ausdrücklich behandelt werden.
+>
+> **5.3 Umgang mit verbleibenden Unsicherheiten**
+>
+> Sollte ein vollständiger mathematischer Nachweis nicht möglich sein, ist das Ergebnis nicht als gescheiterte Arbeit zu bewerten.
+>
+> In diesem Fall muss der Bericht festhalten:
+> - Welche Lösungsansätze untersucht wurden.
+> - Welche Ergebnisse erzielt wurden.
+> - Welche Genauigkeit nachgewiesen werden konnte.
+> - Welche Einschränkungen bestehen.
+> - Welche Fragen offenbleiben.
+> - Warum eine vollständige Garantie mit dem untersuchten Verfahren nicht erbracht werden kann.
+>
+> Wichtige übergreifende Erkenntnis:
+>
+> Falls kein vollständiger Nachweis möglich ist, handelt es sich um einen Forschungsmeilenstein. Diese Erkenntnis muss ausdrücklich als projektübergreifendes Learning für zukünftige Projekte dokumentiert werden.
+>
+> Sie darf nicht als projektspezifisches DriveSim-Learning missverstanden werden.
+>
+> **6. Einschränkungen und Arbeitsregeln**
+>
+> Für diesen Auftrag gelten folgende verbindliche Einschränkungen:
+> - Keine Änderungen an der README.md.
+> - Keine Änderungen an docs/decisions.md.
+> - Keine Änderungen an bereits freigegebenen Produktspezifikationen.
+> - Keine Änderungen an bestehenden Entwurfsdateien.
+> - Keine Änderungen am Simulationscode oder an Tests.
+> - Keine Änderungen an Berichten anderer Agenten.
+> - Keine Löschung oder Überschreibung bestehender Dateien.
+> - Keine eigenständigen Produktentscheidungen.
+> - Keine Zusammenführung des Pull Requests.
+>
+> Die Arbeit beschränkt sich auf die fünf neuen Spezifikationsdateien sowie eine Ergänzung des eigenen Arbeitsberichts.
+>
+> **7. Definition of Done**
+>
+> Der Auftrag gilt als abgeschlossen, wenn alle folgenden Bedingungen erfüllt sind:
+> - [ ] Fünf neue Spezifikationsdateien mit den vereinbarten Dateinamen wurden angelegt.
+> - [ ] Die fünf bisherigen Entwurfsdateien sind unverändert geblieben.
+> - [ ] Die Geschwindigkeitsanzeige verwendet gelbe beziehungsweise blaue Hintergrundflächen entsprechend der Fahrtrichtung.
+> - [ ] Alle 40 QA-Fälle sind einzeln dokumentiert.
+> - [ ] Die Ausgangsbedingungen der QA-Fälle sind nachvollziehbar und reproduzierbar beschrieben.
+> - [ ] Offene Produktentscheidungen und fehlende Voraussetzungen sind eindeutig gekennzeichnet.
+> - [ ] Der numerische Nachweis der 2-Meter-Regel ist einschließlich seiner Genauigkeitsgrenze dokumentiert.
+> - [ ] Nicht nachgewiesene Garantien werden ausdrücklich als solche kenntlich gemacht.
+> - [ ] Ein gegebenenfalls verbleibendes Forschungsproblem wird als projektübergreifendes Learning dokumentiert.
+> - [ ] Der Arbeitsbericht wurde aktualisiert.
+> - [ ] Der bestehende Pull Request wurde mit den neuen Dateien und Korrekturen aktualisiert.
+> - [ ] Der Pull Request bleibt offen und wird nicht eigenständig zusammengeführt.
+>
+> **8. Abschließender Bericht**
+>
+> Bitte ergänze deinen Arbeitsbericht um einen neuen, eindeutig datierten Abschnitt.
+>
+> Dieser muss enthalten:
+> 1. Eine Übersicht aller angelegten Dateien.
+> 2. Eine Bestätigung, dass die bisherigen Entwürfe unverändert geblieben sind.
+> 3. Eine Beschreibung der korrigierten Geschwindigkeitsanzeige.
+> 4. Eine vollständige Statusübersicht der 40 QA-Fälle.
+> 5. Eine präzise Darstellung des numerischen Nachweises einschließlich seiner Grenzen.
+> 6. Eine Dokumentation der gegebenenfalls gewonnenen projektübergreifenden Erkenntnisse.
+> 7. Eine Auflistung aller noch offenen Punkte.
+>
+> Abschließende Anweisung:
+>
+> Nutze deine bisherige Arbeit als Grundlage und führe ausschließlich die beschriebenen Nachbesserungen durch. Vermeide eine vollständige Neuentwicklung der bereits erarbeiteten technischen Lösungen.
+>
+> Die Ergebnisse sind dem Projekteigentümer zur Prüfung und anschließenden Freigabe vorzulegen.
+
+**Abbruchgrund und nächster Schritt:** In Arbeit. Nächster Schritt: fünf neue Dateien anlegen.
