@@ -1,6 +1,6 @@
 # Entscheidungen für Ausbaustufe 1
 
-Diese Datei enthält alle Entscheidungen des Projektinhabers zu Ausbaustufe 1 (D1 bis D44). Status aller Einträge: beschlossen.
+Diese Datei enthält alle Entscheidungen des Projektinhabers zu Ausbaustufe 1 (D1 bis D45). Status aller Einträge: beschlossen.
 
 | Abschnitt | Entscheidungen | Entscheidungsdatum |
 |---|---|---|
@@ -129,3 +129,20 @@ Die letzte Spalte nennt die technische Spezifikation und den Abschnitt ohne Date
 TF-12 bestätigt die Mindestauflösung aus D11 und braucht keinen eigenen Eintrag.
 
 Die Kennungen TF-13 bis TF-16 gelten in dieser Zuordnung. Ältere Entwürfe und Berichte nennen D41 noch TF-05, D42 TF-13, D43 TF-14 und D44 TF-15.
+
+## 5. Abschluss der numerischen Untersuchung der 2-Meter-Abbruchregel
+
+### D45 – Räumliche Genauigkeit und zeitliche Einschränkung des Abbruchverfahrens
+
+- **Status:** beschlossen
+- **Entscheidungsdatum:** 02.01.2027
+- **Entschieden durch:** Projektinhaber
+- **Grundlage:** Prüfbericht „die letzten 24 Halbierungen“, Fassung 2, vom 02.01.2027
+
+Für Ausbaustufe 1 wird die im Prüfbericht Fassung 2 hergeleitete räumliche Genauigkeit des bestehenden numerischen Abbruchverfahrens als ausreichend akzeptiert. Die dort angegebene räumliche Schranke von höchstens etwa 5,01 · 10⁻¹³ m für einen übersehenen Übertritt gilt im Rahmen der dokumentierten Voraussetzungen und Fehlerannahmen.
+
+Es wird ausdrücklich als bekannte technische Einschränkung akzeptiert, dass für den Fall eines Übertritts in einem früheren, vom Verfahren nur als frei eingestuften kleinsten Suchbereich keine allgemeine zeitliche Verzögerungsgrenze gegenüber dem ersten exakten Erreichen von 2,00 m besteht. Der Abbruch kann in einem späteren Schritt erfolgen oder ausbleiben.
+
+Diese Einschränkung hält die Umsetzung von Ausbaustufe 1 nicht auf. Sie ist zu dokumentieren und als Forschungsfrage für eine spätere Ausbaustufe beziehungsweise projektübergreifende Forschung festzuhalten. Eine weitere mathematische Untersuchung oder die Implementierung alternativer Suchverfahren ist keine Voraussetzung für die Fertigstellung von Ausbaustufe 1.
+
+**Abgrenzung:** D28 (erster Zeitpunkt innerhalb eines Zeitschritts) und D30 (Abbruch bei d_max(t) >= 2.00 m) bleiben unverändert. D45 ändert weder die Produktregeln noch die Abbruchschwelle; die Entscheidung akzeptiert ausschließlich die beschriebene technische Einschränkung des für Stufe 1 zugelassenen numerischen Verfahrens.
