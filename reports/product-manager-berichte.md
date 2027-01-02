@@ -1952,7 +1952,7 @@ Keine Tests ausgeführt; reine Dokumentationsaufgabe.
 
 ## 2027-01-02_12-57_product-manager_nachbesserung-technische-spezifikationen
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: Pull Request #9. Tabellen und Formeln sind in Markdown übertragen.
 
@@ -2175,4 +2175,175 @@ Bezug: Pull Request #9. Tabellen und Formeln sind in Markdown übertragen.
 >
 > Die Ergebnisse sind dem Projekteigentümer zur Prüfung und anschließenden Freigabe vorzulegen.
 
-**Abbruchgrund und nächster Schritt:** In Arbeit. Nächster Schritt: fünf neue Dateien anlegen.
+**Abbruchgrund und nächster Schritt:** Entfällt. Nächster Schritt ist die Prüfung durch den Projektinhaber.
+
+### Erledigt
+
+**1. Angelegte Dateien** (alle Version 0.2, ENTWURF, NICHT FREIGEGEBEN)
+
+| Datei | Änderung gegenüber dem Vorgänger |
+|---|---|
+| `specs/product-entwurf-2.md` | neue QA-Matrix in Abschnitt 9, Bezug auf D1 bis D41, Grenze der Zusicherung in 6.7 |
+| `specs/road-entwurf-2.md` | nur Verweise, Bezug auf Entscheidungen und Kennzeichnung unbestätigter Vorschläge |
+| `specs/car-entwurf-2.md` | wie `road` |
+| `specs/simulation-entwurf-2.md` | Abbruchprüfung in 4.5 nach den acht Punkten des Auftrags gegliedert und eingeordnet; Startlagen jetzt zentral in der QA-Matrix |
+| `specs/ui-entwurf-2.md` | Geschwindigkeitsanzeige in 4.6 mit Hinterlegung, drei neue Fragen |
+
+**2. Bisherige Entwürfe unverändert**
+
+`specs/product.md`, `road.md`, `car.md`, `simulation.md` und `ui.md` sind auf dieser Branch byteweise gleich geblieben. Geprüft über die Git-Prüfsummen vor und nach der Arbeit.
+
+**3. Korrigierte Geschwindigkeitsanzeige** (`ui-entwurf-2.md`, 4.6)
+
+- Vorwärts gelbe, rückwärts blaue Fläche hinter der Zahl, im Stillstand keine Farbe.
+- Vorschlag für die Farben: Gelb `#FFD60A` mit fast schwarzer Schrift, Blau `#1E6FD9` mit weißer Schrift. Kontrast 13,4 : 1 und 4,8 : 1.
+- Zahl mit Vorzeichen. In der Pause bleibt sie stehen, beim Abbruch zeigt sie das Tempo zum Abbruchzeitpunkt. Nur ein Neustart führt zu 0.
+- Dokumentiert ist die Anforderung. Programmcode gibt es noch nicht.
+
+**4. Status der 40 QA-Fälle** (`product-entwurf-2.md`, 9)
+
+| Stand | Anzahl | Fälle |
+|---|---:|---|
+| vollständig spezifiziert | 37 | alle übrigen |
+| teilweise spezifiziert | 3 | QA-31, QA-35, QA-38 |
+| offen | 0 | – |
+
+Gründe für die Lücken:
+
+- **QA-31:** Vollständig außerhalb stehendes Fahrzeug lässt sich im Browser nicht reproduzierbar herstellen: Die Oberfläche bietet keinen Prüfstart, und das Zeitfenster ist von Hand nicht gezielt zu treffen (TF-13).
+- **QA-35:** Die Produktspezifikation nennt kein messbares Kriterium für „verständlich“ und nicht, wer prüft (TF-14).
+- **QA-38:** Wechselnde Eingaben treffen im Browser nicht im selben Schritt ein; eine schrittgenaue Eingabe gibt es dort nicht (TF-13).
+
+Die frühere Aussage „24 von 40“ ist damit überholt. Sie galt vor den Antworten vom 02.01.2027 und unterschied nicht nach Fällen. „Vollständig spezifiziert“ heißt: Ausgangslage, Ablauf, Sollwert und Kriterium sind festgelegt. Es heißt nicht, dass der Fall ausgeführt oder bestanden ist. Die Sollwerte beruhen auf technischen Vorschlägen, die noch freizugeben sind.
+
+| QA-ID | Titel | Stand |
+|---|---|---|
+| QA-01 | Straße und Fahrzeug | vollständig |
+| QA-02 | Vorwärtsfahrt mit W und ↑ | vollständig |
+| QA-03 | Rückwärtsfahrt mit S und ↓ | vollständig |
+| QA-04 | Lenktasten sind gleichwertig | vollständig |
+| QA-05 | Bremsen mit der Leertaste | vollständig |
+| QA-06 | Gegensätzliche Eingaben | vollständig |
+| QA-07 | Fahren und Lenken zugleich | vollständig |
+| QA-08 | Bremse hat Vorrang | vollständig |
+| QA-09 | Beschleunigen vorwärts | vollständig |
+| QA-10 | Beschleunigen rückwärts | vollständig |
+| QA-11 | Ausrollen und Bremsen im Vergleich | vollständig |
+| QA-12 | Lenken im Stillstand und vorwärts | vollständig |
+| QA-13 | Lenken rückwärts | vollständig |
+| QA-14 | Drehrate nach Tempo | vollständig |
+| QA-15 | Fünf Minuten vorwärts | vollständig |
+| QA-16 | Fünf Minuten rückwärts | vollständig |
+| QA-17 | `offRoad` an Außengrenze und Markierung | vollständig |
+| QA-18 | Rückkehr auf die Fahrbahn | vollständig |
+| QA-19 | Steuerbar neben der Fahrbahn | vollständig |
+| QA-20 | Abbruchgrenze bei 0°, 30°, 45° und 90° | vollständig |
+| QA-21 | Nach dem Abbruch | vollständig |
+| QA-22 | Kein Start durch Tasten | vollständig |
+| QA-23 | Pause und Fortsetzen | vollständig |
+| QA-24 | Neustart stellt den Ausgangszustand her | vollständig |
+| QA-25 | Fokusverlust während der Fahrt | vollständig |
+| QA-26 | Browser und Mindestauflösung | vollständig |
+| QA-27 | Fenstergröße während der Fahrt | vollständig |
+| QA-28 | Sprache und Maus | vollständig |
+| QA-29 | Geschwindigkeitsanzeige | vollständig |
+| QA-30 | Richtungsanzeige | vollständig |
+| QA-31 | Rote Markierung beim Verlassen und Zurückkehren | teilweise |
+| QA-32 | Ausgeschlossene Funktionen | vollständig |
+| QA-33 | Richtungswechsel | vollständig |
+| QA-34 | Zweite Fahrtaste hinzunehmen | vollständig |
+| QA-35 | Tastenbelegung ist verständlich | teilweise |
+| QA-36 | Fokusverlust in den übrigen Zuständen | vollständig |
+| QA-37 | Anzeige stimmt mit der Simulation überein | vollständig |
+| QA-38 | Unabhängig von der Bildrate | teilweise |
+| QA-39 | Abbruch innerhalb eines Schritts | vollständig |
+| QA-40 | Drehung um den Mittelpunkt | vollständig |
+
+**5. Numerischer Nachweis der 2-Meter-Regel** (`simulation-entwurf-2.md`, 4.5)
+
+Ergebnis: Ein numerischer Nachweis mit hergeleiteter Fehlergrenze liegt vor. Ein vollständiger mathematischer Nachweis für alle denkbaren Bahnen liegt nicht vor.
+
+- **Untersuchte Ansätze:** a) Prüfung nur am Schrittende: bis rund 0,34 m zu spät und blind für kurze Übertritte. b) Zusätzliche feste Messpunkte: lassen Lücken. c) Halbierung mit Schranke für die seitliche Eckenbeschleunigung: gewählt. d) Feinere Halbierung: verkleinert den Anteil zwischen den Rasterpunkten, nicht den Rechenfehler. Intervallrechnung und Rechnen mit höherer Genauigkeit wurden nur als Ideen benannt, nicht untersucht.
+- **Nachgewiesene Genauigkeit:** Jeder Übertritt von mehr als 2 · 10⁻¹² m wird je Schritt erkannt. Die Halteposition liegt höchstens 10⁻¹² m über 2,00 m.
+- **Einordnung der Werte:** 1,6 · 10⁻⁸ s ist der Abstand der Rasterpunkte, keine Fehlergrenze. 2 · 10⁻¹² m ist die Höhe, ab der ein Übertritt sicher erkannt wird. Sie stammt fast ganz aus dem Rechenfehler (5 · 10⁻¹³ m); der Anteil zwischen den Rasterpunkten beträgt rund 10⁻¹⁵ m.
+- **Exakter Grenzkontakt zwischen zwei Prüfzeitpunkten:** wird **nicht** zuverlässig erkannt, wenn die Ecke 2,00 m nur berührt und sofort umkehrt.
+- **Weitere Einschränkungen:** gerade Straße, feste Eingabe je Schritt, angenommene Genauigkeit von Sinus und Kosinus. Keine einheitliche Schranke für den Zeitpunkt bei fast paralleler Annäherung. Keine hergeleitete Schranke für die angesammelte Abweichung ganzer Fahrten. Nachgewiesen ist das Verfahren, nicht ein Programm.
+- **Warum keine vollständige Garantie möglich ist:** Liegt der höchste Wert näher an 2,00 m als der Rechenfehler, kann die Rechnung „genau erreicht“ und „knapp verfehlt“ nicht unterscheiden. Mehr Genauigkeit verkleinert diesen Bereich, beseitigt ihn aber nicht.
+
+**Forschungsmeilenstein FM-1 – Entscheidung an einer exakten Grenze**
+
+- **Frage:** Lässt sich für jede berechenbare Bahn sicher entscheiden, ob sie einen Grenzwert genau erreicht, auch bei bloßer Berührung?
+- **Erreicht:** sichere Entscheidung außerhalb eines Bandes von 2 · 10⁻¹² m.
+- **Offen:** das Band selbst. Mögliche Wege sind Intervallrechnung, höhere Rechengenauigkeit für unklare Fälle oder eine ausdrückliche Regel für unentscheidbare Fälle.
+- **Bewertung:** Das Ergebnis ist ein Erkenntnisgewinn, kein gescheiterter Auftrag.
+
+**6. Projektübergreifendes Learning**
+
+Dieses Learning gilt für **alle zukünftigen Projekte**, in denen ein Programm einen berechneten Wert mit einer exakten Grenze vergleicht. Es ist **kein** DriveSim-spezifisches Learning; DriveSim war nur der Anlass.
+
+- **Erkenntnis:** Eine Regel „ab genau X“ lässt sich für berechnete Werte nur bis zu einer Rechengenauigkeit garantieren. Für den Bereich unmittelbar an der Grenze gibt es mit gewöhnlichen Computerzahlen keinen vollständigen Nachweis.
+- **Folge für die Planung:** Eine solche Regel braucht von Anfang an drei Angaben: welche berechnete Größe gilt, wie genau sie berechnet wird und welche Abweichung ein Test akzeptiert.
+- **Folge für Berichte:** Exakter Beweis, numerischer Nachweis mit Fehlergrenze und nicht abgesicherte Grenzfälle werden getrennt benannt. Eine große Zahl bestandener Stichproben ist kein Beweis.
+
+### Besprochen und entschieden
+
+- Die Anzeige wird farbig hinterlegt, nicht in farbiger Schrift dargestellt (Arbeitsauftrag, Abschnitt 3).
+- Neue Fassungen entstehen unter neuen Dateinamen, bestehende Entwürfe bleiben unverändert (Abschnitt 2).
+- Keine eigene Produktentscheidung getroffen.
+
+### Annahmen und Vorschläge
+
+- Die Matrix steht in `product-entwurf-2.md`, weil sie alle Bereiche betrifft und der Auftrag keine weitere Datei vorsieht.
+- Zwei Prüfebenen: genaue Zahlen direkt an der Simulation, Anzeige und Bedienung im Browser (TV-31).
+- Farbtöne, Schriftgröße und Rundung sind Vorschläge (TV-27).
+- FM-1 hält die Umsetzung der Stufe 1 nach meinem Verständnis nicht auf. Das bestätigt der Projektinhaber.
+
+### Offene Punkte
+
+1. **TF-13:** Ausgangslage und schrittgenaue Eingaben für QA im Browser? Betrifft QA-31 und QA-38.
+2. **TF-14:** Messbares Kriterium für „verständlich“ in QA-35?
+3. **TF-15:** Anzeige unter 0,5 km/h bei rollendem Fahrzeug. Betrifft keinen QA-Fall.
+4. Wortlaut von D37 und D40 (siehe Änderungsbedarf).
+5. Freigabe der fünf Dateien. Dabei festlegen, ob die neuen Dateinamen gelten; README und `docs/decisions.md` nennen die bisherigen.
+6. Forschungsmeilenstein FM-1.
+7. Genauigkeit von Sinus und Kosinus je unterstütztem Browser prüfen, sobald es ein Programm gibt.
+8. `docs/architecture.md` ist noch leer und braucht einen eigenen Auftrag.
+
+### Rückfragen und Folgeentscheidungen
+
+- TF-13 bis TF-15 sowie D40, siehe oben.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Keine dieser Änderungen wurde vorgenommen.
+
+**`docs/decisions.md`, D37, Spalte mit der Entscheidung.** Der Eintrag nennt nur „blau“ und „gelb“ und lässt offen, ob Schrift oder Hintergrund gemeint ist. Vorschlag:
+
+> Die Geschwindigkeit wird mit Vorzeichen angezeigt. Die Anzeige ist bei positiven Werten gelb und bei negativen Werten blau hinterlegt. Im Stillstand ist keine farbige Hinterlegung vorgeschrieben.
+
+**`docs/decisions.md`, D40, Spalte mit der Entscheidung.** Der zweite Satz „Ein Forschungsmeilenstein entfällt“ widerspricht Abschnitt 5.3 des neuen Auftrags. Vorschlag:
+
+> Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die offene Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning. Sie hält die Umsetzung nicht auf.
+
+**Verweise.** D31 bis D41 und die README nennen `specs/product.md`, `road.md`, `car.md`, `simulation.md` und `ui.md`. Werden die neuen Dateien freigegeben, sind Verweise oder Dateinamen anzugleichen.
+
+### Testergebnisse
+
+Keine Produkttests ausgeführt, weil es noch keine Anwendung gibt. Geprüft wurden die Dokumente:
+
+- Abgleich per Skript: 40 QA-Fälle, 26 Anforderungen und D1 bis D41 sind abgedeckt, Querverweise und Tabellen stimmen. Die Zuordnung der Anforderungen entspricht der Produktspezifikation, 8.2.
+- Sollwerte mit einem Rechenmodell außerhalb des Repositorys berechnet. Die Bahnen mit Lenkung (QA-07, QA-12, QA-13, QA-17 bis QA-19, QA-24, QA-38) wurden mit einem zweiten Rechenverfahren auf sechs Nachkommastellen bestätigt, die Werte aus QA-33 und QA-34 von Hand nachgerechnet.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur fünf neue Dateien und dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `31bb595`).
+4. Neue Spezifikationen als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Entwürfe und freigegebene Spezifikationen unverändert: erfüllt.
+6. Widersprüche und offene Fragen dokumentiert: erfüllt.
+7. Keine Produktentscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht zu Sitzungsbeginn angelegt, vollständig und committet: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält die Änderungen, bleibt offen und wurde nicht zusammengeführt.
