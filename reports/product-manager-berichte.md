@@ -2350,7 +2350,7 @@ Keine Produkttests ausgeführt, weil es noch keine Anwendung gibt. Geprüft wurd
 
 ## 2027-01-02_13-21_product-manager_entscheidungen-tf-13-bis-tf-15
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: Rückfragen TF-13 bis TF-15 des vorigen Eintrags, Pull Request #9.
 
@@ -2374,4 +2374,86 @@ Bezug: Rückfragen TF-13 bis TF-15 des vorigen Eintrags, Pull Request #9.
 >
 > D37 und D40 habe ich ebenfalls überarbeitet.
 
-**Abbruchgrund und nächster Schritt:** In Arbeit. Nächster Schritt: betroffene Entwürfe als neue Stände anlegen.
+**Abbruchgrund und nächster Schritt:** Entfällt. Nächster Schritt ist die Prüfung durch den Projektinhaber.
+
+### Erledigt
+
+Drei neue Entwurfsstände angelegt (Version 0.3, NICHT FREIGEGEBEN). Jede Datei beginnt mit einer Tabelle „Änderungen gegenüber Version 0.2“.
+
+| Datei | Betroffene Stellen |
+|---|---|
+| `specs/product-entwurf-3.md` | 2, 3, 8, 9.1, 9.2 (QA-29, QA-31, QA-35, QA-38), 9.4 |
+| `specs/simulation-entwurf-3.md` | 4.8, 8 |
+| `specs/ui-entwurf-3.md` | 4.1, 4.6, 4.9, 8 |
+
+**Maßgebliche Entwürfe ab jetzt:** `product-entwurf-3.md`, `road-entwurf-2.md`, `car-entwurf-2.md`, `simulation-entwurf-3.md`, `ui-entwurf-3.md`. `road` und `car` sind nicht betroffen. Alle älteren Entwürfe sind byteweise unverändert.
+
+**Stand der QA-Fälle:** 40 vollständig spezifiziert, 0 teilweise, 0 offen. QA-31, QA-35 und QA-38 sind durch die Entscheidungen vollständig geworden. Freigabe der Entwürfe und Anwendung fehlen weiterhin; ausgeführt wurde kein Fall.
+
+**Abgleich mit `docs/decisions.md`** (Stand `7fd5c4e`):
+
+| Eintrag | Ergebnis |
+|---|---|
+| D37 | stimmt mit `ui-entwurf-3.md`, 4.6 überein |
+| D40 | stimmt mit `simulation-entwurf-3.md`, 4.5 und 8 überein |
+| D41 | **Abweichung:** Die Spalte mit der Frage nennt jetzt TF-13. Der Inhalt gehört zu TF-05, wie zuvor eingetragen. TF-13 ist die Frage zur Startlage im Browser. |
+
+### Besprochen und entschieden
+
+Entscheidungen des Projektinhabers:
+
+- **TF-13:** Keine schrittgenaue Vorgabe von Startlage und Eingaben im Browser. Die betroffenen Teile von QA-31 und QA-38 werden an der Simulation geprüft. Eine technische Test-Schnittstelle ist zulässig.
+- **TF-14:** QA-35 prüft, ob der festgelegte Text bei 1280 × 720 vollständig sichtbar ist, weder abgeschnitten noch verdeckt.
+- **TF-15:** Die Hinterlegung richtet sich nach der tatsächlichen Geschwindigkeit.
+
+### Annahmen und Vorschläge
+
+- „Neue Entwurfsstände“ heißt: eine neue Datei nur für tatsächlich betroffene Spezifikationen.
+- Die technische Test-Schnittstelle ist der Prüfstart beim direkten Aufruf der Simulation (TV-22).
+- QA-35 prüft die Sichtbarkeit in allen vier Zuständen, weil Meldungen den Text verdecken könnten.
+- QA-29 wurde um zwei Abläufe für langsames Rollen ergänzt, damit TF-15 geprüft wird.
+
+### Offene Punkte
+
+1. Freigabe der fünf maßgeblichen Entwürfe und Umgang mit den Dateinamen.
+2. Korrektur in D41 und Eintrag der drei neuen Entscheidungen (siehe Änderungsbedarf).
+3. Forschungsmeilenstein FM-1.
+4. Genauigkeit von Sinus und Kosinus je Browser prüfen, sobald es ein Programm gibt.
+5. Auftrag für `docs/architecture.md`.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine neuen Fragen.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nicht vorgenommen. Vorschläge für `docs/decisions.md`:
+
+- D41, Spalte mit der Frage: `TF-05` statt `TF-13`.
+- Neue Zeilen; die Nummern sind Vorschläge:
+
+```text
+| D42 | TF-13 | Startlage und Eingaben im Browser | Der Browser muss QA keine schrittgenaue Vorgabe von Startlage und Eingaben ermöglichen. Die betroffenen Aspekte von QA-31 und QA-38 werden direkt an der Simulation geprüft. Eine technische Test-Schnittstelle darf die Ausgangsbedingungen herstellen. | `specs/simulation-entwurf-3.md`, 4.8; `specs/ui-entwurf-3.md`, 4.9 |
+| D43 | TF-14 | Kriterium für QA-35 | Maßgeblich ist, dass der festgelegte Text zur Tastenbelegung bei 1280 × 720 Pixeln vollständig sichtbar und weder abgeschnitten noch verdeckt ist. Die Verständlichkeit wird nicht subjektiv bewertet. | `specs/ui-entwurf-3.md`, 4.1 |
+| D44 | TF-15 | Hinterlegung bei angezeigten 0 km/h | Die farbige Hinterlegung richtet sich nach der tatsächlichen Geschwindigkeit, nicht nach dem gerundeten Anzeigewert. Im tatsächlichen Stillstand ist keine Hinterlegung vorgeschrieben. | `specs/ui-entwurf-3.md`, 4.6 |
+```
+
+- D31 bis D41 nennen weiter die Dateinamen der Version 0.1. Bei der Freigabe angleichen.
+
+### Testergebnisse
+
+Keine Produkttests, weil es keine Anwendung gibt. Der Abgleich per Skript (40 QA-Fälle, 26 Anforderungen, D1 bis D41, Querverweise, Tabellen) ergab keine Lücke. Die Sollwerte sind unverändert.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur drei neue Dateien und dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `7fd5c4e`).
+4. Neue Spezifikationen als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Entwürfe, freigegebene Spezifikationen und Entscheidungen unverändert: erfüllt.
+6. Abweichungen dokumentiert: erfüllt (D41).
+7. Keine Produktentscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht zu Sitzungsbeginn angelegt, vollständig und committet: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält die Änderungen, bleibt offen.
