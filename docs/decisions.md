@@ -56,6 +56,9 @@ Der Projektinhaber hat diese Entscheidungen am 02.01.2027 getroffen. Status alle
 | D39 | TF-11 | Zugriff für QA | QA-Agenten erhalten lesenden Zugriff und keine Entscheidungsbefugnis. | `specs/ui.md`, 4.9 |
 | D40 | TF-07 | Nachweis der 2-Meter-Regel | Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die offene Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning. Sie hält die Umsetzung nicht auf. | `specs/simulation.md`, 4.5 |
 | D41 | TF-13 | Gehaltene Tasten beim Start | Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort. Das gilt ebenso bei „Fortsetzen“ und beim Start nach einem Neustart. Nach einem Fokusverlust muss neu gedrückt werden. | `specs/simulation.md`, 4.3 |
+| D42 | TF-13 | Startlage und Eingaben im Browser | Der Browser muss QA keine schrittgenaue Vorgabe von Startlage und Eingaben ermöglichen. Die betroffenen Aspekte von QA-31 und QA-38 werden direkt an der Simulation geprüft. Eine technische Test-Schnittstelle darf die Ausgangsbedingungen herstellen. | `specs/simulation-entwurf-3.md`, 4.8; `specs/ui-entwurf-3.md`, 4.9 |
+| D43 | TF-14 | Kriterium für QA-35 | Maßgeblich ist, dass der festgelegte Text zur Tastenbelegung bei 1280 × 720 Pixeln vollständig sichtbar und weder abgeschnitten noch verdeckt ist. Die Verständlichkeit wird nicht subjektiv bewertet. | `specs/ui-entwurf-3.md`, 4.1 |
+| D44 | TF-15 | Hinterlegung bei angezeigten 0 km/h | Die farbige Hinterlegung richtet sich nach der tatsächlichen Geschwindigkeit, nicht nach dem gerundeten Anzeigewert. Im tatsächlichen Stillstand ist keine Hinterlegung vorgeschrieben. | `specs/ui-entwurf-3.md`, 4.6 |
 
 TF-12 bestätigt die Mindestauflösung aus D11 und braucht keinen eigenen Eintrag.
 
