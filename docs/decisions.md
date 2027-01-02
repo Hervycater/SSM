@@ -1,6 +1,17 @@
-# Entscheidungen für Ausbaustufe 1 (D1 bis D26)
+# Entscheidungen für Ausbaustufe 1
 
-Der Projektinhaber hat diese Entscheidungen getroffen. Status aller Einträge: beschlossen. D1 bis D14 wurden bis zum 30.12.2026 getroffen, D15 bis D26 am 31.12.2026. Die Texte sind Zusammenfassungen des Product Managers. Verbindlich ausformuliert sind die Regeln in `specs/product-stufe-1.1.md`, Version 1.1, in den genannten Abschnitten.
+Diese Datei enthält alle Entscheidungen des Projektinhabers zu Ausbaustufe 1 (D1 bis D44). Status aller Einträge: beschlossen.
+
+| Abschnitt | Entscheidungen | Entscheidungsdatum |
+|---|---|---|
+| 1. Produktentscheidungen | D1 bis D26 | bis 31.12.2026 |
+| 2. 2-Meter-Abbruchgrenze | D27 bis D30 | 01.01.2027 |
+| 3. Technischer Rahmen | ohne eigene Nummer (TF-01) | 02.01.2027 |
+| 4. Technische Spezifikationen | D31 bis D44 | 02.01.2027 |
+
+## 1. Produktentscheidungen (D1 bis D26)
+
+D1 bis D14 wurden bis zum 30.12.2026 getroffen, D15 bis D26 am 31.12.2026. Die Texte sind Zusammenfassungen des Product Managers. Verbindlich ausformuliert sind die Regeln in `specs/product-stufe-1.1.md`, Version 1.1, in den genannten Abschnitten.
 
 | ID | Titel | Entscheidung | Abschnitt |
 |---|---|---|---|
@@ -31,51 +42,21 @@ Der Projektinhaber hat diese Entscheidungen getroffen. Status aller Einträge: b
 | D25 | Lenkung beim Höchsttempo | Gemessen wird die Drehrate, höchstens 45°/s. Beim Höchsttempo beträgt der Lenkfaktor 30 %, also 13,5°/s. | 5.5 |
 | D26 | Lenkfunktion | Mit `r = Tempo / jeweiliges Höchsttempo`: bis 0,4 gilt `f = x · (2 − x)` mit `x = r / 0,4`; darüber `f = 1 − 0,7 · y² · (3 − 2y)` mit `y = (r − 0,4) / 0,6`. Drehrate = 45°/s · f. | 5.5 |
 
-# Technischer Rahmen für Ausbaustufe 1
+## 2. 2-Meter-Abbruchgrenze (D27 bis D30)
 
-- **Status:** beschlossen
-- **Entscheidungsdatum:** 02.01.2027
-- **Entschieden durch:** Projektinhaber
+Der Product Manager hat diese Entscheidungen nur dokumentiert; die Entscheidungstexte stammen wörtlich aus dem Arbeitsauftrag des Projektinhabers vom 01.01.2027.
 
-Der Abschnitt „Technischer Rahmen“ der README ist für Ausbaustufe 1 verbindlich. Festlegungen, die nur spätere Stufen betreffen (Verkehr, neuronales Netz, Lernverfahren, Training, Speicherung), sind davon nicht erfasst.
+Für alle vier Einträge gilt:
 
-# Entscheidungen zu den technischen Spezifikationen der Ausbaustufe 1
-
-Der Projektinhaber hat diese Entscheidungen am 02.01.2027 getroffen. Status aller Einträge: beschlossen. Die Nummern D31 bis D41 sind ein Vorschlag des Product Managers.
-
-| ID | Frage | Titel | Entscheidung | Spezifikation |
-|---|---|---|---|---|
-| D31 | TF-02 | Berührung der Außengrenze | `offRoad` gilt erst bei tatsächlichem Herausragen des Fahrzeugrechtecks. Eine bloße Berührung genügt nicht. | `specs/road.md`, 4.3 |
-| D32 | TF-03 | Maße | Es gelten die Werte aus dem Vorschlag des Product Managers: Fahrzeug 4,50 m × 1,75 m, jede Spur 3,50 m breit. | `specs/car.md`, 4.1; `specs/road.md`, 4.1 |
-| D33 | TF-04 | Rückwärtslenkung | Die Rückwärtslenkung ist relativ zur Fahrtrichtung zu verstehen. Eine Linkseingabe ergibt in Fahrtrichtung gesehen eine Rechtskurve, eine Rechtseingabe eine Linkskurve. | `specs/car.md`, 4.5 |
-| D34 | TF-05 | Gehaltener Richtungswechsel | Bleibt die Gegenrichtung gedrückt, beschleunigt das Fahrzeug nach vollständigem Abbremsen in die neue Richtung. | `specs/car.md`, 4.3 |
-| D35 | TF-06 | Tempo bei Pause und Abbruch | Die Geschwindigkeit bleibt bei Pause und Abbruch erhalten. | `specs/simulation.md`, 4.7 |
-| D36 | TF-08 | Ausgangsbedingungen für QA | QA prüft mit eindeutigen Ausgangsbedingungen. | `specs/simulation.md`, 4.8 und 7 |
-| D37 | TF-09 | Geschwindigkeitsanzeige | Die Geschwindigkeit wird mit Vorzeichen angezeigt. Die Anzeige ist bei positiven Werten gelb und bei negativen Werten blau hinterlegt. Im Stillstand ist keine farbige Hinterlegung vorgeschrieben. | `specs/ui.md`, 4.6 |
-| D38 | TF-10 | Zeitschritt | Die Simulation rechnet mit einem festen Zeitschritt von 1/60 Sekunde. | `specs/product.md`, 6.3 |
-| D39 | TF-11 | Zugriff für QA | QA-Agenten erhalten lesenden Zugriff und keine Entscheidungsbefugnis. | `specs/ui.md`, 4.9 |
-| D40 | TF-07 | Nachweis der 2-Meter-Regel | Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die offene Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning. Sie hält die Umsetzung nicht auf. | `specs/simulation.md`, 4.5 |
-| D41 | TF-13 | Gehaltene Tasten beim Start | Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort. Das gilt ebenso bei „Fortsetzen“ und beim Start nach einem Neustart. Nach einem Fokusverlust muss neu gedrückt werden. | `specs/simulation.md`, 4.3 |
-| D42 | TF-13 | Startlage und Eingaben im Browser | Der Browser muss QA keine schrittgenaue Vorgabe von Startlage und Eingaben ermöglichen. Die betroffenen Aspekte von QA-31 und QA-38 werden direkt an der Simulation geprüft. Eine technische Test-Schnittstelle darf die Ausgangsbedingungen herstellen. | `specs/simulation-entwurf-3.md`, 4.8; `specs/ui-entwurf-3.md`, 4.9 |
-| D43 | TF-14 | Kriterium für QA-35 | Maßgeblich ist, dass der festgelegte Text zur Tastenbelegung bei 1280 × 720 Pixeln vollständig sichtbar und weder abgeschnitten noch verdeckt ist. Die Verständlichkeit wird nicht subjektiv bewertet. | `specs/ui-entwurf-3.md`, 4.1 |
-| D44 | TF-15 | Hinterlegung bei angezeigten 0 km/h | Die farbige Hinterlegung richtet sich nach der tatsächlichen Geschwindigkeit, nicht nach dem gerundeten Anzeigewert. Im tatsächlichen Stillstand ist keine Hinterlegung vorgeschrieben. | `specs/ui-entwurf-3.md`, 4.6 |
-
-TF-12 bestätigt die Mindestauflösung aus D11 und braucht keinen eigenen Eintrag.
-
-# Entscheidungen zur 2-Meter-Abbruchgrenze (D27 bis D30)
-
-Der Projektinhaber hat diese Entscheidungen getroffen. Der Product Manager hat sie nur dokumentiert; die Entscheidungstexte stammen wörtlich aus dem Arbeitsauftrag des Projektinhabers vom 01.01.2027.
-
-## D27 – Geometrische Messregel
-
-- **Entscheidungs-ID:** D27
 - **Status:** beschlossen
 - **Entscheidungsdatum:** 01.01.2027
 - **Entschieden durch:** Projektinhaber
 - **Analyse:** O1-001, `reports/simulation-berichte.md`
-- **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Messregel) und Abschnitt 10
+- **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 10 und der jeweils genannte Abschnitt
 
-**Entscheidungstext**
+### D27 – Geometrische Messregel
+
+**Abschnitt:** 5.7 (Messregel)
 
 Die Entfernung zur Fahrbahn wird anhand der vier Fahrzeugecken gemessen.
 
@@ -83,16 +64,9 @@ Für jede Fahrzeugecke, die außerhalb einer der beiden äußeren Fahrbahngrenze
 
 Maßgeblich ist der größte dieser Abstände über alle vier Fahrzeugecken und beide Fahrbahnseiten.
 
-## D28 – Erkennung innerhalb eines Zeitschritts
+### D28 – Erkennung innerhalb eines Zeitschritts
 
-- **Entscheidungs-ID:** D28
-- **Status:** beschlossen
-- **Entscheidungsdatum:** 01.01.2027
-- **Entschieden durch:** Projektinhaber
-- **Analyse:** O1-001, `reports/simulation-berichte.md`
-- **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Abbruchbedingung) und Abschnitt 10
-
-**Entscheidungstext**
+**Abschnitt:** 5.7 (Abbruchbedingung)
 
 Die Simulation muss den ersten Zeitpunkt erkennen, an dem die Abbruchbedingung innerhalb eines Zeitschritts erreicht wird.
 
@@ -100,31 +74,17 @@ Die Simulation wird an diesem Zeitpunkt angehalten. Das Fahrzeug verbleibt an se
 
 Eine nachträgliche Positionskorrektur ist nicht zulässig.
 
-## D29 – Geometrischer Fahrzeugmittelpunkt
+### D29 – Geometrischer Fahrzeugmittelpunkt
 
-- **Entscheidungs-ID:** D29
-- **Status:** beschlossen
-- **Entscheidungsdatum:** 01.01.2027
-- **Entschieden durch:** Projektinhaber
-- **Analyse:** O1-001, `reports/simulation-berichte.md`
-- **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.5 (Referenzpunkt) und Abschnitt 10
-
-**Entscheidungstext**
+**Abschnitt:** 5.5 (Referenzpunkt)
 
 Der geometrische Mittelpunkt des Fahrzeugrechtecks ist der translatorische Referenzpunkt des Fahrzeugs.
 
 Die Position und die Rotation des Fahrzeugs beziehen sich auf diesen Mittelpunkt.
 
-## D30 – Abbruch bei exakt 2,00 Metern
+### D30 – Abbruch bei exakt 2,00 Metern
 
-- **Entscheidungs-ID:** D30
-- **Status:** beschlossen
-- **Entscheidungsdatum:** 01.01.2027
-- **Entschieden durch:** Projektinhaber
-- **Analyse:** O1-001, `reports/simulation-berichte.md`
-- **Produktspezifikation:** `specs/product-stufe-1.1.md`, Version 1.1, Abschnitt 5.7 (Abbruchbedingung) und Abschnitt 10
-
-**Entscheidungstext**
+**Abschnitt:** 5.7 (Abbruchbedingung)
 
 Die Simulation wird abgebrochen, sobald der maximale geometrische Abstand den Wert von 2,00 Metern erreicht oder überschreitet.
 
@@ -133,3 +93,39 @@ Die Abbruchbedingung lautet:
 `d_max(t) >= 2.00 m`
 
 Der Abbruch erfolgt somit bereits bei exakt 2,00 Metern.
+
+## 3. Technischer Rahmen für Ausbaustufe 1
+
+- **Frage:** TF-01
+- **Status:** beschlossen
+- **Entscheidungsdatum:** 02.01.2027
+- **Entschieden durch:** Projektinhaber
+
+Der Abschnitt „Technischer Rahmen“ der README ist für Ausbaustufe 1 verbindlich. Festlegungen, die nur spätere Stufen betreffen (Verkehr, neuronales Netz, Lernverfahren, Training, Speicherung), sind davon nicht erfasst.
+
+## 4. Technische Spezifikationen (D31 bis D44)
+
+Der Projektinhaber hat diese Entscheidungen am 02.01.2027 getroffen. Jede Frage (TF) gehört zu genau einer Entscheidung.
+
+Die letzte Spalte nennt die technische Spezifikation und den Abschnitt ohne Dateinamen. Es gilt jeweils die freigegebene Fassung, vor der Freigabe der neueste Entwurf. „Übergreifende Grundlagen“ bezeichnet die technische Spezifikation `product`, nicht die Produktspezifikation `product-stufe-1.1.md`.
+
+| ID | Frage | Titel | Entscheidung | Spezifikation |
+|---|---|---|---|---|
+| D31 | TF-02 | Berührung der Außengrenze | `offRoad` gilt erst bei tatsächlichem Herausragen des Fahrzeugrechtecks. Eine bloße Berührung genügt nicht. | Straße, 4.3 |
+| D32 | TF-03 | Maße | Es gelten die Werte aus dem Vorschlag des Product Managers: Fahrzeug 4,50 m × 1,75 m, jede Spur 3,50 m breit. | Fahrzeug, 4.1; Straße, 4.1 |
+| D33 | TF-04 | Rückwärtslenkung | Die Rückwärtslenkung ist relativ zur Fahrtrichtung zu verstehen. Eine Linkseingabe ergibt in Fahrtrichtung gesehen eine Rechtskurve, eine Rechtseingabe eine Linkskurve. | Fahrzeug, 4.5 |
+| D34 | TF-05 | Gehaltener Richtungswechsel | Bleibt die Gegenrichtung gedrückt, beschleunigt das Fahrzeug nach vollständigem Abbremsen in die neue Richtung. | Fahrzeug, 4.3 |
+| D35 | TF-06 | Tempo bei Pause und Abbruch | Die Geschwindigkeit bleibt bei Pause und Abbruch erhalten. | Simulation, 4.7 |
+| D36 | TF-08 | Ausgangsbedingungen für QA | QA prüft mit eindeutigen Ausgangsbedingungen. | Simulation, 4.8; Übergreifende Grundlagen, 9 |
+| D37 | TF-09 | Geschwindigkeitsanzeige | Die Geschwindigkeit wird mit Vorzeichen angezeigt. Die Anzeige ist bei positiven Werten gelb und bei negativen Werten blau hinterlegt. Im Stillstand ist keine farbige Hinterlegung vorgeschrieben. | Oberfläche, 4.6 |
+| D38 | TF-10 | Zeitschritt | Die Simulation rechnet mit einem festen Zeitschritt von 1/60 Sekunde. | Übergreifende Grundlagen, 6.3 |
+| D39 | TF-11 | Zugriff für QA | QA-Agenten erhalten lesenden Zugriff und keine Entscheidungsbefugnis. | Oberfläche, 4.9 |
+| D40 | TF-07 | Numerischer Nachweis der 2-Meter-Regel | Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die offene Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning. Sie hält die Umsetzung nicht auf. | Simulation, 4.5 |
+| D41 | TF-13 | Gehaltene Tasten beim Start und Fortsetzen | Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort. Das gilt ebenso bei „Fortsetzen“ und beim Start nach einem Neustart. Nach einem Fokusverlust muss neu gedrückt werden. | Simulation, 4.3 |
+| D42 | TF-14 | Prüfstart und schrittgenaue Eingaben nur an der Simulation, nicht im Browser | Der Browser muss QA keine schrittgenaue Vorgabe von Startlage und Eingaben ermöglichen. Die betroffenen Aspekte von QA-31 und QA-38 werden direkt an der Simulation geprüft. Eine technische Test-Schnittstelle darf die Ausgangsbedingungen herstellen. | Simulation, 4.8; Oberfläche, 4.9 |
+| D43 | TF-15 | Objektives Sichtbarkeitskriterium für QA-35 | Maßgeblich ist, dass der festgelegte Text zur Tastenbelegung bei 1280 × 720 Pixeln vollständig sichtbar und weder abgeschnitten noch verdeckt ist. Die Verständlichkeit wird nicht subjektiv bewertet. | Oberfläche, 4.1 |
+| D44 | TF-16 | Farbige Hinterlegung bei gerundet 0 km/h | Die farbige Hinterlegung richtet sich nach der tatsächlichen Geschwindigkeit, nicht nach dem gerundeten Anzeigewert. Im tatsächlichen Stillstand ist keine Hinterlegung vorgeschrieben. | Oberfläche, 4.6 |
+
+TF-12 bestätigt die Mindestauflösung aus D11 und braucht keinen eigenen Eintrag.
+
+Die Kennungen TF-13 bis TF-16 gelten in dieser Zuordnung. Ältere Entwürfe und Berichte nennen D41 noch TF-05, D42 TF-13, D43 TF-14 und D44 TF-15.
