@@ -2641,3 +2641,184 @@ Keine Produkttests. Ein Textvergleich der Versionen 0.3 und 0.4 ohne TF-Nummern 
 9. Bericht vollständig und committet: erfüllt. Er wurde nach dem Anlegen der Dateien geschrieben, nicht zu Sitzungsbeginn.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält die Änderungen, bleibt offen.
+
+## 2027-01-02_13-50_product-manager_letzte-korrekturen-spezifikationen
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Pull Request #9.
+
+> # Arbeitsauftrag: Letzte Korrekturen an den technischen Spezifikationsentwürfen
+>
+> **Adressat:** Product Manager  
+> **Projekt:** DriveSim / SSM  
+> **Branch:** `agent/product-manager`  
+> **Ausgangsbasis:** Die fünf aktuellen Spezifikationsentwürfe auf der Branch des Product-Managers sowie `docs/decisions.md` auf `main`.
+>
+> ## 1. Ziel und Ausgangslage
+>
+> Die fünf technischen Spezifikationsentwürfe wurden geprüft. Sie sind weitgehend vollständig und inhaltlich abgestimmt, weisen jedoch noch einige letzte Mängel auf.
+>
+> Der Auftrag dient ausschließlich der Behebung dieser Mängel und der anschließenden Vorbereitung der fünf Spezifikationen zur Freigabe.
+>
+> Die folgenden Dateien sind die maßgeblichen Arbeitsdateien:
+>
+> - `specs/product-entwurf-4.md`
+> - `specs/simulation-entwurf-4.md`
+> - `specs/ui-entwurf-4.md`
+> - `specs/road-entwurf-2.md`
+> - `specs/car-entwurf-2.md`
+>
+> Die fünf bisherigen Entwürfe sind unverändert zu erhalten, sofern keine ausdrückliche Änderung beauftragt wird.
+>
+> ## 2. Verbindliche Grundlage
+>
+> Vor Beginn der Arbeiten ist der aktuelle Stand von `main` zu integrieren.
+>
+> Insbesondere ist `docs/decisions.md` auf `main` mit den Entscheidungen D1 bis D44 maßgeblich.
+>
+> Die Zuordnung der technischen Fragen lautet:
+>
+> | Technische Frage | Entscheidung |
+> |---|---|
+> | TF-05 | D34 |
+> | TF-07 | D40 |
+> | TF-13 | D41 |
+> | TF-14 | D42 |
+> | TF-15 | D43 |
+> | TF-16 | D44 |
+>
+> Diese Zuordnung darf nicht verändert oder für andere Sachverhalte wiederverwendet werden.
+>
+> Alle bereits vom Projektinhaber getroffenen Produktentscheidungen bleiben unverändert. Der Product Manager darf keine neuen Produktentscheidungen treffen.
+>
+> ## 3. Aufgabe 1: UI-Mindestauflösung korrigieren
+>
+> Die verbindliche Mindestauflösung beträgt **1280 × 720 Pixel** (TF-12).
+>
+> Kleinere Fenstergrößen müssen nicht unterstützt werden.
+>
+> Daher sind folgende Stellen in `ui-entwurf-4.md` zu korrigieren:
+>
+> - Abschnitt 4.3
+> - Abschnitt 7
+> - sämtliche weiteren Stellen, an denen eine vollständige Nutzbarkeit bei 1280 × 560 Pixeln gefordert wird.
+>
+> Die zusätzliche Anforderung für 1280 × 560 Pixel ist ersatzlos zu entfernen.
+>
+> Auch die QA-Fälle sind entsprechend anzupassen:
+>
+> - **QA-26:** Den zusätzlichen Test bei 1280 × 560 Pixeln entfernen.
+> - **QA-27:** Die Größenänderung auf 1280 × 560 Pixeln entfernen beziehungsweise durch eine Prüfung ersetzen, die innerhalb der verbindlichen Mindestauflösung bleibt.
+>
+> Die übrigen Prüfinhalte dieser QA-Fälle sind zu erhalten, soweit sie weiterhin sinnvoll sind.
+>
+> Die Anforderungen an die vollständige Sichtbarkeit der Tastenbelegung bei 1280 × 720 Pixeln (TF-15) bleiben unverändert bestehen.
+>
+> ## 4. Aufgabe 2: Veralteten Hinweis in der Produktspezifikation korrigieren
+>
+> In `product-entwurf-4.md` enthält Abschnitt 3 noch einen Hinweis, wonach der Projektinhaber die Zuordnung von TF-13 bis TF-16 in `docs/decisions.md` übertragen müsse.
+>
+> Diese Übertragung ist bereits erfolgt.
+>
+> Der veraltete Hinweis ist daher zu entfernen oder durch eine sachlich korrekte Formulierung zu ersetzen.
+>
+> Die darunterstehende Zuordnungstabelle ist auf Konsistenz mit `docs/decisions.md` zu prüfen.
+>
+> Es dürfen keine bereits festgelegten Zuordnungen verändert werden.
+>
+> ## 5. Aufgabe 3: Numerische Toleranz der 2-Meter-Abbruchregel präzisieren
+>
+> Der Projektinhaber hat folgende Entscheidung getroffen:
+>
+> **Die mögliche vorzeitige Abbruchauslösung innerhalb der vom Simulations-Agenten hergeleiteten numerischen Fehlertoleranz wird akzeptiert.**
+>
+> Diese Akzeptanz gilt unter folgenden Bedingungen:
+>
+> 1. Die maximale vorzeitige Abweichung muss mathematisch beziehungsweise numerisch nachvollziehbar hergeleitet sein.
+> 2. Es muss dokumentiert werden, auf welche Voraussetzungen und Grenzen sich der Nachweis stützt.
+> 3. Es muss nachvollziehbar sein, dass die tatsächliche Abweichung die hergeleitete Grenze nicht überschreitet.
+> 4. Die QA muss geeignete Prüfungen enthalten, mit denen die Einhaltung der Grenze überprüft wird.
+> 5. Die vorzeitige Auslösung muss ausdrücklich von der weiterhin offenen Forschungsfrage der exakten Grenzberührung unterschieden werden.
+>
+> Die vom Simulations-Agenten angegebene Größenordnung von bis zu \(5 \cdot 10^{-13}\,\mathrm{m}\) unterhalb der tatsächlichen 2-Meter-Grenze ist dabei als zu prüfende und zu dokumentierende technische Aussage zu behandeln. Sie darf nicht ungeprüft als bewiesene obere Schranke übernommen werden.
+>
+> **Wichtige Abgrenzung:**
+>
+> - D30 bleibt unverändert: Abbruch bei \(d_{\max}(t) \geq 2{,}00\,\mathrm{m}\).
+> - Die numerische Toleranz ist eine akzeptierte technische Einschränkung der Umsetzung und keine Änderung der Produktregel.
+> - Die exakte Grenzberührung bleibt als Forschungsproblem gemäß D40 beziehungsweise FM-1 dokumentiert.
+> - Die Akzeptanz der vorzeitigen Auslösung bedeutet nicht, dass beliebige numerische Abweichungen zulässig sind.
+>
+> Der Simulationsentwurf muss diese Abgrenzung eindeutig enthalten.
+>
+> Die bestehende Forschungsdokumentation ist entsprechend zu ergänzen, falls dies zur vollständigen Nachvollziehbarkeit erforderlich ist.
+>
+> ## 6. Aufgabe 4: Vollständige Konsistenzprüfung
+>
+> Nach den Korrekturen sind alle fünf Spezifikationen erneut gemeinsam zu prüfen.
+>
+> Insbesondere:
+>
+> - Stimmen alle Verweise auf D1 bis D44 mit `docs/decisions.md` überein?
+> - Sind TF-13 bis TF-16 überall richtig zugeordnet?
+> - Sind die Anforderungen an 1280 × 720 Pixel durchgängig konsistent?
+> - Sind die QA-Fälle weiterhin vollständig und widerspruchsfrei?
+> - Sind alle 40 QA-Fälle mit nachvollziehbaren Ausgangsbedingungen dokumentiert?
+> - Stimmen Produkt-, Simulations-, UI-, Straßen- und Fahrzeugspezifikation untereinander überein?
+> - Sind technische Vorschläge klar von verbindlichen Projektentscheidungen unterscheidbar?
+> - Gibt es veraltete Verweise auf frühere Entwurfsfassungen, die zu Missverständnissen führen könnten?
+>
+> Die bereits abgestimmten Inhalte dürfen nicht unnötig umformuliert oder verändert werden.
+>
+> ## 7. Erlaubte Änderungen
+>
+> Der Product Manager darf:
+>
+> - die fünf genannten Spezifikationsentwürfe korrigieren;
+> - erforderliche QA-Fälle anpassen;
+> - die Dokumentation zur numerischen Toleranz ergänzen;
+> - notwendige Verweise und Querverbindungen korrigieren;
+> - einen Arbeitsbericht erstellen.
+>
+> Nicht erlaubt sind:
+>
+> - Änderungen an freigegebenen Produktspezifikationen;
+> - Änderungen an bereits getroffenen Produktentscheidungen;
+> - eigenständige neue Produktentscheidungen;
+> - Löschung oder Überschreibung älterer Entwürfe;
+> - Änderungen an `README.md`;
+> - Änderungen außerhalb des beauftragten Umfangs ohne vorherige Zustimmung.
+>
+> `docs/decisions.md` auf `main` ist die verbindliche Entscheidungsgrundlage. Neue Einträge oder Änderungen an dieser Datei sind nicht Bestandteil dieses Auftrags.
+>
+> ## 8. Erwartete Ergebnisse
+>
+> Der Product Manager liefert:
+>
+> 1. Die korrigierte Fassung von `product-entwurf-4.md`.
+> 2. Die korrigierte Fassung von `simulation-entwurf-4.md`.
+> 3. Die korrigierte Fassung von `ui-entwurf-4.md`.
+> 4. Eine Bestätigung, dass `road-entwurf-2.md` unverändert weiterhin konsistent ist, oder eine genaue Beschreibung notwendiger Korrekturen.
+> 5. Eine Bestätigung, dass `car-entwurf-2.md` unverändert weiterhin konsistent ist, oder eine genaue Beschreibung notwendiger Korrekturen.
+> 6. Eine aktualisierte QA-Matrix mit weiterhin vollständig nachvollziehbaren Ausgangsbedingungen für alle 40 QA-Fälle.
+> 7. Einen Arbeitsbericht mit einer Übersicht aller vorgenommenen Änderungen und den jeweils betroffenen Abschnitten.
+> 8. Eine ausdrückliche Erklärung, ob noch offene Punkte oder technische Einschränkungen bestehen.
+>
+> ## 9. Definition of Done
+>
+> Der Auftrag gilt erst als abgeschlossen, wenn:
+>
+> - alle festgestellten Mängel behoben sind;
+> - die fünf Spezifikationen unter den vereinbarten Dateinamen vorliegen;
+> - die QA-Matrix vollständig und widerspruchsfrei ist;
+> - die numerische Toleranz nachvollziehbar dokumentiert und korrekt eingeordnet ist;
+> - alle Verweise auf Entscheidungen und technische Fragen konsistent sind;
+> - keine unbeauftragten Änderungen vorgenommen wurden;
+> - der Arbeitsbericht vorliegt.
+>
+> Die Branch muss auf dem aktuellen Stand von `main` basieren. Anschließend ist der vollständige Diff gegenüber `main` erneut zu prüfen.
+>
+> **Der Product Manager meldet die Arbeit nach Abschluss zur erneuten Prüfung und Freigabe durch den Projektinhaber. Eine eigenständige Freigabe durch den Product Manager ist ausgeschlossen.**
+
+**Abbruchgrund und nächster Schritt:** In Arbeit. Nächster Schritt: Korrekturen in den drei Dateien `-entwurf-4.md`.
