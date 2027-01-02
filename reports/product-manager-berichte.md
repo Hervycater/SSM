@@ -1890,3 +1890,23 @@ Keine Tests implementiert oder ausgeführt. Die neuen Ausgangslagen für QA-20 u
 9. Bericht vollständig und committet: erfüllt. Er wurde nach der Überarbeitung angelegt, nicht zu Sitzungsbeginn.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält die Überarbeitung.
+
+## 2027-01-02_12-41_product-manager_restfragen-tf-05-tf-07
+
+**Status:** laufend  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Rückfragen 1 und 2 des vorigen Eintrags, Pull Request #9. Der Projektinhaber hat auf die Frage „Genügt dir dieser Nachweis der 2-Meter-Regel?“ gewählt:
+
+> Ja, der Nachweis genügt
+
+### Erledigt
+
+- TF-07 in `specs/simulation.md` und `specs/product.md` als beantwortet eingetragen, Eintragstext für `docs/decisions.md` um D40 (vorgeschlagene Nummer) ergänzt.
+
+### Besprochen und entschieden
+
+- **Entscheidung TF-07:** Der Nachweis für die berechnete Bewegungsbahn genügt. Forschungsmeilenstein und Learning entfallen.
+
+### Offene Punkte
+
+- TF-05: Wirkung einer beim Klick auf „Start“ schon gehaltenen Taste.

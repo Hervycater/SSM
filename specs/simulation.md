@@ -100,7 +100,7 @@ Die Halteposition ist die Bahn bei `τ*`. Sie wird nicht verschoben und nicht au
 
 `ρ` und die Zahl der Halbierungen steuern nur, wie genau gesucht wird. Ein Abbruch erfolgt nie, solange der berechnete Wert unter `G` liegt.
 
-#### Nachweis
+#### Nachweis **[E: TF-07]**
 
 **Rechenfehler.** Der berechnete Wert `U` weicht vom mathematisch exakten Wert höchstens um `ρ/2 = 5 · 10⁻¹³ m` ab:
 
@@ -329,5 +329,5 @@ Für QA-12 bis QA-14 wird `car.yawRate` nach einem Schritt mit der Formel bei de
 
 - **[TF-05], teilweise offen:** Beantwortet ist der gehaltene Richtungswechsel (`car.md`, 4.3). Offen bleibt: Wirkt eine Taste, die beim Klick auf „Start“, „Fortsetzen“ oder „Neustart“ schon gedrückt ist, sofort (TV-17), oder muss sie neu gedrückt werden?
 - **[TF-06], beantwortet:** Das Tempo bleibt bei Pause und Abbruch erhalten.
-- **[TF-07], zu bestätigen:** Der Projektinhaber verlangt einen vollständigen Nachweis der 2-Meter-Regel, andernfalls einen Forschungsmeilenstein. Genügt der Nachweis in 4.5, der für die berechnete Bahn vollständig ist?
+- **[TF-07], beantwortet:** Der Nachweis in 4.5 genügt dem Projektinhaber. Ein Forschungsmeilenstein entfällt.
 - **[TF-08], beantwortet:** QA erhält eindeutige Ausgangsbedingungen über den Prüfstart und die Tabellen in Abschnitt 7.

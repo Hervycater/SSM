@@ -29,7 +29,7 @@ Dieses Dokument legt die Regeln fest, die für alle technischen Spezifikationen 
 | `specs/product.md` | Einheiten, Koordinaten, Zeit, Zufall, Kennungen, Toleranzen | TV-01 bis TV-08 | TF-01 |
 | `specs/road.md` | Fahrbahn, Außengrenzen, `offRoad`, `d_max` | TV-09 bis TV-11 | TF-02 |
 | `specs/car.md` | Abmessungen, Ecken, Fahrphysik, Lenkung, Bewegungsbahn | TV-12 bis TV-15 | TF-03, TF-04 |
-| `specs/simulation.md` | Zustände, Befehle, Schrittablauf, Abbruch, Zustandsfelder | TV-16 bis TV-22 | TF-05 bis TF-08 (offen: TF-05, TF-07) |
+| `specs/simulation.md` | Zustände, Befehle, Schrittablauf, Abbruch, Zustandsfelder | TV-16 bis TV-22 | TF-05 bis TF-08 (offen: Rest von TF-05) |
 | `specs/ui.md` | Eingaben, Darstellung, Meldungen, Anzeigen | TV-23 bis TV-30 | TF-09 bis TF-12 |
 
 ## 4. Zuordnung der Produktanforderungen
