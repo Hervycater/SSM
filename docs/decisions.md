@@ -55,7 +55,7 @@ Der Projektinhaber hat diese Entscheidungen am 02.01.2027 getroffen. Status alle
 | D38 | TF-10 | Zeitschritt | Die Simulation rechnet mit einem festen Zeitschritt von 1/60 Sekunde. | `specs/product.md`, 6.3 |
 | D39 | TF-11 | Zugriff für QA | QA-Agenten erhalten lesenden Zugriff und keine Entscheidungsbefugnis. | `specs/ui.md`, 4.9 |
 | D40 | TF-07 | Nachweis der 2-Meter-Regel | Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die offene Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning. Sie hält die Umsetzung nicht auf. | `specs/simulation.md`, 4.5 |
-| D41 | TF-05 | Gehaltene Tasten beim Start | Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort. Das gilt ebenso bei „Fortsetzen“ und beim Start nach einem Neustart. Nach einem Fokusverlust muss neu gedrückt werden. | `specs/simulation.md`, 4.3 |
+| D41 | TF-13 | Gehaltene Tasten beim Start | Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort. Das gilt ebenso bei „Fortsetzen“ und beim Start nach einem Neustart. Nach einem Fokusverlust muss neu gedrückt werden. | `specs/simulation.md`, 4.3 |
 
 TF-12 bestätigt die Mindestauflösung aus D11 und braucht keinen eigenen Eintrag.
 
