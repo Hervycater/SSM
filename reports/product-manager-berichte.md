@@ -2923,3 +2923,300 @@ Keine Produkttests, weil es keine Anwendung gibt. Geprüft wurden die Dokumente 
 9. Bericht zu Sitzungsbeginn angelegt, vollständig und committet: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält die Änderungen, bleibt offen, keine eigene Freigabe.
+
+## 2027-01-02_14-00_product-manager_pruefung-24-halbierungen
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: `simulation-entwurf-4.md`, 4.5; Pull Request #9.
+
+> Arbeitsauftrag: Mathematische Prüfung der letzten 24 Halbierungen bei der 2-Meter-Abbruchregel
+> Adressat: Product Manager
+> Projekt: DriveSim / SSM
+> Branch: `agent/product-manager`
+> Betroffene Datei: `specs/simulation-entwurf-4.md`
+> Betroffener Abschnitt: Abschnitt 4.5, insbesondere die Such- und Prüfstrategie zur Bestimmung des ersten Grenzübertritts.
+>
+> 1. Ausgangslage
+> Die aktuelle Simulationsspezifikation beschreibt ein zweistufiges Verfahren:
+>
+> 1. Die Simulation sucht durch adaptive Unterteilung den ersten Rasterpunkt, an dem der berechnete Abstand mindestens 2,00 m beträgt.
+> 2. Anschließend wird der Abbruchzeitpunkt durch 24 weitere Halbierungen zwischen einem Punkt unterhalb und einem Punkt oberhalb der Grenze eingegrenzt.
+>
+> Die mathematische Absicherung des ersten Schritts ist ausführlich dokumentiert.
+> Bei der Prüfung ist jedoch eine offene Frage aufgefallen:
+> Die letzten 24 Halbierungen setzen voraus, dass das Verfahren zuverlässig den ersten kontinuierlichen Grenzübertritt innerhalb des gefundenen Intervalls bestimmt.
+> Eine mögliche Mehrfachüberschreitung innerhalb dieses Intervalls wurde bislang nicht ausdrücklich ausgeschlossen.
+>
+> 2. Prüfauftrag
+> Untersuche ausschließlich diese offene mathematische Frage.
+>
+> Aufgabe A: Monotonie prüfen
+> Untersuche, ob für die in DriveSim zulässigen Fahrzeugbewegungen innerhalb des kleinsten Suchintervalls garantiert werden kann, dass der relevante Abstand monoton über die 2-Meter-Grenze steigt.
+> Berücksichtige insbesondere:
+>
+> * Beschleunigung und Bremsen;
+> * Stillstand und Richtungswechsel;
+> * Vorwärts- und Rückwärtsfahrt;
+> * Lenken während der Fahrt;
+> * wechselnde maßgebliche Fahrzeug-Ecken;
+> * beide Außengrenzen der Fahrbahn.
+>
+> Eine bloße Annahme der Monotonie genügt nicht.
+>
+> Aufgabe B: Gegenbeispiele untersuchen
+> Falls eine Monotoniegarantie nicht möglich ist, untersuche, ob innerhalb des kleinsten Suchintervalls mehrere Grenzübertritte auftreten können.
+> Unterscheide dabei zwischen:
+>
+> * theoretisch denkbaren Verläufen;
+> * Verläufen, die mit den tatsächlichen Bewegungsregeln von DriveSim vereinbar sind;
+> * tatsächlich möglichen Mehrfachüberschreitungen innerhalb des Suchintervalls.
+>
+> Aufgabe C: Alternative Verfahren prüfen
+> Falls die aktuelle Halbierung nicht hinreichend abgesichert werden kann, entwickle einen Vorschlag für eine mathematisch belastbare Alternative.
+> Die Alternative muss insbesondere gewährleisten:
+>
+> * Bestimmung des ersten kontinuierlichen Grenzübertritts;
+> * Einhaltung der akzeptierten numerischen Fehlertoleranz;
+> * keine nachträgliche Korrektur der Fahrzeugposition;
+> * Vereinbarkeit mit D28 und D30;
+> * Berücksichtigung der bereits dokumentierten Grenzen und Voraussetzungen des numerischen Nachweises.
+>
+> Aufgabe D: Auswirkungen bewerten
+> Bewerte, ob eine notwendige Änderung Auswirkungen auf folgende Punkte hat:
+>
+> * den bisherigen numerischen Nachweis;
+> * die akzeptierte vorzeitige Abbruchauslösung;
+> * die Genauigkeit der Halteposition;
+> * die Laufzeit der Simulation;
+> * die QA-Fälle, insbesondere QA-39.
+>
+> Unterscheide klar zwischen notwendigen Änderungen und bloßen Optimierungsvorschlägen.
+>
+> 3. Grenzen des Auftrags
+>
+> * Keine Änderungen an freigegebenen Produktspezifikationen.
+> * Keine Änderungen an `docs/decisions.md`.
+> * Keine Änderungen an den vier anderen technischen Spezifikationen.
+> * Keine eigenständigen Produktentscheidungen.
+> * Keine Änderung der akzeptierten numerischen Toleranz ohne gesonderte Zustimmung des Projektinhabers.
+>
+> Die bisherige Dokumentation darf nicht stillschweigend durch eine neue, unbelegte Behauptung ersetzt werden.
+>
+> 4. Erwartetes Ergebnis
+> Erstelle einen Prüfbericht mit:
+>
+> 1. einer eindeutigen Aussage, ob die Monotonie mathematisch garantiert werden kann;
+> 2. einer nachvollziehbaren Herleitung;
+> 3. gegebenenfalls einem konkreten Gegenbeispiel;
+> 4. einer Bewertung der aktuellen 24 Halbierungen;
+> 5. gegebenenfalls einem mathematisch abgesicherten Alternativvorschlag;
+> 6. einer Bewertung der Auswirkungen auf die bisherige Spezifikation und QA.
+>
+> Falls ein vollständiger Nachweis nicht möglich ist, dokumentiere ausdrücklich, welche Aussage bewiesen werden konnte, wo die Grenzen liegen und welche Frage offenbleibt.
+> Auch ein nicht vollständig lösbares Ergebnis ist ein wertvoller Forschungsbefund und darf nicht als gescheiterte Arbeit behandelt werden.
+>
+> 5. Definition of Done
+> Der Auftrag gilt als abgeschlossen, wenn der Prüfbericht vorliegt und die mathematische Frage nachvollziehbar beantwortet ist.
+> Falls Änderungen an `simulation-entwurf-4.md` vorgeschlagen werden, sind sie zunächst als klar gekennzeichneter Änderungsvorschlag vorzulegen. Die bestehende Fassung bleibt bis zur Freigabe durch den Projektinhaber unverändert.
+> Der Product Manager meldet das Ergebnis anschließend zur gemeinsamen Prüfung.
+
+**Abbruchgrund und nächster Schritt:** Entfällt. Nächster Schritt ist die gemeinsame Prüfung mit dem Projektinhaber.
+
+### Erledigt
+
+- Frage geprüft, Ergebnis im Prüfbericht unten.
+- `simulation-entwurf-4.md` und alle anderen Spezifikationen nicht verändert.
+
+### Prüfbericht: die letzten 24 Halbierungen
+
+Bezeichnungen wie in `simulation-entwurf-4.md`, 4.5: `G = 7,25 m`, `M = 32 m/s²`, `δ = Δt/2²⁰ ≈ 1,59 · 10⁻⁸ s`, `E = ρ/2 = 5 · 10⁻¹³ m` als Schranke für den Rechenfehler. `u_i` sind die acht exakten Funktionen, `u` ist ihr größter Wert, `U` der berechnete Wert. `[a, b]` ist der gefundene kleinste Bereich mit `U(a) < G` und `U(b) ≥ G`.
+
+#### 1. Ergebnis
+
+1. **Die Monotonie ist nicht garantiert.** Es gibt Gegenbeispiele, die alle Bewegungsregeln von DriveSim einhalten.
+2. **Mehrere Grenzübertritte innerhalb eines kleinsten Bereichs sind möglich.** Die 24 Halbierungen können dann einen späteren statt des ersten Übertritts liefern.
+3. **Der Abbruch bleibt trotzdem innerhalb der hergeleiteten räumlichen Grenzen.** Ein übergangener früherer Übertritt ist höchstens `5,01 · 10⁻¹³ m` hoch. Das wird unten ohne Monotonie bewiesen.
+4. **Das Verfahren muss nicht geändert werden, die Spezifikation muss ergänzt werden.** Sie darf nicht den Eindruck erwecken, dass die Halbierungen immer den ersten exakten Übertritt liefern.
+
+#### 2. Aufgabe A: Monotonie
+
+**Bedingte Garantie (bewiesen).** Steigt eine Ecke irgendwo im kleinsten Bereich mit mindestens `M · δ ≈ 5,1 · 10⁻⁷ m/s` nach außen, steigt sie im ganzen Bereich streng.
+
+*Beweis.* `u_i'` ist stetig (E1) und ändert sich wegen `|u_i''| ≤ M` (E2) innerhalb der Länge `δ` um weniger als `M · δ`, außer `|u_i''|` wäre durchgehend gleich `M`. Das ist ausgeschlossen, weil die Schranken in E2 mit 30,5 und 31,5 unter 32 liegen. ∎
+
+Gilt das für alle Ecken, die im Bereich die Grenze erreichen, gibt es genau einen Übertritt: Jede dieser Ecken bleibt nach ihrem Übertritt draußen. Mehrfache Übertritte sind also nur bei fast streifender Annäherung möglich.
+
+**Ohne Lenkung (bewiesen).** Dann ist `θ` fest und `u_i' = ± v · sin θ`. Das Vorzeichen wechselt nur beim Wechsel der Fahrtrichtung. In jedem Abschnitt zwischen solchen Wechseln ist jede Ecke monoton.
+
+**Allgemein ist keine Garantie möglich:**
+
+| Bewegung | Befund |
+|---|---|
+| Beschleunigen, Bremsen | ohne Lenkung monoton; mit Lenkung kann sich die seitliche Richtung einer Ecke umkehren |
+| Stillstand, Richtungswechsel | `u_i'` ist im Stillstand null. Mit Lenkung kann unmittelbar davor ein weiterer Umkehrpunkt liegen, siehe Beispiel 1 |
+| Vorwärts, rückwärts | gleiche Aussage; die Schranke `M` deckt beide ab |
+| Lenken während der Fahrt | notwendige Voraussetzung für Umkehrpunkte außerhalb des Stillstands |
+| Wechsel der maßgeblichen Ecke | eine Ecke kann zurückgehen, während eine andere nach außen läuft, siehe Beispiel 2 |
+| Beide Außengrenzen | spiegelbildlich gleich. Beide zugleich sind nicht möglich, weil das Fahrzeug kürzer ist als der Abstand der Abbruchgrenzen |
+
+#### 3. Aufgabe B: Gegenbeispiele
+
+| Stufe | Ergebnis |
+|---|---|
+| theoretisch denkbar | ja. Jede Funktion, deren zweite Ableitung betragsmäßig höchstens `M` ist, darf mehrfach kreuzen. Zwischen zwei Übertritten mit Werten unter `G` an den Enden ist die Überschreitung höchstens `M · δ²/8 ≈ 1,0 · 10⁻¹⁵ m` |
+| mit den Bewegungsregeln vereinbar | ja, Beispiele 1 und 2 |
+| tatsächlich möglich | in der exakten Bahn ja, sogar mit Startwerten, die als Zahlen doppelter Genauigkeit speicherbar sind (Beispiel 1). Ob eine normale Fahrt ab dem Ausgangszustand in so eine Lage führt, ist nicht gezeigt |
+
+**Beispiel 1: eine Ecke, speicherbare Startwerte**
+
+Prüfstart `x = 0`, `y = 5,6375124344646625`, `θ = 0,3605346511299`, `v = 0,0009000351122819189`, Eingabe rückwärts und rechts. Das Fahrzeug bremst, steht nach rund `1,0 · 10⁻⁴ s` und fährt dann rückwärts. Maßgeblich ist immer die vordere linke Ecke. Im kleinsten Bereich Nummer 6291, also ab `a = 6291 · δ`:
+
+| Zeitpunkt, Anteil von `δ` ab `a` | exaktes `u − G` | Bedeutung |
+|---:|---:|---|
+| 0 | −8,0 · 10⁻²⁶ m | unter der Grenze |
+| 0,0805 | 0 | **erster Übertritt nach außen** |
+| rund 0,25 | +5,7 · 10⁻²⁶ m | größte Überschreitung |
+| 0,4783 | 0 | zurück unter die Grenze |
+| 0,7015 | 0 | **zweiter Übertritt nach außen** |
+| 1 | +6,0 · 10⁻¹⁷ m | über der Grenze |
+
+Vor diesem Bereich liegt die Ecke im ganzen Schritt unter der Grenze und steigt. In exakter Rechnung liefern die 24 Halbierungen den zweiten Übertritt, also `9,9 · 10⁻⁹ s` nach dem ersten.
+
+**Beispiel 2: Wechsel der maßgeblichen Ecke**
+
+Das Fahrzeug steht fast parallel, `θ ≈ 9,0 · 10⁻¹⁷ rad`, rollt mit `v ≈ 4,3 · 10⁻⁸ m/s` vorwärts und erhält die Eingabe rückwärts und links. Der Mittelpunkt liegt bei `y = 6,375 − 2,25 · 10⁻¹⁶ m`. Im ersten kleinsten Bereich kreuzt zuerst die vordere linke Ecke bei `0,088 · δ` nach außen, geht bei `0,442 · δ` zurück, und bei `0,951 · δ` kreuzt die hintere linke Ecke. Die Überschreitung ist `2,3 · 10⁻¹⁷ m`. Auch hier liefern die Halbierungen den späteren Übertritt, `1,4 · 10⁻⁸ s` nach dem ersten. Dieses `y` ist nicht als Zahl doppelter Genauigkeit speicherbar; das Beispiel gilt also für reelle Zahlen.
+
+**Technische Bedeutung.** Die Überschreitungen sind viel kleiner als der Abstand zweier benachbarter Computerzahlen bei 7,25 (`8,9 · 10⁻¹⁶ m`). Das berechnete `U` kann sie nicht darstellen. In Beispiel 1 bricht das Rechenmodell deshalb schon `1,3 · 10⁻⁵ s` früher ab, `1,2 · 10⁻¹⁵ m` unter der Grenze. Das ist die bereits akzeptierte vorzeitige Auslösung.
+
+#### 4. Bewertung der 24 Halbierungen
+
+**Satz (neu, ohne Monotonie).** Das Verfahren liefere `τ* > 0`, und `w` sei der letzte Punkt der Halbierungen mit `U(w) < G`. Dann gilt:
+
+- a) Bei `τ*` liegt der exakte Wert mindestens bei `G − E`.
+- b) Bis `w` liegt der exakte Wert höchstens bei `G + η` mit `η = E + M · δ²/8 ≈ 5,01 · 10⁻¹³ m`.
+- c) `τ*` liegt höchstens `δ/2²⁴ ≈ 9,5 · 10⁻¹⁶ s` nach `w`.
+
+*Beweis.* a) `U(τ*) ≥ G`, und `U` weicht höchstens um `E` ab. c) Nach 24 Halbierungen ist der Abstand `δ/2²⁴`. b) Als „frei“ ausgeschlossene Bereiche liegen nach dem Hilfssatz unter `G`. In übersprungenen kleinsten Bereichen und im Bereich `[a, w]` ist `U` an beiden Enden kleiner als `G`, der exakte Wert dort also kleiner als `G + E`. Die Länge ist höchstens `δ`. Der Hilfssatz gilt für jede der acht Funktionen und ergibt dazwischen höchstens `G + E + M · δ²/8`. ∎
+
+**In Worten:** Der Abbruch liegt nie vor dem ersten Erreichen von 2,00 m minus `5 · 10⁻¹³ m`. Er liegt höchstens `9,5 · 10⁻¹⁶ s` nach dem ersten Überschreiten von 2,00 m plus `5,01 · 10⁻¹³ m`. Ein Vorzeichenwechsel genügt für die Halbierungen, Monotonie ist nicht nötig.
+
+**Was nicht garantiert ist:** dass `τ*` der erste exakte Übertritt ist. Liegt ein früherer Übertritt im selben kleinsten Bereich, beträgt die Verspätung weniger als `δ`. In dieser Zeit fährt das Fahrzeug höchstens `3,2 · 10⁻⁷ m`. Liegt er in einem früheren, übersprungenen Bereich, ist die Verspätung zeitlich nicht begrenzt. Das ist der schon bekannte Fall des exakten Grenzkontakts (FM-1).
+
+#### 5. Aufgabe C: Alternativen
+
+Für die räumliche Aussage ist keine Alternative nötig. Für den ersten kontinuierlichen Übertritt wurden vier Wege geprüft:
+
+| Weg | Bewertung |
+|---|---|
+| **Gesichertes Vorwärtsschreiten** | mathematisch belastbar, Vorschlag unten |
+| dieselbe Suche „links zuerst“ bis zur Tiefe 44 | verkleinert nur die Lücken zwischen Prüfpunkten, nicht den Rechenfehler; bei streifender Annäherung sehr viele Prüfpunkte |
+| Halt am Rasterpunkt ohne Halbierungen | eindeutig, aber bis `3,5 · 10⁻⁷ m` über der Grenze; verletzt `ε_sim = 10⁻⁹ m` |
+| höhere Rechengenauigkeit | verkleinert das unsichere Band, entscheidet die exakte Berührung aber nicht immer |
+
+**Gesichertes Vorwärtsschreiten.** Ab einem Zeitpunkt `t` mit `u(t) < G` wird für jede der acht Funktionen der größte Schritt berechnet, der sicher keinen Übertritt enthält:
+
+```text
+h_i = ( −u_i'(t) + √( u_i'(t)² + 2 · M · (G − u_i(t)) ) ) / M
+t  →  t + kleinstes h_i
+```
+
+**Satz.** In exakter Rechnung überspringt dieses Vorgehen nie einen Übertritt und nähert sich dem ersten Erreichen von `G` beliebig genau, auch bei bloßer Berührung und bei mehreren Übertritten.
+
+*Beweis.* Aus E1 und E2 folgt `u_i(t + s) ≤ u_i(t) + u_i'(t) · s + M · s²/2`. Die rechte Seite bleibt für `s < h_i` unter `G`, solange `h_i` ihre erste positive Nullstelle zu `G` ist. Also liegt vor `t + h` kein Übertritt. Die Zeitpunkte wachsen und bleiben höchstens beim ersten Erreichen von `G`. Lägen sie im Grenzwert davor, bliebe `G − u` größer als null und `h` damit über einer festen positiven Länge; das widerspricht der Annäherung. ∎
+
+Mit Computerzahlen endet das Vorgehen, sobald `G − U` höchstens `ρ` ist. Es liefert dann einen Zeitpunkt `t_L`, vor dem sicher kein exakter Übertritt liegt. Zwischen `t_L` und dem Übertritt bleibt das bekannte unsichere Band. Der Abbruch darf nicht schon bei `t_L` erfolgen, weil der exakte Wert dort bis zu `1,5 · 10⁻¹² m` unter 2,00 m liegen kann. Das wäre mehr als akzeptiert. Nach `t_L` folgt daher die bisherige Suche.
+
+| Anforderung an die Alternative | Erfüllt? |
+|---|---|
+| erster kontinuierlicher Übertritt | in exakter Rechnung ja, als Grenzwert. Mit Computerzahlen nur bis auf das unsichere Band |
+| akzeptierte Fehlertoleranz | ja, unverändert, wenn die bisherige Suche ab `t_L` folgt |
+| keine Korrektur der Position | ja, die Lage bleibt auf der berechneten Bahn |
+| D28 und D30 | vereinbar, im selben Umfang wie bisher |
+| dokumentierte Grenzen A1 bis A4, FM-1 | gelten unverändert |
+
+**Bewertung:** Die Alternative liefert eine zusätzliche gesicherte Untergrenze. Sie beseitigt die offene Frage FM-1 nicht. Sie ist deshalb eine mögliche Verbesserung und keine notwendige Änderung.
+
+#### 6. Aufgabe D: Auswirkungen
+
+| Punkt | Auswirkung |
+|---|---|
+| bisheriger numerischer Nachweis | bleibt gültig. N1, N2 und N3 verwenden keine Monotonie. Der neue Satz schließt die Lücke in der Beschreibung |
+| akzeptierte vorzeitige Auslösung | unverändert höchstens `5 · 10⁻¹³ m` |
+| Genauigkeit der Halteposition | `d_max` unverändert. Bei mehreren Übertritten im selben Bereich kann die Lage in Längsrichtung bis `3,2 · 10⁻⁷ m` weiter sein; das liegt unter der Prüftoleranz von `10⁻⁶ m` |
+| Laufzeit | durch die notwendige Ergänzung unverändert |
+| QA-39 und andere QA-Fälle | keine Änderung nötig. Die Unterschiede aus den Beispielen sind kleiner als die Zahlenauflösung und mit der Anwendung nicht prüfbar. Teil g) prüft weiter die Grenzen nach a) |
+
+**Notwendig** ist nur die Ergänzung der Spezifikation (Änderungsvorschlag 1).
+
+**Optimierungsvorschläge, nicht notwendig:**
+
+- **O1, gesichertes Vorwärtsschreiten.** In 2.004 zufälligen Schritten nahe der Grenze brauchte es im Mittel (Median) 7 und höchstens 77 zusätzliche Lageberechnungen; die bisherige Suche brauchte 46 und höchstens 123. Kein gefundener Abbruch lag vor `t_L`.
+- **O2, Laufzeit bei paralleler Fahrt.** Dieser Befund betrifft nicht die 24 Halbierungen, sondern die Suche davor. Fährt das Fahrzeug exakt parallel und liegt `d_max` weniger als `10⁻¹² m` unter 2,00 m, kann kein Bereich ausgeschlossen werden. Ein Schritt braucht dann 1.048.577 Lageberechnungen; im Rechenmodell dauerte das rund 0,18 s statt höchstens 1/60 s. Praktisch ist das nur mit einem gezielten Prüfstart zu erwarten. Ohne Lenkung ließe es sich vermeiden, weil dort nach Abschnitt 2 die Prüfung der Abschnittsenden genügt.
+
+#### 7. Änderungsvorschlag 1 für `simulation-entwurf-4.md`
+
+**VORSCHLAG, NICHT UMGESETZT, NICHT FREIGEGEBEN.** Die Datei ist unverändert.
+
+**4.5, Punkt 2, Schritt 3.** Anfügen nach „`τ*` ist der zuletzt gefundene Punkt mit `U ≥ G`.“:
+
+> Die Halbierungen setzen nur voraus, dass am Anfang `U < G` und am Ende `U ≥ G` gilt. Sie setzen nicht voraus, dass der Abstand dazwischen durchgehend steigt. Gibt es im kleinsten Bereich mehrere Übertritte, kann `τ*` ein späterer sein.
+
+**4.5, Punkt 2.** Nach dem Beweis des Satzes einfügen:
+
+> **Satz zur Halteposition (Art A, sofern die Fehlerschranke aus Punkt 6 gilt).** Vor dem letzten Punkt der Halbierungen mit `U < G` liegt der exakte Wert höchstens `5,01 · 10⁻¹³ m` über 2,00 m. Bei `τ*` liegt er höchstens `5 · 10⁻¹³ m` darunter. Ein übergangener früherer Übertritt ist also höchstens `5,01 · 10⁻¹³ m` hoch. *Beweis:* Arbeitsbericht des Product Managers vom 02.01.2027, Prüfbericht zu den 24 Halbierungen, Abschnitt 4.
+
+**4.5, Punkt 7.** Der Tabelle hinzufügen:
+
+> | mehrere Übertritte innerhalb eines kleinsten Bereichs | **Der Abbruch erfolgt, aber nicht zuverlässig beim ersten.** Die Verspätung ist kleiner als `δ`, der übergangene Übertritt höchstens `5,01 · 10⁻¹³ m` hoch |
+
+**4.5, Punkt 8.** Den Grenzfall ergänzen:
+
+> **G4 – Erster exakter Übertritt.** Dass `τ*` der erste exakte Übertritt ist, ist nicht garantiert. Es gibt Gegenbeispiele, die alle Bewegungsregeln einhalten. Garantiert ist der erste Übertritt nur im Rahmen der räumlichen Grenzen aus Punkt 2.
+
+#### 8. Was bewiesen ist, wo die Grenzen liegen, was offenbleibt
+
+- **Bewiesen:** keine allgemeine Monotonie; Monotonie bei einer seitlichen Geschwindigkeit ab `5,1 · 10⁻⁷ m/s` und abschnittsweise ohne Lenkung; räumliche Grenzen des Abbruchs ohne Monotonie; Vorwärtsschreiten findet in exakter Rechnung den ersten Übertritt.
+- **Grenzen:** Die Aussagen gelten je Schritt ab dem gespeicherten Zustand und unter A1 bis A4. Die Beispiele wurden mit 70 bis 90 Dezimalstellen berechnet. Beispiel 1 wurde zusätzlich mit einem zweiten Verfahren (Runge-Kutta) an fünf Zeitpunkten bestätigt.
+- **Offen:** ob mit Computerzahlen in jedem Fall der erste exakte Übertritt bestimmbar ist. Das ist dieselbe Frage wie FM-1, nun auch für mehrere Übertritte. Offen ist auch, ob eine Fahrt ab dem normalen Ausgangszustand eine solche Lage erreichen kann.
+
+### Besprochen und entschieden
+
+Keine neue Entscheidung.
+
+### Annahmen und Vorschläge
+
+- Änderungsvorschlag 1 (notwendig), O1 und O2 (Optimierungen), alle im Prüfbericht.
+- FM-1 umfasst nach Ansicht des Product Managers auch den Fall mehrerer Übertritte, weil die Ursache dieselbe ist. Das ist zu bestätigen.
+
+### Offene Punkte
+
+1. Entscheidung über Änderungsvorschlag 1.
+2. Entscheidung, ob O1 oder O2 weiterverfolgt wird.
+3. Die offenen Punkte des vorigen Eintrags bestehen weiter.
+
+### Rückfragen und Folgeentscheidungen
+
+- Soll Änderungsvorschlag 1 in `simulation-entwurf-4.md` übernommen werden?
+
+### Änderungsbedarf an bestehenden Dateien
+
+- `specs/simulation-entwurf-4.md`, 4.5: siehe Prüfbericht, Abschnitt 7.
+
+### Testergebnisse
+
+Keine Produkttests. Die Rechnungen liefen mit Modellen außerhalb des Repositorys.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `b4db0f6`, unverändert).
+4. Vorschläge gekennzeichnet: erfüllt.
+5. Spezifikationen und Entscheidungen unverändert: erfüllt.
+6. Grenzen und offene Fragen dokumentiert: erfüllt.
+7. Keine Produktentscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach den Rechnungen angelegt, nicht zu Sitzungsbeginn.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält den Prüfbericht, bleibt offen.
