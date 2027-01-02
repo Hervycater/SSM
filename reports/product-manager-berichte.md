@@ -3708,3 +3708,159 @@ Keine Produkttests. Beispiele 3 und 4 wurden mit dem Rechenmodell und mit einer 
 9. Bericht vollständig und committet: erfüllt. Er wurde nach den Rechnungen angelegt, nicht zu Sitzungsbeginn.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält den Prüfbericht, bleibt offen.
+
+## 2027-01-02_14-33_product-manager_abbruchverfahren-abschluss
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: D45; Eintrag `2027-01-02_14-21_product-manager_pruefbericht-abbruch-praezisieren`; Pull Request #9.
+
+> Arbeitsauftrag: 2-Meter-Abbruchverfahren für Ausbaustufe 1 abschließen
+> Adressat: Product Manager
+> Projekt: DriveSim / SSM
+> Branch: `agent/product-manager`
+> Entscheidungsgrundlage: `docs/decisions.md` auf `main`, insbesondere D28, D30, D40 und D45
+> Status: Verbindlicher Arbeitsauftrag – keine Freigabe der technischen Spezifikationen
+> 1. Ziel
+> Die Untersuchung der numerischen 2-Meter-Abbruchregel wird für Ausbaustufe 1 abgeschlossen.
+> Der Projektinhaber hat mit D45 entschieden:
+>
+> * Die nachgewiesene räumliche Genauigkeit des bestehenden Verfahrens ist für Ausbaustufe 1 ausreichend.
+> * Die fehlende allgemeine zeitliche Verzögerungsgrenze im Fall 2 wird als bekannte technische Einschränkung akzeptiert.
+> * Diese Einschränkung ist kein Implementierungsblocker.
+> * Weitere mathematische Untersuchungen und alternative Suchverfahren sind keine Voraussetzung für die Fertigstellung von Ausbaustufe 1.
+>
+> 2. Prüfbericht Fassung 2 abschließen
+>
+> 1. Fassung 2 des Prüfberichts bleibt als maßgeblicher Forschungs- und Prüfstand erhalten.
+> 2. Fassung 1 bleibt unverändert archiviert.
+> 3. Die Ergebnisse und Grenzen aus Fassung 2 müssen nachvollziehbar dokumentiert bleiben.
+> 4. Keine weitere mathematische Untersuchung der offenen Fragen ist im Rahmen dieses Auftrags erforderlich.
+>
+> Insbesondere sind keine weiteren Beweise zur Erreichbarkeit der konstruierten Prüfstarts, zur zeitlichen Verzögerung oder zu alternativen Suchverfahren anzufertigen.
+> 3. Simulation-Spezifikation aktualisieren
+> Überarbeite ausschließlich `specs/simulation-entwurf-4.md` auf deiner Branch.
+> Berücksichtige dabei den Änderungsvorschlag V1–V9 aus Prüfbericht Fassung 2, soweit er mit D45 vereinbar ist.
+> Die Spezifikation muss insbesondere eindeutig dokumentieren:
+>
+> * Die räumliche Fehlergrenze von höchstens etwa `5,01 · 10⁻¹³ m` gilt unter den dokumentierten Voraussetzungen und Fehlerannahmen.
+> * Die räumliche Schranke gilt für beide beschriebenen Fälle übersehener Übertritte.
+> * Eine zeitliche Verzögerung kleiner als `δ` ist nur für mehrere Übertritte innerhalb desselben kleinsten Suchbereichs nachgewiesen.
+> * Bei einem Übertritt in einem früheren, nur als frei eingestuften Suchbereich gibt es keine allgemeine zeitliche Verzögerungsgrenze.
+> * Der Abbruch kann in einem späteren Schritt erfolgen oder ausbleiben.
+> * Diese Einschränkung ist für Ausbaustufe 1 akzeptiert und kein Implementierungsblocker.
+> * FM-1 bleibt als Forschungsfrage für spätere Ausbaustufen beziehungsweise projektübergreifende Forschung dokumentiert.
+>
+> Die technische Spezifikation muss dabei klar zwischen Produktregel und technischer Garantie unterscheiden.
+> 4. Unveränderte Vorgaben
+> Folgende Punkte dürfen durch diese Überarbeitung nicht verändert werden:
+>
+> * D28: Der erste Zeitpunkt innerhalb eines Zeitschritts bleibt die Produktregel.
+> * D30: Abbruchbedingung bleibt `d_max(t) >= 2.00 m`.
+> * D40 und D45: Die numerische Lösung und ihre akzeptierte Einschränkung gelten für Ausbaustufe 1.
+> * Das bestehende Suchverfahren und seine Toleranzen bleiben unverändert.
+> * Es wird kein alternatives Suchverfahren implementiert.
+> * Die freigegebene Produktspezifikation `specs/product-stufe-1.1.md` bleibt unverändert.
+> * `docs/decisions.md` auf `main` bleibt unverändert.
+> * Die übrigen technischen Spezifikationen bleiben unverändert.
+> * Keine Änderungen an README.
+> * Keine Löschung oder Überschreibung älterer Entwürfe oder Prüfberichte.
+>
+> 5. QA-Abgrenzung
+> Prüfe, ob die bestehende Beschreibung von QA-39 mit der dokumentierten technischen Einschränkung vereinbar ist.
+> Die vorhandenen Prüffälle und ihre Ausgangsbedingungen bleiben erhalten. Falls eine Klarstellung erforderlich ist, darf sie ausschließlich die Aussagekraft der konkreten Tests erläutern. Es dürfen keine neuen Produktanforderungen entstehen.
+> 6. Erwartete Ergebnisse
+>
+> 1. Unveränderte Archivierung von Prüfbericht Fassung 1 und Fassung 2.
+> 2. Überarbeitete `specs/simulation-entwurf-4.md`.
+> 3. Kurzer Änderungsbericht mit den vorgenommenen Anpassungen.
+> 4. Bestätigung, dass Suchverfahren und Toleranzen nicht verändert wurden.
+> 5. Bestätigung, dass D28, D30, D40 und D45 korrekt berücksichtigt wurden.
+> 6. Auflistung eventuell verbleibender redaktioneller oder technischer Unklarheiten.
+>
+> 7. Definition of Done
+> Der Auftrag ist abgeschlossen, wenn:
+>
+> * die Grenzen des numerischen Verfahrens verständlich und widerspruchsfrei dokumentiert sind;
+> * die räumliche Genauigkeit und die fehlende allgemeine Zeitgarantie klar voneinander getrennt sind;
+> * die Einschränkung ausdrücklich als für Ausbaustufe 1 akzeptiert gekennzeichnet ist;
+> * keine weitere mathematische Untersuchung als Voraussetzung offen bleibt;
+> * keine geschützten oder freigegebenen Dateien verändert wurden;
+> * die Änderungen auf der Branch des Product Managers nachvollziehbar vorliegen.
+>
+> Wichtig: Dieser Auftrag bedeutet weder die Freigabe der Simulation-Spezifikation noch die Freigabe der übrigen technischen Spezifikationen. Die abschließende Prüfung und Freigabe bleibt dem Projektinhaber vorbehalten.
+
+**Abbruchgrund und nächster Schritt:** Entfällt. Nächster Schritt ist die Prüfung und Freigabe durch den Projektinhaber.
+
+### Erledigt
+
+D45 steht auf `main` (`d7abba1`) und stimmt mit dem Auftrag überein. `simulation-entwurf-4.md` hat jetzt Version 0.4.2, Status weiter ENTWURF.
+
+**Änderungsbericht**
+
+| Vorschlag | Umgesetzt in | Anpassung wegen D45 |
+|---|---|---|
+| V1 | 4.5, Einordnung | zusätzlich eine Tabelle, die Produktregel, technische Garantie und akzeptierte Einschränkung trennt |
+| V2, V3 | 4.5, Punkt 2 | keine |
+| V4 | 4.5, Punkt 2, Satz zur räumlichen Schranke | Start jenseits der Grenze ausdrücklich ausgenommen |
+| V5 | 4.5, Punkt 5 | Einschränkung in Fall 2 als akzeptiert gekennzeichnet; Verweis auf Fassung 2 |
+| V6 | 4.5, Punkt 7 | keine |
+| V7 | 4.5, Punkt 8, G4 | als akzeptiert gekennzeichnet |
+| V8 | 4.5, Punkt 8, FM-1a und FM-1b | für spätere Stufen oder übergreifende Forschung; keine Voraussetzung für Stufe 1 |
+| V9 | 4.5, Punkt 9 | Stand nach D45 ergänzt |
+
+Zusätzlich angepasst: 4.4, Schritt 3 (Verweis auf die Grenzen), 4.5, Punkt 4 (Verhältnis von `5,01 · 10⁻¹³ m` zu `2 · 10⁻¹² m`), Abschnitt 7 (Aussagekraft von QA-39), Abschnitt 8 und der Dokumentkopf.
+
+**QA-39:** Die Beschreibung ist mit der Einschränkung vereinbar. Bei F1 bis F6 überquert die Ecke die Grenze mit mindestens 0,03 m/s, also nicht streifend. Erläutert wurde nur die Aussagekraft, in `simulation-entwurf-4.md`, Abschnitt 7.
+
+**Bestätigungen**
+
+- Suchverfahren und Toleranzen sind unverändert: Ablauf, 20 und 24 Halbierungen, `M`, `ρ`, `ε_sim`, N1 bis N3 sowie die Grenze der vorzeitigen Auslösung. Prüffälle F1 bis F10 und Sollwerte sind wortgleich.
+- D28 und D30 bleiben die Produktregel. D40 und D45 sind als Grundlage des Nachweises und der akzeptierten Einschränkung eingetragen.
+- Prüfbericht Fassung 1 und Fassung 2 sind unverändert erhalten.
+- Nicht verändert: `product-stufe-1.1.md`, `docs/decisions.md`, README, die vier anderen technischen Spezifikationen, ältere Entwürfe.
+
+### Besprochen und entschieden
+
+- D45, vom Projektinhaber entschieden und selbst eingetragen. Sie beantwortet die Auslegungsfrage zu D40 aus dem vorigen Eintrag.
+
+### Annahmen und Vorschläge
+
+Keine neuen Vorschläge.
+
+### Offene Punkte
+
+Verbleibende Unklarheiten, keine davon ist eine mathematische Voraussetzung für Stufe 1:
+
+1. **Redaktionell:** `product-entwurf-4.md` nennt als Grundlage D1 bis D44 und kennt die Kennzeichnung `[E: D45]` nicht. Sie ist deshalb in `simulation-entwurf-4.md` selbst erklärt.
+2. **Redaktionell:** Das Testziel von QA-39 in `product-entwurf-4.md` sagt „am ersten Zeitpunkt“. Die Erläuterung dazu steht nur in `simulation-entwurf-4.md`.
+3. **Technisch, Laufzeit:** Die Angabe „höchstens rund 1.000 Lageberechnungen“ in 4.5 gilt nur für die dortige Stichprobe. Bei exakt paralleler Fahrt weniger als `10⁻¹² m` unter der Grenze waren es im Rechenmodell 1.048.577, rund 0,18 s je Schritt. Praktisch ist das nur mit gezieltem Prüfstart zu erwarten.
+4. **Redaktionell:** Der letzte Absatz zum rechnerischen Beleg in 4.5 lässt ein anderes, gleichwertig nachgewiesenes Verfahren zu. Er stammt aus einer früheren Fassung und wurde nicht geändert. Für Stufe 1 ist nach dem Auftrag kein anderes Verfahren vorgesehen.
+
+Außerdem offen: Freigabe der fünf technischen Spezifikationen und ihre endgültigen Dateinamen.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine, die die Umsetzung aufhält.
+
+### Änderungsbedarf an bestehenden Dateien
+
+- `specs/product-entwurf-4.md`: Punkte 1 und 2 oben, nur redaktionell.
+
+### Testergebnisse
+
+Keine Produkttests. Die Prüfung der Entwürfe auf Nummern, Verweise, Tabellen und Abdeckung ergab keine Abweichung.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur `simulation-entwurf-4.md` und dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `d7abba1`).
+4. Vorschläge gekennzeichnet: erfüllt.
+5. Geschützte Dateien unverändert: erfüllt, mit `git` verglichen.
+6. Grenzen und offene Fragen dokumentiert: erfüllt.
+7. Keine Produktentscheidung und keine Freigabe: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach der Überarbeitung angelegt, nicht zu Sitzungsbeginn.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 aktualisiert, bleibt offen.

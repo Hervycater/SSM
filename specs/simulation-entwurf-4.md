@@ -1,11 +1,25 @@
 # Technische Spezifikation – Simulation
 
-**Status: ENTWURF – Version 0.4.1 – NICHT FREIGEGEBEN**
+**Status: ENTWURF – Version 0.4.2 – NICHT FREIGEGEBEN**
 
 **Dokument:** `specs/simulation-entwurf-4.md`  
 **Vorgänger:** `specs/simulation-entwurf-3.md` (Version 0.3), unverändert erhalten  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1  
-**Grundlage:** `specs/product-stufe-1.1.md` (Version 1.1), 5.6, 5.7, 6, 7.2; `docs/decisions.md`, D27 bis D30, D34 bis D36, D40 und D41; Querschnittsregeln in `specs/product-entwurf-4.md`, Abschnitt 6; Geometrie in `specs/road-entwurf-2.md`; Bewegung in `specs/car-entwurf-2.md`. Kennzeichnungen siehe `specs/product-entwurf-4.md`, Abschnitt 2.
+**Grundlage:** `specs/product-stufe-1.1.md` (Version 1.1), 5.6, 5.7, 6, 7.2; `docs/decisions.md`, D27 bis D30, D34 bis D36, D40, D41 und D45; Querschnittsregeln in `specs/product-entwurf-4.md`, Abschnitt 6; Geometrie in `specs/road-entwurf-2.md`; Bewegung in `specs/car-entwurf-2.md`. Kennzeichnungen siehe `specs/product-entwurf-4.md`, Abschnitt 2.
+
+## Korrekturen in Version 0.4.2
+
+Grundlage: D45 und Arbeitsauftrag des Projektinhabers vom 02.01.2027, „2-Meter-Abbruchverfahren für Ausbaustufe 1 abschließen“. Suchverfahren, Toleranzen, Prüffälle und Sollwerte sind unverändert.
+
+| Stelle | Korrektur |
+|---|---|
+| 4.4, Schritt 3 | verweist auf das Verfahren und seine Grenzen |
+| 4.5, Einordnung | Produktregel und technische Garantie getrennt; Zeile zu zeitlichen Aussagen |
+| 4.5, Punkt 2 | keine Monotonie vorausgesetzt; Bedeutung von „gilt als frei“; Satz zur räumlichen Schranke |
+| 4.5, Punkte 5 und 7 | zwei Fälle übersehener Übertritte mit räumlicher und zeitlicher Aussage |
+| 4.5, Punkte 8 und 9 | G4, FM-1a und FM-1b, akzeptierte Einschränkung nach D45 |
+| 7 | Aussagekraft von QA-39 erläutert |
+| 8 | FM-1 und D45 eingetragen |
 
 ## Korrekturen in Version 0.4.1
 
@@ -73,7 +87,7 @@ Halten, Loslassen, Zusammenführen und Vorrang: **[P: 4.2]**, Umsetzung in `car-
 
 1. Zuletzt gemeldete Eingabe für den ganzen Schritt übernehmen.
 2. Bewegungsbahn nach `car-entwurf-2.md`, 4.4 bis 4.6 bestimmen.
-3. Ersten Zeitpunkt `τ*` mit `d_max ≥ 2,00 m` nach 4.5 suchen.
+3. Abbruchzeitpunkt `τ*` mit dem Verfahren in 4.5 suchen. Ziel ist der erste Zeitpunkt mit `d_max ≥ 2,00 m`; was das Verfahren davon garantiert, steht in 4.5, Punkte 5, 7 und 8.
 4. Ohne Abbruch: Lage und Geschwindigkeit für `τ = Δt` übernehmen, Schrittzahl um 1 erhöhen.
 5. Mit Abbruch: Lage und Geschwindigkeit für `τ*` übernehmen, Zeit auf `n · Δt + τ*` setzen, Zustand `aborted`. Der Rest des Schritts wird nicht ausgeführt.
 6. `θ` normieren, `offRoad`, `dMax`, Drehrate und Bewegungsrichtung aus der übernommenen Lage bestimmen.
@@ -91,6 +105,16 @@ Befehle werden nacheinander und nie während eines Schritts verarbeitet.
 
 #### Einordnung vorweg
 
+**Produktregel und technische Garantie** sind zu unterscheiden:
+
+| | Inhalt | Grundlage |
+|---|---|---|
+| **Produktregel** | Abbruch am ersten Zeitpunkt mit `d_max(t) ≥ 2,00 m` | D28, D30, unverändert |
+| **Technische Garantie** | Räumliche Fehlergrenzen dieses Abschnitts. Eine allgemeine zeitliche Grenze gegenüber dem ersten exakten Erreichen von 2,00 m gibt es nicht | Nachweis in diesem Abschnitt, D40 |
+| **Akzeptierte Einschränkung** | Die Lücke zwischen beiden ist für Ausbaustufe 1 als technische Einschränkung akzeptiert und hält die Umsetzung nicht auf | D45, im Folgenden **[E: D45]** |
+
+Die Einschränkung ändert weder die Produktregel noch die Abbruchschwelle.
+
 Der Nachweis in diesem Abschnitt ist ein **numerischer Nachweis mit hergeleiteter Fehlergrenze**. Er ist kein mathematisch exakter Nachweis für jede denkbare Bewegung. Drei Arten von Aussagen werden unterschieden:
 
 | Art | Was sie hier umfasst | Gültigkeit |
@@ -98,6 +122,7 @@ Der Nachweis in diesem Abschnitt ist ein **numerischer Nachweis mit hergeleitete
 | **A – mathematisch exakt bewiesen** | Hilfssatz über den Bereich zwischen zwei Zeitpunkten; Schranke `M`; Satz, dass das Verfahren den ersten Rasterpunkt mit berechnetem `U ≥ G` findet, sofern die Fehlerschranke gilt | unter den genannten Voraussetzungen ohne Ausnahme |
 | **B – numerisch mit hergeleiteter Fehlergrenze** | Jeder Übertritt von mehr als `2 · 10⁻¹² m` wird erkannt; die Halteposition liegt höchstens `10⁻¹² m` über der Grenze; ein vorzeitiger Abbruch liegt höchstens `5 · 10⁻¹³ m` darunter (Punkt 9) | je Zeitschritt, unter den Annahmen A1 bis A4 |
 | **C – nicht vollständig abgesichert** | Bahnen, deren höchster Wert 2,00 m genau erreicht oder um höchstens `2 · 10⁻¹² m` übersteigt, darunter der exakte Grenzkontakt zwischen zwei Prüfzeitpunkten | keine Garantie, siehe Punkte 7 und 8 |
+| **zeitliche Aussagen** | Die Grenzen unter B sind räumlich. Eine Verzögerung kleiner als `δ` ist nur bei mehreren Übertritten im selben kleinsten Bereich bewiesen | sonst keine allgemeine Schranke, siehe Punkt 5 |
 
 Eine universelle Garantie „jeder Kontakt mit exakt 2,00 m wird erkannt“ wird **nicht** gegeben, weil sie nicht nachgewiesen ist.
 
@@ -130,14 +155,18 @@ Die Voraussetzungen sind mit E1 und E2 aus `car-entwurf-2.md`, 4.7 für den ganz
 2. Sonst wird der Bereich `[0, Δt]` untersucht:
    - **Frei:** Ist `max(U(a), U(b)) + M · (b − a)²/8 + ρ < G`, gibt es in `[a, b]` keinen Übertritt.
    - **Teilen:** Sonst wird der Bereich halbiert. Zuerst wird die linke Hälfte vollständig untersucht, die rechte nur, wenn links kein Übertritt gefunden wurde.
-   - **Kleinster Bereich:** Nach 20 Halbierungen wird nicht weiter unterteilt. Ist `U(b) ≥ G`, liegt der Übertritt in diesem Bereich. Sonst gilt er als frei.
-3. Im gefundenen kleinsten Bereich wird mit 24 weiteren Halbierungen zwischen einem Punkt mit `U < G` und einem Punkt mit `U ≥ G` eingegrenzt. `τ*` ist der zuletzt gefundene Punkt mit `U ≥ G`.
+   - **Kleinster Bereich:** Nach 20 Halbierungen wird nicht weiter unterteilt. Ist `U(b) ≥ G`, wird der Abbruch in diesem Bereich eingegrenzt. Sonst gilt er als frei. Anders als bei der Prüfung „Frei“ ist damit nicht bewiesen, dass er keinen Übertritt enthält. Ein Übertritt bis zur Höhe aus dem Satz zur räumlichen Schranke ist möglich.
+3. Im gefundenen kleinsten Bereich wird mit 24 weiteren Halbierungen zwischen einem Punkt mit `U < G` und einem Punkt mit `U ≥ G` eingegrenzt. `τ*` ist der zuletzt gefundene Punkt mit `U ≥ G`. Die Halbierungen setzen nur `U < G` am Anfang und `U ≥ G` am Ende voraus. Sie setzen keine Monotonie voraus. Sie finden nicht zwingend den ersten kontinuierlichen Grenzübertritt.
 
 Die Halteposition ist die Bahn bei `τ*`. Sie wird nicht verschoben und nicht auf 2,00 m gerundet. Ein Abbruch erfolgt nie, solange der berechnete Wert unter `G` liegt.
 
 **Satz (Art A, sofern die Fehlerschranke aus Punkt 6 gilt).** Das Verfahren findet den ersten Rasterpunkt `τ_j` mit `U(τ_j) ≥ G`, oder es stellt richtig fest, dass es in diesem Schritt keinen gibt.
 
 *Beweis.* Sei `[a, b]` als „frei“ eingestuft. Der exakte Wert überschreitet an den Rändern die berechneten Werte höchstens um `ρ/2`. Nach dem Hilfssatz liegt er im ganzen Bereich höchstens bei `max(U(a), U(b)) + ρ/2 + M · (b − a)²/8`. Der berechnete Wert an jedem Rasterpunkt darin liegt höchstens noch einmal `ρ/2` darüber, also unter `G`. Freie Bereiche enthalten damit keinen gesuchten Rasterpunkt. In kleinsten Bereichen wird der rechte Randpunkt direkt geprüft, der linke gehört zum Bereich davor oder ist `τ = 0`. Weil die linke Hälfte immer vollständig vor der rechten untersucht wird, ist der erste gefundene Punkt der erste überhaupt. Die Zahl der Bereiche ist endlich, das Verfahren endet also immer. ∎
+
+**Satz zur räumlichen Schranke (Art B, ohne Monotonie).** Unter A1 bis A4 und mit der Fehlerschranke aus Punkt 6 liegt der exakte Wert vor dem letzten Punkt der Halbierungen mit `U < G` weniger als rund `5,01 · 10⁻¹³ m` über 2,00 m. Ohne Abbruch gilt das für den ganzen Schritt. Bei `τ*` liegt er höchstens `5 · 10⁻¹³ m` unter 2,00 m. Ausgenommen ist ein Start jenseits der Grenze.
+
+*Beweis.* In Bereichen, die durch „Frei“ ausgeschlossen sind, bleibt jeder exakte Wert unter `G`. In jedem anderen übergangenen kleinsten Bereich und vor dem letzten Punkt mit `U < G` im gefundenen Bereich ist `U` an beiden Rändern kleiner als `G`, der exakte Wert dort also kleiner als `G + ρ/2`. Nach dem Hilfssatz kommt dazwischen höchstens `M · δ²/8` hinzu. Der untere Wert folgt aus `U(τ*) ≥ G` und Punkt 6. ∎
 
 Die Zeile „Frei“ darf mit `U` gerechnet werden: Jede Einzelfunktion ist an den Rändern höchstens `U(a)` beziehungsweise `U(b)`. Der Hilfssatz wird nie auf das Maximum selbst angewendet.
 
@@ -177,6 +206,8 @@ Zugesichert wird der gerundete, rund vierfach größere Wert `2 · 10⁻¹² m`.
 - **N2.** `τ*` liegt an einem Punkt mit berechnetem `d_max ≥ 2,00 m`, und zwar höchstens `10⁻¹² m` darüber. Ausgenommen ist ein Start jenseits der Grenze.
 - **N3.** Ein Übertritt, bei dem beide Schrittenden unter 2,00 m liegen, ist höchstens `M · Δt²/8 ≈ 1,11 mm` hoch. Das ist die Größe der Fälle, die eine Prüfung nur am Schrittende verpassen würde.
 
+`5,01 · 10⁻¹³ m` ist also die hergeleitete größte Höhe eines übersehenen Übertritts. `2 · 10⁻¹² m` ist die zugesicherte, gröbere Erkennungsgrenze. Beide sind räumlich.
+
 Technische Einordnung: `2 · 10⁻¹² m` ist weniger als der Durchmesser eines Atoms und 500-mal kleiner als die zugesicherte Rechentoleranz `ε_sim = 10⁻⁹ m` (`product-entwurf-4.md`, 6.7). Die Toleranz ändert die Abbruchbedingung `d_max ≥ 2,00 m` nicht.
 
 #### 5. Zusammenhang zwischen zeitlicher Auflösung und räumlichem Fehler
@@ -193,6 +224,15 @@ Ohne die Eingrenzung in Schritt 3 läge die Halteposition also bis zu `3,5 · 10
 Eine feinere Suche verkleinert nur den ersten Wert. Er ist schon rund 500-mal kleiner als der Anteil der Rechenfehler. Eine feinere zeitliche Auflösung allein verbessert die Genauigkeitsgrenze deshalb praktisch nicht.
 
 **Zeitpunkt.** Für den Zeitpunkt gibt es keine einheitliche Schranke. Nähert sich die Ecke der Grenze mit der seitlichen Geschwindigkeit `w`, entspricht ein räumlicher Fehler von `10⁻¹² m` einem Zeitfehler von rund `10⁻¹² m / w`. Bei fast paralleler Annäherung geht `w` gegen null, und der Zeitfehler kann größer als `δ` oder sogar als ein Schritt werden. Die räumliche Aussage N1 bleibt davon unberührt.
+
+**Verzögerung gegenüber dem ersten Übertritt.** Zwei Fälle sind zu trennen:
+
+| Fall | Räumliche Höhe des übersehenen Übertritts | Zeitliche Verzögerung |
+|---|---|---|
+| 1: mehrere Übertritte im selben kleinsten Bereich | unter rund `5,01 · 10⁻¹³ m` | kleiner als `δ`, bewiesen |
+| 2: früherer Übertritt in einem nur als frei geltenden kleinsten Bereich | unter rund `5,01 · 10⁻¹³ m` | **keine allgemeine Schranke**; der Abbruch kann in einem späteren Schritt erfolgen oder ausbleiben |
+
+Aus der kleinen räumlichen Höhe folgt keine kurze Verzögerung. Die Einschränkung in Fall 2 ist für Ausbaustufe 1 akzeptiert und kein Hindernis für die Umsetzung. **[E: D45]** Beispiele und Herleitung stehen im Prüfbericht „die letzten 24 Halbierungen“, Fassung 2, in `reports/product-manager-berichte.md`, Eintrag `2027-01-02_14-21_product-manager_pruefbericht-abbruch-praezisieren`.
 
 #### 6. Rundungsfehler
 
@@ -219,6 +259,7 @@ Die Reserve `ρ` wird beim Ausschließen eines Bereichs aufgeschlagen. Rundungsf
 | steigt nach dem Kontakt um mehr als `2 · 10⁻¹² m` über 2,00 m | **ja**, nach N1 |
 | berührt genau 2,00 m und sinkt sofort wieder | **nicht zuverlässig.** Beide benachbarten Rasterpunkte können rechnerisch unter 2,00 m liegen; dann läuft die Simulation weiter |
 | übersteigt 2,00 m um höchstens `2 · 10⁻¹² m` und sinkt wieder | **nicht zuverlässig**, aus demselben Grund |
+| übersteigt 2,00 m um höchstens `2 · 10⁻¹² m`, sinkt wieder und steigt später erneut darüber | Der erste Übertritt wird **nicht zuverlässig** erkannt. Der spätere wird sicher erkannt, wenn er um mehr als `2 · 10⁻¹² m` steigt. Zur Verzögerung siehe Punkt 5 |
 | bleibt um weniger als `5 · 10⁻¹³ m` unter 2,00 m | Ein Abbruch ist durch Rundung möglich, obwohl der exakte Wert die Grenze nicht erreicht. Das ist die akzeptierte vorzeitige Auslösung, siehe Punkt 9 |
 
 Die Antwort auf die Frage, ob ein exakter Grenzkontakt zwischen zwei Prüfzeitpunkten zuverlässig erkannt wird, lautet also: **nein**. Zuverlässig erkannt wird er nur, wenn `d_max` danach um mehr als `2 · 10⁻¹² m` weiter steigt.
@@ -237,10 +278,16 @@ Nicht abgesichert sind:
 - **G1 – Kontakt im Band um 2,00 m**, siehe Punkt 7.
 - **G2 – Ganze Fahrten gegenüber der gedachten exakten Fahrt.** Der Nachweis gilt je Schritt ab dem gespeicherten Zustand. Über viele Schritte sammeln sich kleinste Abweichungen an; dafür ist hier keine Schranke hergeleitet. Die berechnete Fahrt ist die maßgebliche, denn D28 spricht von der „berechneten Bewegungstrajektorie“.
 - **G3 – Umsetzung im Programm.** Nachgewiesen ist das Verfahren, nicht ein Programm. Ob die spätere Umsetzung ihm entspricht, müssen Tests zeigen.
+- **G4 – Erster kontinuierlicher Übertritt.** Es ist nicht garantiert, dass `τ*` der erste exakte Übertritt ist (Punkt 5). Das ist eine Grenze des Nachweises und keine Änderung der Produktregeln: D28 verlangt weiterhin den ersten Zeitpunkt, D30 weiterhin den Abbruch bei `d_max(t) ≥ 2,00 m`. Für Ausbaustufe 1 ist sie akzeptiert. **[E: D45]**
 
 **Warum eine vollständige Garantie mit diesem Verfahren nicht möglich ist:** Berechnet wird mit Zahlen endlicher Genauigkeit. Liegt der exakte höchste Wert näher an 2,00 m als der Rechenfehler, unterscheidet die Rechnung „genau erreicht“ nicht von „knapp verfehlt“. Mehr Halbierungen oder mehr Nachkommastellen verkleinern dieses Band, beseitigen es aber nicht.
 
-**Forschungsfrage (offen, nicht Teil der Umsetzung von Stufe 1):** Lässt sich für alle Bahnen, auch bei exakter Berührung, entscheiden, ob 2,00 m erreicht wird? Der Arbeitsbericht führt sie als Forschungsmeilenstein FM-1.
+**Forschungsfrage FM-1 (offen, nicht Teil der Umsetzung von Stufe 1):**
+
+- **FM-1a – Ob:** Lässt sich für alle Bahnen, auch bei exakter Berührung, entscheiden, ob 2,00 m erreicht wird?
+- **FM-1b – Wann:** Lässt sich für alle Bahnen der erste Zeitpunkt bestimmen, zu dem 2,00 m erreicht wird, oder die Verzögerung des Abbruchs ihm gegenüber begrenzen? Für das beschriebene Verfahren ist die Antwort nein. Offen ist, ob ein anderes Verfahren das leisten kann.
+
+FM-1 ist für spätere Ausbaustufen oder projektübergreifende Forschung festgehalten. Weitere Untersuchungen oder andere Suchverfahren sind keine Voraussetzung für die Fertigstellung von Ausbaustufe 1. **[E: D45]**
 
 #### 9. Akzeptierte vorzeitige Auslösung
 
@@ -279,9 +326,9 @@ Die Grenze ist damit als obere Schranke bestätigt, soweit die Voraussetzungen g
 
 | | Vorzeitige Auslösung | Exakter Grenzkontakt (FM-1) |
 |---|---|---|
-| Was geschieht | Abbruch, obwohl der exakte Wert knapp unter 2,00 m liegt | möglicherweise kein Abbruch, obwohl der exakte Wert 2,00 m erreicht |
+| Was geschieht | Abbruch, obwohl der exakte Wert knapp unter 2,00 m liegt | möglicherweise kein Abbruch oder ein Abbruch erst bei einem späteren Übertritt, obwohl der exakte Wert 2,00 m schon erreicht hat; die Verzögerung ist nicht allgemein begrenzt |
 | Größe | höchstens `5 · 10⁻¹³ m` darunter | Übertritt von höchstens `2 · 10⁻¹² m` |
-| Stand | hergeleitet begrenzt und akzeptiert **[E: Toleranz]** | offen, Forschungsmeilenstein (D40) |
+| Stand | hergeleitet begrenzt und akzeptiert **[E: Toleranz]** | Forschungsfrage offen (D40); Einschränkung für Stufe 1 akzeptiert **[E: D45]** |
 | Prüfbar | ja, mit klarem Ergebnis | nur festzuhalten, kein Sollwert |
 
 Die Akzeptanz der vorzeitigen Auslösung löst die Forschungsfrage nicht.
@@ -436,15 +483,22 @@ Die Werte für F1, F3 bis F6 und F9 wurden mit einem zweiten, unabhängigen Rech
 
 Ausgangslagen, Abläufe und Sollwerte aller 40 QA-Fälle stehen in `product-entwurf-4.md`, 9.2. Die Prüffälle F1 bis F10 gehören zu QA-39. Dort steht auch die Prüfung der Fehlergrenze aus 4.5, Punkt 9.
 
+**Aussagekraft von QA-39.** Prüffälle, Ausgangsbedingungen und Sollwerte sind unverändert. Diese Erläuterung enthält keine neue Anforderung.
+
+- Das Testziel „am ersten Zeitpunkt“ bezieht sich auf die konkreten Prüffälle. Bei F1 bis F6 überquert die Ecke die Grenze deutlich (rechnerisch mit mindestens 0,03 m/s). Deshalb sind dort Lage und Zeitpunkt mit Sollwerten prüfbar.
+- Teil f) hält nur fest, was bei exakter Berührung geschieht. Teil g) prüft nur räumlich.
+- Ein bestandener Test belegt nicht, dass das Verfahren für jede Bahn den ersten kontinuierlichen Übertritt findet. Diese Grenze ist nach D45 akzeptiert und für sich allein kein Befund.
+
 ## 8. Offene Punkte
 
-- **Forschungsfrage zum exakten Grenzkontakt (FM-1):** offen, siehe 4.5, Punkte 7 bis 9. Sie hält die Umsetzung der Stufe 1 nicht auf (D40).
+- **Forschungsfrage FM-1 (exakter Grenzkontakt und erster Zeitpunkt):** offen für spätere Ausbaustufen oder projektübergreifende Forschung, siehe 4.5, Punkte 5 und 7 bis 9. Sie hält die Umsetzung der Stufe 1 nicht auf (D40, D45).
 
 Beantwortet sind:
 
 - **[TF-05], beantwortet:** Der gehaltene Richtungswechsel wirkt nach vollständigem Abbremsen (`car-entwurf-2.md`, 4.3).
 - **[TF-06], beantwortet:** Das Tempo bleibt bei Pause und Abbruch erhalten.
 - **[TF-07], beantwortet:** Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning (D40, überarbeitete Fassung vom 02.01.2027).
+- **Zeitliche Einschränkung des Abbruchverfahrens, entschieden:** Die räumliche Genauigkeit genügt für Ausbaustufe 1. Dass es im Fall 2 aus 4.5, Punkt 5 keine allgemeine zeitliche Grenze gibt, ist akzeptiert (D45).
 - **[TF-08], beantwortet:** QA erhält eindeutige Ausgangsbedingungen über den Prüfstart und die QA-Matrix.
 - **[TF-13], beantwortet:** Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort (TV-17).
 - **[TF-14], beantwortet:** Prüfstart nur an der Simulation, nicht im Browser.
