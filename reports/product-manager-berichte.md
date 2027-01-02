@@ -2457,3 +2457,132 @@ Keine Produkttests, weil es keine Anwendung gibt. Der Abgleich per Skript (40 QA
 9. Bericht zu Sitzungsbeginn angelegt, vollständig und committet: erfüllt.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält die Änderungen, bleibt offen.
+
+## 2027-01-02_13-33_product-manager_pruefung-decisions-tf-zuordnung
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: `docs/decisions.md` auf `main`, Stand `1c9bfa9`; Pull Request #9. Tabelle in Markdown übertragen.
+
+> Prüfe Decisions.md auf der Main. Hier haben wir aktuell Herausforderungen. Das ist mein Vorschlag:
+>
+> Meine empfohlene Zuordnung
+>
+> | Kennung | Eindeutiger Sachverhalt | Entscheidung |
+> |---|---|---|
+> | TF-05 | Gehaltener Richtungswechsel | D34 |
+> | TF-07 | Numerischer Nachweis der 2-Meter-Regel | D40 |
+> | TF-13 | Gehaltene Tasten beim Start und Fortsetzen | D41 |
+> | TF-14 | Prüfstart ausschließlich an der Simulation, nicht im Browser | D42 |
+> | TF-15 | Objektives Sichtbarkeitskriterium für QA-35 | D43 |
+> | TF-16 | Farbige Hinterlegung bei gerundet 0 km/h richtet sich nach tatsächlicher Geschwindigkeit | D44 |
+
+**Abbruchgrund und nächster Schritt:** Entfällt. Der Projektinhaber passt `docs/decisions.md` an. Danach können die Entwürfe angeglichen werden.
+
+### Erledigt
+
+**Prüfung von `docs/decisions.md`**
+
+| Prüfpunkt | Ergebnis |
+|---|---|
+| D1 bis D44 | alle vorhanden, keine doppelt |
+| Tabellen | keine kaputte Zeile, Spaltenzahl überall gleich |
+| TF-Kennungen | **TF-13 doppelt** (D41 und D42). TF-01 und TF-12 stehen ohne eigene Nummer im Text, alle übrigen genau einmal |
+| Einleitungssatz | veraltet: nennt nur D31 bis D41 |
+| Dateiverweise D31 bis D41 | zeigen auf die Entwürfe der Version 0.1. Bei D37 und D40 widersprechen diese Dateien der heutigen Fassung der Entscheidung |
+| Dateiverweise D42 bis D44 | richtig, aber erst nach dem Zusammenführen von Pull Request #9 auf `main` vorhanden |
+| D36 | die Ausgangsbedingungen stehen inzwischen in `product-entwurf-3.md`, 9 |
+| D39 | „lesender Zugriff“ gilt für den Browser; D42 erlaubt daneben eine Test-Schnittstelle an der Simulation. Kein Widerspruch, wenn D39 so gelesen wird |
+
+**Prüfung des Vorschlags:** widerspruchsfrei. Jede Kennung steht für genau einen Sachverhalt. TF-05 umfasste ursprünglich zwei Sachverhalte; der Vorschlag trennt sie.
+
+**Korrektur:** Im vorigen Eintrag habe ich TF-13 bei D41 als Fehler gemeldet und TF-05 empfohlen. Nach dem Vorschlag ist TF-13 dort richtig. Die Dopplung entstand durch meine Vorlage für D42, die ebenfalls TF-13 nannte.
+
+**Anpassungsbedarf in den maßgeblichen Entwürfen** (nicht geändert):
+
+| Datei | Bisher | Künftig | Stellen |
+|---|---|---|---|
+| `simulation-entwurf-3.md` | TF-05 | TF-13 | 4.3 (TV-17); in 8 den zweiten Teil von TF-05 abtrennen |
+| `simulation-entwurf-3.md` | TF-13 | TF-14 | Änderungstabelle, 4.8, 8 |
+| `product-entwurf-3.md` | TF-05 | TF-13 | 9.1 (Abbruchfahrt) |
+| `product-entwurf-3.md` | TF-13 | TF-14 | Änderungstabelle, 9.1, QA-31, QA-38 |
+| `product-entwurf-3.md` | TF-14 | TF-15 | Änderungstabelle, QA-35 |
+| `product-entwurf-3.md` | TF-15 | TF-16 | Änderungstabelle |
+| `product-entwurf-3.md` | TF-13 bis TF-15 | TF-13 bis TF-16 | 2, 3, 8; dort auch „noch nicht eingetragen“ streichen |
+| `ui-entwurf-3.md` | TF-13 | TF-14 | Änderungstabelle, 4.9, 8 |
+| `ui-entwurf-3.md` | TF-14 | TF-15 | Änderungstabelle, 4.1, 8 |
+| `ui-entwurf-3.md` | TF-15 | TF-16 | Änderungstabelle, 4.6, 8 |
+| `car-entwurf-2.md` | TF-05 | TF-05 | 4.3, bereits richtig |
+| `road-entwurf-2.md` | – | – | nicht betroffen |
+
+Inhaltlich ändert sich nichts. Frühere Einträge dieses Berichts und ältere Entwürfe behalten die damaligen Nummern. Für sie gilt: altes TF-13 ist neu TF-14, altes TF-14 ist neu TF-15, altes TF-15 ist neu TF-16, und TF-05 zu gehaltenen Tasten beim Start ist neu TF-13.
+
+### Besprochen und entschieden
+
+Die Zuordnung ist ein Vorschlag des Projektinhabers. Gültig wird sie mit dem Eintrag in `docs/decisions.md`.
+
+### Annahmen und Vorschläge
+
+- Die Spalte „Spezifikation“ nennt künftig keine Dateinamen, damit sie nicht mit jedem Entwurfsstand veraltet.
+- Der Titel von D42 nennt neben dem Prüfstart auch die schrittgenauen Eingaben, weil die Entscheidung beides regelt.
+
+### Offene Punkte
+
+1. `docs/decisions.md` anpassen (Projektinhaber).
+2. Danach drei neue Entwurfsstände mit den neuen Nummern anlegen, sobald beauftragt.
+3. Die offenen Punkte 1 und 3 bis 5 des vorigen Eintrags bestehen weiter.
+
+### Rückfragen und Folgeentscheidungen
+
+- Sollen `product`, `simulation` und `ui` mit den neuen Nummern als `-entwurf-4.md` angelegt werden?
+
+### Änderungsbedarf an bestehenden Dateien
+
+`docs/decisions.md`: den Abschnitt „Entscheidungen zu den technischen Spezifikationen der Ausbaustufe 1“ bis vor „Entscheidungen zur 2-Meter-Abbruchgrenze“ durch diesen Text ersetzen. Die Entscheidungstexte selbst sind unverändert:
+
+```text
+# Entscheidungen zu den technischen Spezifikationen der Ausbaustufe 1
+
+Der Projektinhaber hat diese Entscheidungen am 02.01.2027 getroffen. Status aller Einträge: beschlossen. Jede Frage (TF) gehört zu genau einer Entscheidung.
+
+Die letzte Spalte nennt die technische Spezifikation und den Abschnitt ohne Dateinamen. Es gilt jeweils die freigegebene Fassung, vor der Freigabe der neueste Entwurf.
+
+| ID | Frage | Titel | Entscheidung | Spezifikation |
+|---|---|---|---|---|
+| D31 | TF-02 | Berührung der Außengrenze | `offRoad` gilt erst bei tatsächlichem Herausragen des Fahrzeugrechtecks. Eine bloße Berührung genügt nicht. | Straße, 4.3 |
+| D32 | TF-03 | Maße | Es gelten die Werte aus dem Vorschlag des Product Managers: Fahrzeug 4,50 m × 1,75 m, jede Spur 3,50 m breit. | Fahrzeug, 4.1; Straße, 4.1 |
+| D33 | TF-04 | Rückwärtslenkung | Die Rückwärtslenkung ist relativ zur Fahrtrichtung zu verstehen. Eine Linkseingabe ergibt in Fahrtrichtung gesehen eine Rechtskurve, eine Rechtseingabe eine Linkskurve. | Fahrzeug, 4.5 |
+| D34 | TF-05 | Gehaltener Richtungswechsel | Bleibt die Gegenrichtung gedrückt, beschleunigt das Fahrzeug nach vollständigem Abbremsen in die neue Richtung. | Fahrzeug, 4.3 |
+| D35 | TF-06 | Tempo bei Pause und Abbruch | Die Geschwindigkeit bleibt bei Pause und Abbruch erhalten. | Simulation, 4.7 |
+| D36 | TF-08 | Ausgangsbedingungen für QA | QA prüft mit eindeutigen Ausgangsbedingungen. | Simulation, 4.8; Übergreifende Grundlagen, 9 |
+| D37 | TF-09 | Geschwindigkeitsanzeige | Die Geschwindigkeit wird mit Vorzeichen angezeigt. Die Anzeige ist bei positiven Werten gelb und bei negativen Werten blau hinterlegt. Im Stillstand ist keine farbige Hinterlegung vorgeschrieben. | Oberfläche, 4.6 |
+| D38 | TF-10 | Zeitschritt | Die Simulation rechnet mit einem festen Zeitschritt von 1/60 Sekunde. | Übergreifende Grundlagen, 6.3 |
+| D39 | TF-11 | Zugriff für QA | QA-Agenten erhalten lesenden Zugriff und keine Entscheidungsbefugnis. | Oberfläche, 4.9 |
+| D40 | TF-07 | Numerischer Nachweis der 2-Meter-Regel | Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die offene Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning. Sie hält die Umsetzung nicht auf. | Simulation, 4.5 |
+| D41 | TF-13 | Gehaltene Tasten beim Start und Fortsetzen | Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort. Das gilt ebenso bei „Fortsetzen“ und beim Start nach einem Neustart. Nach einem Fokusverlust muss neu gedrückt werden. | Simulation, 4.3 |
+| D42 | TF-14 | Prüfstart und schrittgenaue Eingaben nur an der Simulation, nicht im Browser | Der Browser muss QA keine schrittgenaue Vorgabe von Startlage und Eingaben ermöglichen. Die betroffenen Aspekte von QA-31 und QA-38 werden direkt an der Simulation geprüft. Eine technische Test-Schnittstelle darf die Ausgangsbedingungen herstellen. | Simulation, 4.8; Oberfläche, 4.9 |
+| D43 | TF-15 | Objektives Sichtbarkeitskriterium für QA-35 | Maßgeblich ist, dass der festgelegte Text zur Tastenbelegung bei 1280 × 720 Pixeln vollständig sichtbar und weder abgeschnitten noch verdeckt ist. Die Verständlichkeit wird nicht subjektiv bewertet. | Oberfläche, 4.1 |
+| D44 | TF-16 | Farbige Hinterlegung bei gerundet 0 km/h | Die farbige Hinterlegung richtet sich nach der tatsächlichen Geschwindigkeit, nicht nach dem gerundeten Anzeigewert. Im tatsächlichen Stillstand ist keine Hinterlegung vorgeschrieben. | Oberfläche, 4.6 |
+
+TF-01 ist im Abschnitt „Technischer Rahmen für Ausbaustufe 1“ beantwortet. TF-12 bestätigt die Mindestauflösung aus D11 und braucht keinen eigenen Eintrag.
+
+Die Kennungen TF-13 bis TF-16 gelten in dieser Zuordnung. Ältere Entwürfe und Berichte nennen D41 noch TF-05, D42 TF-13, D43 TF-14 und D44 TF-15.
+```
+
+### Testergebnisse
+
+Keine Produkttests. `docs/decisions.md` wurde per Skript auf Kennungen, Spaltenzahl und vorhandene Dateien geprüft.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `1c9bfa9`).
+4. Neue Spezifikationen: keine angelegt.
+5. Bestehende Spezifikationen und Entscheidungen unverändert: erfüllt.
+6. Widersprüche dokumentiert: erfüllt.
+7. Keine Produktentscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach der Prüfung angelegt, nicht zu Sitzungsbeginn.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält diesen Eintrag.
