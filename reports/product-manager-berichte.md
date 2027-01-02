@@ -3220,3 +3220,491 @@ Keine Produkttests. Die Rechnungen liefen mit Modellen außerhalb des Repository
 9. Bericht vollständig und committet: erfüllt. Er wurde nach den Rechnungen angelegt, nicht zu Sitzungsbeginn.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: #9 enthält den Prüfbericht, bleibt offen.
+
+## 2027-01-02_14-21_product-manager_pruefbericht-abbruch-praezisieren
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Eintrag `2027-01-02_14-00_product-manager_pruefung-24-halbierungen`; `simulation-entwurf-4.md`, 4.5; Pull Request #9.
+
+> Arbeitsauftrag: Prüfbericht und Änderungsvorschlag zur 2-Meter-Abbruchprüfung präzisieren
+> Adressat: Product-Manager
+> Projekt: DriveSim / SSM
+> Branch: `agent/product-manager`
+> Grundlage: Prüfbericht „die letzten 24 Halbierungen“ vom 02.01.2027
+> Betroffene Datei: `specs/simulation-entwurf-4.md`
+> Status: Korrekturauftrag – keine Freigabe der technischen Spezifikation
+> 1. Ausgangslage und Ziel
+> Der vorgelegte Prüfbericht hat gezeigt:
+>
+> * Die Monotonie der acht Abstandsfunktionen ist nicht allgemein garantiert.
+> * Mehrere Grenzübertritte innerhalb eines kleinsten Suchbereichs sind möglich.
+> * Die 24 abschließenden Halbierungen finden deshalb nicht zwingend den ersten kontinuierlichen Grenzübertritt.
+> * Die räumliche Abweichung lässt sich nach dem vorgelegten Nachweis dennoch ohne Monotonie beschränken.
+>
+> Die Analyse ist grundsätzlich überzeugend. Der Bericht und der darin enthaltene Änderungsvorschlag müssen jedoch eine wichtige Unterscheidung noch deutlicher herausarbeiten:
+> Ein räumlich sehr kleiner Fehler ist keine Garantie für eine zeitlich begrenzte Verzögerung gegenüber dem ersten kontinuierlichen Grenzübertritt.
+> Ziel dieses Auftrags ist, diese Unterscheidung mathematisch und sprachlich eindeutig zu dokumentieren.
+> 2. Aufgabe A: Die beiden Fälle zeitlich unterscheiden
+> Überarbeite den Prüfbericht so, dass die folgenden Fälle klar getrennt und vollständig beschrieben werden.
+> Fall 1: Mehrere Übertritte innerhalb desselben kleinsten Suchbereichs
+>
+> * Die 24 abschließenden Halbierungen können einen späteren statt des ersten Übertritts finden.
+> * Die zeitliche Verzögerung gegenüber dem ersten Übertritt innerhalb dieses Bereichs bleibt kleiner als die Länge des kleinsten Suchbereichs `δ`.
+> * Die räumliche Abweichung ist gesondert zu bewerten.
+>
+> Fall 2: Ein früherer Übertritt in einem zuvor als frei eingestuften kleinsten Suchbereich
+>
+> * Ein extrem kleiner Übertritt kann zwischen zwei Rasterpunkten liegen und unentdeckt bleiben.
+> * Ein späterer erkannter Übertritt kann deshalb zeitlich deutlich nach dem ersten kontinuierlichen Übertritt liegen.
+> * Für diese zeitliche Verzögerung darf keine allgemeine Schranke von `δ` behauptet werden.
+> * Die räumliche Schranke aus dem Nachweis ist davon getrennt zu behandeln.
+>
+> Prüfe ausdrücklich, ob die im Bericht hergeleitete räumliche Schranke von ungefähr `5,01 · 10⁻¹³ m` auch für diesen zweiten Fall gilt. Begründe die Antwort anhand des bestehenden Hilfssatzes und der Suchstrategie.
+> 3. Aufgabe B: Räumliche und zeitliche Garantien sauber trennen
+> Stelle die nachgewiesenen Aussagen in einer übersichtlichen Tabelle gegenüber.
+> Mindestens folgende Punkte müssen enthalten sein:
+>
+> 1. Vorzeitige Auslösung durch numerische Abweichung.
+> 2. Räumliche Höhe eines übersehenen Übertritts.
+> 3. Zeitliche Verzögerung bei mehreren Übertritten im selben kleinsten Suchbereich.
+> 4. Zeitliche Verzögerung bei einem übersehenen Übertritt in einem früheren Suchbereich.
+> 5. Erkennung eines späteren Übertritts.
+> 6. Exakter Grenzkontakt zwischen zwei Rasterpunkten.
+>
+> Kennzeichne jede Aussage eindeutig als:
+>
+> * mathematisch bewiesen,
+> * numerisch mit hergeleiteter Fehlergrenze abgesichert,
+> * nicht allgemein garantiert,
+> * oder weiterhin offen.
+>
+> Verwende keine stärkere Garantie, als der jeweilige Beweis tatsächlich trägt.
+> 4. Aufgabe C: Änderungsvorschlag für Abschnitt 4.5 überarbeiten
+> Überarbeite den bisherigen Änderungsvorschlag in Abschnitt 7 des Prüfberichts.
+> Er muss mindestens folgende Punkte abdecken:
+>
+> * Die 24 Halbierungen setzen keine Monotonie voraus.
+> * Sie finden nicht zwingend den ersten kontinuierlichen Grenzübertritt.
+> * Die räumlichen Fehlergrenzen gelten unabhängig von dieser fehlenden Monotonie, sofern die Voraussetzungen des Nachweises erfüllt sind.
+> * Eine zeitliche Verzögerung kleiner als `δ` gilt nur für mehrere Übertritte innerhalb desselben kleinsten Suchbereichs.
+> * Bei einem übersehenen Übertritt in einem früheren Suchbereich ist die zeitliche Verzögerung nicht allgemein begrenzt.
+> * Die offene Forschungsfrage FM-1 muss entsprechend präzisiert werden.
+>
+> Die Produktentscheidungen D28 und D30 bleiben unverändert. Der Änderungsvorschlag darf nicht den Eindruck erwecken, dass diese Entscheidungen durch eine technische Einschränkung stillschweigend geändert werden.
+> 5. Aufgabe D: Mathematische Konsistenzprüfung
+> Prüfe vor Abgabe nochmals ausdrücklich:
+>
+> 1. Ob der Beweis der räumlichen Schranke ohne Monotonie tatsächlich beide Fälle aus Aufgabe A abdeckt.
+> 2. Ob die Aussage zur zeitlichen Verzögerung in jedem Fall korrekt begrenzt oder bewusst als unbegrenzt gekennzeichnet ist.
+> 3. Ob die akzeptierte vorzeitige Auslösung von höchstens `5 · 10⁻¹³ m` unverändert bleibt.
+> 4. Ob D28, D30 und D40 korrekt wiedergegeben werden.
+> 5. Ob die Aussagen zu FM-1 mit den neuen Erkenntnissen übereinstimmen.
+>
+> Falls eine Aussage nicht vollständig bewiesen werden kann, kennzeichne sie ausdrücklich als offen. Ersetze fehlende Beweise nicht durch Plausibilitätsannahmen.
+> 6. Grenzen des Auftrags
+> Nicht erlaubt sind:
+>
+> * Änderungen an der freigegebenen Produktspezifikation `specs/product-stufe-1.1.md`.
+> * Änderungen an `docs/decisions.md`.
+> * Änderungen an den übrigen vier technischen Spezifikationen.
+> * Änderungen an der bestehenden Suchstrategie oder am Simulationsverfahren.
+> * Änderungen an der akzeptierten numerischen Toleranz.
+> * Neue Produktentscheidungen oder eigenständige Änderungen an D28, D30 oder D40.
+> * Änderungen am README.
+> * Löschen oder Überschreiben älterer Entwürfe.
+>
+> Die alternative Methode des gesicherten Vorwärtsschreitens bleibt ein nicht verbindlicher Optimierungsvorschlag. Sie ist nicht Gegenstand einer Implementierung oder verbindlichen Spezifikationsänderung.
+> Die bestehende Datei `specs/simulation-entwurf-4.md` darf im Rahmen dieses Auftrags noch nicht geändert werden. Zunächst ist ausschließlich der Prüfbericht einschließlich des überarbeiteten Änderungsvorschlags vorzulegen.
+> 7. Erwartetes Ergebnis
+> Der Product-Manager liefert:
+>
+> 1. Einen überarbeiteten vollständigen Prüfbericht.
+> 2. Eine klare Gegenüberstellung der räumlichen und zeitlichen Garantien.
+> 3. Einen korrigierten Änderungsvorschlag für Abschnitt 4.5.
+> 4. Eine kurze Liste aller weiterhin offenen mathematischen Fragen.
+> 5. Eine Bestätigung, dass keine der in Abschnitt 6 ausgeschlossenen Dateien oder Entscheidungen verändert wurde.
+>
+> 8. Definition of Done
+> Der Auftrag ist erfüllt, wenn:
+>
+> * beide Fälle möglicher übersehener Grenzübertritte eindeutig unterschieden sind;
+> * keine unbelegte zeitliche Schranke behauptet wird;
+> * die räumliche Fehlergrenze für beide Fälle nachvollziehbar hergeleitet oder ihre Gültigkeit ausdrücklich offengelassen wird;
+> * D28, D30 und D40 unverändert und korrekt berücksichtigt sind;
+> * FM-1 präzise und vollständig beschrieben ist;
+> * der Änderungsvorschlag ohne stillschweigende Produktentscheidung auskommt;
+> * sämtliche Änderungen zunächst nur im Prüfbericht vorliegen.
+>
+> Abschließender Hinweis: Ein nicht vollständig lösbares mathematisches Problem ist kein gescheitertes Arbeitsergebnis. Falls eine vollständige Garantie nicht möglich ist, sind die bewiesenen Grenzen, die verbleibenden Unsicherheiten und die gewonnenen Erkenntnisse ausdrücklich als Forschungsfortschritt zu dokumentieren.
+
+**Abbruchgrund und nächster Schritt:** Entfällt. Nächster Schritt ist die Prüfung durch den Projektinhaber.
+
+### Erledigt
+
+- Prüfbericht vollständig überarbeitet (Fassung 2, unten). Der frühere Eintrag ist unverändert.
+- Änderungsvorschlag 1 neu geschrieben, nicht umgesetzt.
+- **Bestätigung:** Nicht verändert wurden `specs/product-stufe-1.1.md`, `docs/decisions.md`, `README.md`, `specs/simulation-entwurf-4.md`, die vier anderen technischen Spezifikationen und alle älteren Entwürfe. Suchverfahren, Toleranz, D28, D30 und D40 sind ebenfalls unverändert.
+
+### Prüfbericht: die letzten 24 Halbierungen, Fassung 2
+
+Diese Fassung ersetzt inhaltlich Fassung 1 aus dem Eintrag `2027-01-02_14-00_product-manager_pruefung-24-halbierungen`. Fassung 1 bleibt unverändert stehen. Was sich geändert hat, steht in Abschnitt 11.
+
+Bezeichnungen wie in `simulation-entwurf-4.md`, 4.5:
+
+| Zeichen | Bedeutung |
+|---|---|
+| `G = 7,25 m` | Eckenlage, bei der `d_max = 2,00 m` erreicht ist |
+| `M = 32 m/s²` | Schranke für die seitliche Eckenbeschleunigung |
+| `δ = Δt/2²⁰ ≈ 1,59 · 10⁻⁸ s` | Länge eines kleinsten Suchbereichs |
+| `E = ρ/2 = 5 · 10⁻¹³ m` | zugelassene Grenze für den Rechenfehler |
+| `η = E + M · δ²/8 ≈ 5,01 · 10⁻¹³ m` | größte mögliche Höhe eines übersehenen Übertritts |
+| `u_i`, `u`, `U` | die acht exakten Funktionen, ihr größter exakter Wert, der berechnete größte Wert |
+| `[a, b]` | kleinster Bereich, in dem das Verfahren einen Übertritt findet: `U(a) < G`, `U(b) ≥ G` |
+| `τ*` | gemeldeter Abbruchzeitpunkt |
+| `t₁` | erster Zeitpunkt, zu dem der exakte Wert `G` erreicht |
+
+#### 1. Ergebnis
+
+1. **Die Monotonie ist nicht allgemein garantiert.** Die 24 Halbierungen brauchen sie auch nicht.
+2. **Die räumliche Schranke gilt für beide Fälle.** Ein übersehener Übertritt ist höchstens `5,01 · 10⁻¹³ m` hoch, egal ob er im selben oder in einem früheren kleinsten Bereich liegt.
+3. **Eine zeitliche Schranke von `δ` gilt nur im Fall 1,** also bei mehreren Übertritten im selben kleinsten Bereich.
+4. **Im Fall 2 gibt es keine allgemeine zeitliche Schranke.** Liegt der Übertritt in einem früheren Bereich, kann der Abbruch beliebig viel später folgen oder ausbleiben. Das zeigt ein nachgerechnetes Beispiel.
+5. **Neu bewiesen: Lange Verzögerungen sind nur bei fast streifender Annäherung möglich.** Überquert eine Ecke die Grenze mit mindestens `5,7 · 10⁻⁶ m/s`, folgt der Abbruch spätestens nach `1,8 · 10⁻⁷ s`, sofern der Schritt so lange dauert.
+
+Ein räumlich sehr kleiner Fehler ist also keine Garantie für eine kurze Verzögerung.
+
+#### 2. Monotonie (unverändert aus Fassung 1)
+
+**Bedingte Garantie (bewiesen).** Steigt eine Ecke irgendwo im kleinsten Bereich mit mindestens `M · δ ≈ 5,1 · 10⁻⁷ m/s` nach außen, steigt sie im ganzen Bereich streng.
+
+*Beweis.* `u_i'` ist stetig (E1) und ändert sich wegen `|u_i''| ≤ M` (E2) innerhalb der Länge `δ` um weniger als `M · δ`, außer `|u_i''|` wäre durchgehend gleich `M`. Das ist ausgeschlossen, weil die Schranken in E2 mit 30,5 und 31,5 unter 32 liegen. ∎
+
+Gilt das für alle Ecken, die im Bereich die Grenze erreichen, gibt es genau einen Übertritt: Jede dieser Ecken bleibt nach ihrem Übertritt draußen. Mehrfache Übertritte sind also nur bei fast streifender Annäherung möglich.
+
+**Ohne Lenkung (bewiesen).** Dann ist `θ` fest und `u_i' = ± v · sin θ`. Das Vorzeichen wechselt nur beim Wechsel der Fahrtrichtung. In jedem Abschnitt zwischen solchen Wechseln ist jede Ecke monoton.
+
+**Allgemein ist keine Garantie möglich:**
+
+| Bewegung | Befund |
+|---|---|
+| Beschleunigen, Bremsen | ohne Lenkung monoton; mit Lenkung kann sich die seitliche Richtung einer Ecke umkehren |
+| Stillstand, Richtungswechsel | `u_i'` ist im Stillstand null. Mit Lenkung kann unmittelbar davor ein weiterer Umkehrpunkt liegen, siehe Beispiel 1 |
+| Vorwärts, rückwärts | gleiche Aussage; die Schranke `M` deckt beide ab |
+| Lenken während der Fahrt | notwendige Voraussetzung für Umkehrpunkte außerhalb des Stillstands |
+| Wechsel der maßgeblichen Ecke | eine Ecke kann zurückgehen, während eine andere nach außen läuft, siehe Beispiel 2 |
+| Beide Außengrenzen | spiegelbildlich gleich. Beide zugleich sind nicht möglich, weil das Fahrzeug kürzer ist als der Abstand der Abbruchgrenzen |
+
+#### 3. Die zwei Fälle übersehener Übertritte
+
+Die Suchstrategie schließt einen Bereich auf zwei verschiedene Arten aus. Für die Unterscheidung ist das entscheidend:
+
+| Ausschluss | Bedingung | Was daraus folgt |
+|---|---|---|
+| **durch die Prüfung „Frei“** | `max(U(a), U(b)) + M · (b − a)²/8 + ρ < G` | Der exakte Wert bleibt unter `G − E`. Hier liegt sicher kein Übertritt |
+| **ohne diesen Nachweis** | Bereich hat schon die Länge `δ`, „Frei“ ist nicht erfüllt, aber `U(b) < G` | Der Bereich **gilt** nur als frei. Ein sehr niedriger Übertritt ist möglich |
+
+##### Fall 1: mehrere Übertritte im selben kleinsten Bereich
+
+`t₁` liegt in `[a, b]`, hinter `a`. Die Halbierungen können einen späteren Übertritt liefern.
+
+- **Zeit:** `t₁ > a` und `τ* ≤ b`, also `τ* − t₁ < b − a = δ`. Das ist reine Lage im selben Bereich und braucht keine Fehlerschranke.
+- **Ort:** gesondert in Abschnitt 4. Das Fahrzeug fährt in dieser Zeit höchstens `20 m/s · δ ≈ 3,2 · 10⁻⁷ m`.
+- **Vorzeichen:** Durch Rundung kann `τ*` auch vor `t₁` liegen. Das ist die akzeptierte vorzeitige Auslösung.
+- **Abgrenzung:** Ist der exakte Wert schon bei `a` mindestens `G`, obwohl `U(a) < G` berechnet wurde, zählt der Übertritt zu Fall 2.
+
+**Beispiel 1: eine Ecke, speicherbare Startwerte**
+
+Prüfstart `x = 0`, `y = 5,6375124344646625`, `θ = 0,3605346511299`, `v = 0,0009000351122819189`, Eingabe rückwärts und rechts. Das Fahrzeug bremst, steht nach rund `1,0 · 10⁻⁴ s` und fährt dann rückwärts. Maßgeblich ist immer die vordere linke Ecke. Im kleinsten Bereich Nummer 6291, also ab `a = 6291 · δ`:
+
+| Zeitpunkt, Anteil von `δ` ab `a` | exaktes `u − G` | Bedeutung |
+|---:|---:|---|
+| 0 | −8,0 · 10⁻²⁶ m | unter der Grenze |
+| 0,0805 | 0 | **erster Übertritt nach außen** |
+| rund 0,25 | +5,7 · 10⁻²⁶ m | größte Überschreitung |
+| 0,4783 | 0 | zurück unter die Grenze |
+| 0,7015 | 0 | **zweiter Übertritt nach außen** |
+| 1 | +6,0 · 10⁻¹⁷ m | über der Grenze |
+
+Vor diesem Bereich liegt die Ecke im ganzen Schritt unter der Grenze und steigt. In exakter Rechnung liefern die 24 Halbierungen den zweiten Übertritt, also `9,9 · 10⁻⁹ s` nach dem ersten.
+
+**Beispiel 2: Wechsel der maßgeblichen Ecke**
+
+Das Fahrzeug steht fast parallel, `θ ≈ 9,0 · 10⁻¹⁷ rad`, rollt mit `v ≈ 4,3 · 10⁻⁸ m/s` vorwärts und erhält die Eingabe rückwärts und links. Der Mittelpunkt liegt bei `y = 6,375 − 2,25 · 10⁻¹⁶ m`. Im ersten kleinsten Bereich kreuzt zuerst die vordere linke Ecke bei `0,088 · δ` nach außen, geht bei `0,442 · δ` zurück, und bei `0,951 · δ` kreuzt die hintere linke Ecke. Die Überschreitung ist `2,3 · 10⁻¹⁷ m`. Auch hier liefern die Halbierungen den späteren Übertritt, `1,4 · 10⁻⁸ s` nach dem ersten. Dieses `y` ist nicht als Zahl doppelter Genauigkeit speicherbar; das Beispiel gilt also für reelle Zahlen.
+
+##### Fall 2: früherer Übertritt in einem nur als frei geltenden Bereich
+
+`t₁` liegt in einem Bereich der zweiten Art, oder in einem früheren Zeitschritt. Zwei Ursachen sind möglich:
+
+- **2a:** Der Übertritt liegt vollständig zwischen zwei Rasterpunkten. Das ist auch bei fehlerfreier Rechnung möglich, dann bis zur Höhe `M · δ²/8 ≈ 1,0 · 10⁻¹⁵ m`.
+- **2b:** Der exakte Wert erreicht `G` auch an Rasterpunkten, der berechnete Wert liegt dort aber durch Rundung darunter. Ein solcher Übertritt kann sich über mehrere Bereiche erstrecken.
+
+**Zeit:** Es gibt keine allgemeine Schranke. Innerhalb desselben Schritts ist die Verzögerung selbstverständlich kleiner als `Δt`. Über Schritte hinweg ist sie unbegrenzt.
+
+**Beispiel 3: Übertritt zwischen zwei Rasterpunkten, Abbruch erst 10 s später**
+
+Prüfstart `x = 0`, `y = 5,337883425177891`, `θ = −0,5427651807469095`, `v = −2,389351215720989`. Alle Werte sind speicherbar. Eingabe: Bremse und rechts.
+
+| Zeitpunkt | Was geschieht |
+|---:|---|
+| 13,021311556 ms | exakter Wert erreicht `G`, bei Rasterstelle 819.230,087 |
+| 13,021316663 ms | höchster Wert, `1,1 · 10⁻¹⁶ m` über `G` |
+| Rasterstelle 819.230,730 | exakter Wert wieder unter `G` |
+| Schrittende | Ecke `5,6 · 10⁻⁵ m` unter der Grenze; das Verfahren meldet richtig nach seinen Regeln keinen Abbruch |
+
+Danach wird weiter gebremst und rechts gelenkt, das Fahrzeug steht nach 16 Schritten. Es wartet 600 Schritte ohne Eingabe. Dann fährt es rückwärts und links los. Der Abbruch erfolgt bei `10,42 s`, also rund `10,4 s` nach dem ersten exakten Übertritt.
+
+**Warum es keine Schranke gibt:** Im Stillstand ohne Eingabe ändert sich der Zustand nicht. Die 600 Warteschritte lassen sich durch jede beliebige Zahl ersetzen. Damit wird die Verzögerung größer als jede vorgegebene Zeit. Fährt das Fahrzeug nie wieder los, folgt gar kein Abbruch. ∎
+
+**Beispiel 4: Übertritt an einem Rasterpunkt, durch Rundung übersehen**
+
+Prüfstart `x = 0`, `y = 5,261279979606965`, `θ = −0,5968407257765326`, `v = −2,0552638591207457`, Eingabe vorwärts und rechts. Der exakte Wert liegt von Rasterstelle 667.423,531 bis 667.424,411 über `G`, der höchste Wert `1,8 · 10⁻¹⁶ m` darüber. Der Rasterpunkt 667.424 liegt darin. Berechnet wird dort trotzdem ein Wert `8,9 · 10⁻¹⁶ m` unter `G`. Auch hier erfolgt kein Abbruch.
+
+**Technische Bedeutung.** Die Höhen in allen Beispielen sind kleiner als der Abstand benachbarter Computerzahlen bei 7,25 (`8,9 · 10⁻¹⁶ m`).
+
+#### 4. Räumliche Schranke ohne Monotonie, für beide Fälle
+
+**Antwort auf die Prüffrage: Ja, `5,01 · 10⁻¹³ m` gilt auch für Fall 2.**
+
+**Satz 1.** Meldet das Verfahren `τ* > 0`, und ist `w` der letzte Punkt der Halbierungen mit `U(w) < G`, dann gilt:
+
+- a) Bei `τ*` liegt der exakte Wert mindestens bei `G − E`.
+- b) Von Schrittbeginn bis `w` liegt der exakte Wert unter `G + η`.
+- c) `τ* − w = δ/2²⁴ ≈ 9,5 · 10⁻¹⁶ s`.
+
+Meldet das Verfahren keinen Abbruch, gilt b) für den ganzen Schritt.
+
+*Beweis.* a) `U(τ*) ≥ G`, und `U` weicht höchstens um `E` ab. c) 24 Halbierungen eines Bereichs der Länge `δ`. Für b) wird der Weg bis `w` zerlegt:
+
+1. **Durch „Frei“ ausgeschlossene Bereiche.** Nach dem Hilfssatz ist jede Funktion dort kleiner als `max(U(a), U(b)) + E + M · (b − a)²/8 < G − ρ + E = G − E`.
+2. **Nur als frei geltende kleinste Bereiche (Fall 2).** Der rechte Rand wurde geprüft: `U < G`. Der linke Rand ist der Schrittbeginn mit `U(0) < G` oder der rechte Rand des Bereichs davor. Wegen der Reihenfolge „links zuerst“ ist dieser schon untersucht und hat ebenfalls `U < G`. An beiden Rändern ist deshalb jede exakte Funktion kleiner als `G + E`. Der Hilfssatz liefert dazwischen weniger als `G + E + M · δ²/8 = G + η`.
+3. **Der Abschnitt `[a, w]` im gefundenen Bereich (Fall 1).** `U(a) < G` und `U(w) < G`, die Länge ist höchstens `δ`. Derselbe Schluss liefert weniger als `G + η`.
+
+Der Hilfssatz wird auf jede der acht Funktionen einzeln angewendet. Er verlangt eine stetige erste Ableitung und `M` als Schranke der zweiten, aber keine Monotonie. ∎
+
+**Was Satz 1 nicht sagt:** Er begrenzt nur die Höhe. Über die Zeit zwischen `t₁` und `τ*` sagt er nichts. In Fassung 1 stand, der Abbruch liege höchstens `9,5 · 10⁻¹⁶ s` „nach dem ersten Überschreiten von 2,00 m plus `5,01 · 10⁻¹³ m`“. Das bleibt richtig, bezieht sich aber auf die **erhöhte** Schwelle und nicht auf 2,00 m.
+
+**Satz 2 (neu, nur mit Voraussetzung).** Erreicht eine Ecke die Grenze bei `t₁` mit einer seitlichen Geschwindigkeit `w₀ ≥ √(2 · M · η) ≈ 5,7 · 10⁻⁶ m/s` nach außen, und endet der Schritt nicht vor `t₁ + 2η/w₀`, dann gilt in beiden Fällen:
+
+```text
+τ* − t₁ ≤ 2 · η / w₀ + δ/2²⁴ ≤ 1,8 · 10⁻⁷ s
+```
+
+*Beweis.* Für diese Ecke gilt `u_i(t₁ + s) ≥ G + w₀ · s − M · s²/2`. Die rechte Seite erreicht `G + η` bei `s = (w₀ − √(w₀² − 2 · M · η))/M`, und das ist höchstens `2η/w₀`. Nach Satz 1 b) liegt `w` vor diesem Zeitpunkt, und ein Ausbleiben des Abbruchs wäre ein Widerspruch. Mit c) folgt die Behauptung. ∎
+
+Lange Verzögerungen setzen also voraus, dass die Ecke die Grenze fast streift oder der Schritt unmittelbar danach endet. Für solche Fälle wird keine zeitliche Zusage gemacht.
+
+#### 5. Räumliche und zeitliche Garantien im Vergleich
+
+Einstufungen: **bewiesen** = mathematisch bewiesen; **numerisch abgesichert** = numerisch mit hergeleiteter Fehlergrenze, unter A1 bis A4; **nicht garantiert** = nicht allgemein garantiert; **offen** = weiterhin offen.
+
+| Nr. | Aussage | Räumlich | Zeitlich |
+|---:|---|---|---|
+| 1 | Vorzeitige Auslösung durch Rechenfehler | höchstens `5 · 10⁻¹³ m` unter 2,00 m: **numerisch abgesichert**, akzeptiert | Wie viel früher: **nicht garantiert** |
+| 2 | Höhe eines übersehenen Übertritts, Fall 1 und Fall 2 | höchstens `5,01 · 10⁻¹³ m` über 2,00 m: **numerisch abgesichert**. Ohne Rechenfehler höchstens `1,0 · 10⁻¹⁵ m`: **bewiesen** | folgt daraus nicht |
+| 3 | Mehrere Übertritte im selben kleinsten Bereich (Fall 1) | wie Nr. 2 | Verzögerung kleiner als `δ`: **bewiesen** |
+| 4 | Übersehener Übertritt in einem früheren Bereich (Fall 2) | wie Nr. 2 | begrenzte Verzögerung: **nicht garantiert**. Beispiel 3 zeigt, dass es keine allgemeine Schranke gibt |
+| 5 | Erkennung eines späteren Übertritts | Erkannt wird er, wenn er mehr als `2 · 10⁻¹² m` über 2,00 m steigt (N1): **numerisch abgesichert**. Niedrigere: **nicht garantiert** | Abbruch spätestens `9,5 · 10⁻¹⁶ s` nach dem Erreichen von 2,00 m plus `5,01 · 10⁻¹³ m`: **numerisch abgesichert**. Gegenüber 2,00 m selbst nur mit Satz 2, sonst **nicht garantiert** |
+| 6 | Exakter Grenzkontakt zwischen zwei Rasterpunkten ohne weiteren Anstieg | Erkennung: **nicht garantiert** | Zeitpunkt: **nicht garantiert** |
+| 7 | Lässt sich der Fall aus Nr. 6 überhaupt immer entscheiden? | **offen** (FM-1) | **offen** (FM-1) |
+
+Satz 2 ist wegen `η` ebenfalls **numerisch abgesichert**.
+
+#### 6. Alternativen (nicht verbindlich)
+
+Für die räumliche Aussage ist keine Alternative nötig. Für den ersten kontinuierlichen Übertritt wurden vier Wege geprüft:
+
+| Weg | Bewertung |
+|---|---|
+| **Gesichertes Vorwärtsschreiten** | mathematisch belastbar, Vorschlag unten |
+| dieselbe Suche „links zuerst“ bis zur Tiefe 44 | verkleinert nur die Lücken zwischen Prüfpunkten, nicht den Rechenfehler; bei streifender Annäherung sehr viele Prüfpunkte |
+| Halt am Rasterpunkt ohne Halbierungen | eindeutig, aber bis `3,5 · 10⁻⁷ m` über der Grenze; verletzt `ε_sim = 10⁻⁹ m` |
+| höhere Rechengenauigkeit | verkleinert das unsichere Band, entscheidet die exakte Berührung aber nicht immer |
+
+**Gesichertes Vorwärtsschreiten.** Ab einem Zeitpunkt `t` mit `u(t) < G` wird für jede der acht Funktionen der größte Schritt berechnet, der sicher keinen Übertritt enthält:
+
+```text
+h_i = ( −u_i'(t) + √( u_i'(t)² + 2 · M · (G − u_i(t)) ) ) / M
+t  →  t + kleinstes h_i
+```
+
+**Satz.** In exakter Rechnung überspringt dieses Vorgehen nie einen Übertritt und nähert sich dem ersten Erreichen von `G` beliebig genau, auch bei bloßer Berührung und bei mehreren Übertritten.
+
+*Beweis.* Aus E1 und E2 folgt `u_i(t + s) ≤ u_i(t) + u_i'(t) · s + M · s²/2`. Die rechte Seite bleibt für `s < h_i` unter `G`, solange `h_i` ihre erste positive Nullstelle zu `G` ist. Also liegt vor `t + h` kein Übertritt. Die Zeitpunkte wachsen und bleiben höchstens beim ersten Erreichen von `G`. Lägen sie im Grenzwert davor, bliebe `G − u` größer als null und `h` damit über einer festen positiven Länge; das widerspricht der Annäherung. ∎
+
+Mit Computerzahlen endet das Vorgehen, sobald `G − U` höchstens `ρ` ist. Es liefert dann einen Zeitpunkt `t_L`, vor dem sicher kein exakter Übertritt liegt. Zwischen `t_L` und dem Übertritt bleibt das bekannte unsichere Band. Der Abbruch darf nicht schon bei `t_L` erfolgen, weil der exakte Wert dort bis zu `1,5 · 10⁻¹² m` unter 2,00 m liegen kann. Das wäre mehr als akzeptiert. Nach `t_L` folgt daher die bisherige Suche.
+
+| Anforderung an die Alternative | Erfüllt? |
+|---|---|
+| erster kontinuierlicher Übertritt | in exakter Rechnung ja, als Grenzwert. Mit Computerzahlen nur bis auf das unsichere Band |
+| akzeptierte Fehlertoleranz | ja, unverändert, wenn die bisherige Suche ab `t_L` folgt |
+| keine Korrektur der Position | ja, die Lage bleibt auf der berechneten Bahn |
+| D28 und D30 | vereinbar, im selben Umfang wie bisher |
+| dokumentierte Grenzen A1 bis A4, FM-1 | gelten unverändert |
+
+**Einordnung:** Das Vorwärtsschreiten ist ein nicht verbindlicher Optimierungsvorschlag und kein Teil des Änderungsvorschlags. Es liefert eine zusätzliche gesicherte Untergrenze, beseitigt die offene Frage FM-1 aber nicht.
+
+#### 7. Änderungsvorschlag 1, überarbeitet, für `simulation-entwurf-4.md`
+
+**VORSCHLAG, NICHT UMGESETZT, NICHT FREIGEGEBEN.** Die Datei ist unverändert. Dieser Vorschlag ersetzt den aus Fassung 1. Verfahren und Toleranz ändern sich nicht.
+
+**V1. Einordnung vorweg.** In der Tabelle nach der Zeile „C“ einfügen:
+
+> | **zeitliche Aussagen** | Die Grenzen unter B sind räumlich. Eine Verzögerung kleiner als `δ` ist nur bei mehreren Übertritten im selben kleinsten Bereich bewiesen | sonst keine allgemeine Schranke, siehe Punkt 5 |
+
+**V2. Punkt 2, Aufzählung „Kleinster Bereich“.** Bisher:
+
+> Ist `U(b) ≥ G`, liegt der Übertritt in diesem Bereich. Sonst gilt er als frei.
+
+Neu:
+
+> Ist `U(b) ≥ G`, wird der Abbruch in diesem Bereich eingegrenzt. Sonst gilt er als frei. Anders als bei der Prüfung „Frei“ ist damit nicht bewiesen, dass er keinen Übertritt enthält. Ein Übertritt bis zur Höhe aus dem Satz zur räumlichen Schranke ist möglich.
+
+**V3. Punkt 2, Schritt 3.** Anfügen nach:
+
+> `τ*` ist der zuletzt gefundene Punkt mit `U ≥ G`.
+
+Neuer Text:
+
+> Die Halbierungen setzen nur `U < G` am Anfang und `U ≥ G` am Ende voraus. Sie setzen keine Monotonie voraus. Sie finden nicht zwingend den ersten kontinuierlichen Grenzübertritt.
+
+**V4. Punkt 2, nach dem Beweis des bestehenden Satzes.** Einfügen:
+
+> **Satz zur räumlichen Schranke (Art B, ohne Monotonie).** Sind die Voraussetzungen A1 bis A4 erfüllt, liegt der exakte Wert vor dem letzten Punkt der Halbierungen mit `U < G` weniger als `5,01 · 10⁻¹³ m` über 2,00 m. Ohne Abbruch gilt das für den ganzen Schritt. Bei `τ*` liegt er höchstens `5 · 10⁻¹³ m` unter 2,00 m.
+>
+> *Beweis.* In Bereichen, die durch „Frei“ ausgeschlossen sind, bleibt jeder exakte Wert unter `G`. In jedem anderen übergangenen kleinsten Bereich und vor dem letzten Punkt mit `U < G` im gefundenen Bereich ist `U` an beiden Rändern kleiner als `G`, der exakte Wert dort also kleiner als `G + ρ/2`. Nach dem Hilfssatz kommt dazwischen höchstens `M · δ²/8` hinzu. Der untere Wert folgt aus `U(τ*) ≥ G` und Punkt 6. ∎
+
+**V5. Punkt 5, Absatz „Zeitpunkt“.** Der Absatz bleibt. Danach einfügen:
+
+> **Verzögerung gegenüber dem ersten Übertritt.** Zwei Fälle sind zu trennen:
+>
+> | Fall | Räumliche Höhe des übergangenen Übertritts | Zeitliche Verzögerung |
+> |---|---|---|
+> | 1: mehrere Übertritte im selben kleinsten Bereich | unter `5,01 · 10⁻¹³ m` | kleiner als `δ` |
+> | 2: früherer Übertritt in einem nur als frei geltenden kleinsten Bereich | unter `5,01 · 10⁻¹³ m` | **nicht allgemein begrenzt**; der Abbruch kann Schritte später folgen oder ausbleiben |
+>
+> Aus der kleinen räumlichen Höhe folgt keine kurze Verzögerung.
+
+**V6. Punkt 7, Tabelle.** Eine Zeile hinzufügen:
+
+> | übersteigt 2,00 m um höchstens `2 · 10⁻¹² m`, sinkt wieder und steigt später erneut darüber | Der erste Übertritt wird **nicht zuverlässig** erkannt. Der spätere wird erkannt, wenn er um mehr als `2 · 10⁻¹² m` steigt. Zur Verzögerung siehe Punkt 5 |
+
+**V7. Punkt 8, nach G3.** Einfügen:
+
+> - **G4 – Erster kontinuierlicher Übertritt.** Es ist nicht garantiert, dass `τ*` der erste exakte Übertritt ist. Das ist eine Grenze des Nachweises und keine Änderung der Produktregeln. D28 verlangt weiterhin den ersten Zeitpunkt, D30 weiterhin den Abbruch bei `d_max(t) ≥ 2,00 m`.
+
+**V8. Punkt 8, Forschungsfrage.** Bisher:
+
+> Lässt sich für alle Bahnen, auch bei exakter Berührung, entscheiden, ob 2,00 m erreicht wird? Der Arbeitsbericht führt sie als Forschungsmeilenstein FM-1.
+
+Neu:
+
+> Forschungsmeilenstein FM-1 umfasst zwei Teile:
+>
+> - **FM-1a – Ob:** Lässt sich für alle Bahnen, auch bei exakter Berührung, entscheiden, ob 2,00 m erreicht wird?
+> - **FM-1b – Wann:** Lässt sich für alle Bahnen der erste Zeitpunkt bestimmen, zu dem 2,00 m erreicht wird, oder die Verzögerung des Abbruchs ihm gegenüber begrenzen? Für das beschriebene Verfahren ist die Antwort nein. Offen ist, ob ein anderes Verfahren das leisten kann.
+
+**V9. Punkt 9, Tabelle zur Abgrenzung.** In der Spalte „Exakter Grenzkontakt (FM-1)“ bisher:
+
+> möglicherweise kein Abbruch, obwohl der exakte Wert 2,00 m erreicht
+
+Neu:
+
+> möglicherweise kein Abbruch oder ein Abbruch erst bei einem späteren Übertritt, obwohl der exakte Wert 2,00 m schon erreicht hat; die Verzögerung ist nicht allgemein begrenzt
+
+**Zusatz, nicht notwendig:** Satz 2 aus Abschnitt 4 könnte in Punkt 5 ergänzt werden. Er zeigt, dass lange Verzögerungen nur bei fast streifender Annäherung oder unmittelbar vor dem Schrittende möglich sind.
+
+#### 8. Auswirkungen
+
+| Punkt | Auswirkung |
+|---|---|
+| numerischer Nachweis N1 bis N3 | bleibt gültig, keine dieser Aussagen verwendet Monotonie |
+| akzeptierte vorzeitige Auslösung | unverändert höchstens `5 · 10⁻¹³ m` |
+| `d_max` an der Halteposition | unverändert |
+| Lage auf der Bahn gegenüber dem ersten Übertritt | Fall 1: höchstens `3,2 · 10⁻⁷ m` weiter. **Fall 2: keine allgemeine Schranke** |
+| Laufzeit | unverändert, das Verfahren ändert sich nicht |
+| QA-39 | Die Sollwerte gelten weiter. Bei a) und b) überquert die Ecke die Grenze mit weit mehr als `5,7 · 10⁻⁶ m/s`. Teil g) prüft nur räumlich und passt dazu |
+| Testziel von QA-39 | „am ersten Zeitpunkt“ ist für fast streifende Bahnen mehr, als das Verfahren garantiert. Ein Hinweis in `product-entwurf-4.md` wäre sinnvoll, ist aber nicht Teil dieses Auftrags |
+
+Die Optimierungsvorschläge O1 (gesichertes Vorwärtsschreiten) und O2 (Laufzeit bei exakt paralleler Fahrt) aus Fassung 1 bleiben unverbindlich und sind nicht Teil des Änderungsvorschlags.
+
+#### 9. Konsistenzprüfung
+
+| Nr. | Frage | Ergebnis |
+|---:|---|---|
+| 1 | Deckt der Beweis der räumlichen Schranke beide Fälle ab? | **Ja.** Beweisteil 2 behandelt Fall 2, Teil 3 behandelt Fall 1 |
+| 2 | Ist jede zeitliche Aussage richtig begrenzt oder als unbegrenzt gekennzeichnet? | **Ja.** `δ` nur im Fall 1, keine Schranke im Fall 2, Satz 2 nur mit seiner Voraussetzung |
+| 3 | Bleibt die vorzeitige Auslösung bei höchstens `5 · 10⁻¹³ m`? | **Ja.** Sie hängt nur vom Wert bei `τ*` ab |
+| 4 | Sind D28, D30 und D40 richtig wiedergegeben? | **Ja,** mit `docs/decisions.md` verglichen. Eine Auslegungsfrage zu D40 steht unten |
+| 5 | Passt FM-1 zu den neuen Erkenntnissen? | **Erst mit V8.** Die bisherige Fassung fragt nur, ob 2,00 m erreicht wird, nicht wann |
+
+**Verhältnis zu den Entscheidungen:**
+
+- **D28** verlangt, den ersten Zeitpunkt zu erkennen. Das Verfahren leistet das nicht für jede Bahn. D28 wird dadurch nicht geändert.
+- **D30** verlangt den Abbruch bei `d_max(t) ≥ 2,00 m`. Das bleibt die Regel. Auch die Abweichungen nach oben sind Grenzen des Nachweises, keine neue Schwelle.
+- **D40** lässt den numerischen Nachweis mit hergeleiteter Fehlergrenze für Stufe 1 genügen und hält den exakten Grenzkontakt als FM-1 offen. Die unbegrenzte Verzögerung im Fall 2 nennt D40 nicht ausdrücklich.
+- **Die akzeptierte Toleranz** betrifft nur die vorzeitige Auslösung. Sie deckt einen verspäteten Abbruch nicht ab.
+
+**Auslegungsfrage an den Projektinhaber:** Gilt D40 auch für die zeitlich nicht begrenzte Verzögerung im Fall 2? Der Product Manager hält das für naheliegend, weil sie aus demselben Band um 2,00 m entsteht wie der exakte Grenzkontakt. Entschieden ist es nicht.
+
+#### 10. Weiterhin offene mathematische Fragen
+
+1. **FM-1a:** Lässt sich für alle Bahnen entscheiden, ob 2,00 m erreicht wird, auch bei exakter Berührung?
+2. **FM-1b:** Kann ein Verfahren für alle Bahnen den ersten Zeitpunkt bestimmen oder die Verzögerung begrenzen?
+3. **Erreichbarkeit:** Kann eine Fahrt ab dem normalen Ausgangszustand in eine Lage wie in den Beispielen 1, 3 oder 4 kommen? Gezeigt ist es nur mit Prüfstart. Beispiel 2 gilt nur für reelle Zahlen.
+4. **Ganze Fahrten:** Wie stark weicht die berechnete Fahrt über viele Schritte von der gedachten exakten Fahrt ab (G2)?
+
+**Forschungsfortschritt:** Die räumliche Schranke ist jetzt ohne Monotonie für beide Fälle bewiesen. Für das beschriebene Verfahren ist gezeigt, dass es keine allgemeine zeitliche Schranke gibt. Satz 2 grenzt ein, unter welcher Voraussetzung es doch eine gibt.
+
+**Grenzen der Beispiele:** Die exakten Werte wurden mit 70 bis 90 Dezimalstellen berechnet. Beispiele 3 und 4 zeigen das Verhalten des Rechenmodells des Product Managers. Eine andere Umsetzung kann im Bereich der letzten Nachkommastelle anders runden.
+
+#### 11. Änderungen gegenüber Fassung 1
+
+- Fall 1 und Fall 2 sind getrennt, mit je eigener Aussage zu Ort und Zeit. Fassung 1 erwähnte Fall 2 nur in einem Satz, und der Änderungsvorschlag nannte ihn nicht.
+- Die Auswirkung auf die Halteposition war unvollständig. `3,2 · 10⁻⁷ m` gilt nur im Fall 1.
+- Neu sind Beispiele 3 und 4, Satz 2, die Vergleichstabelle, die Konsistenzprüfung und die Auslegungsfrage zu D40.
+- G4 und FM-1 sind genauer gefasst. Der Änderungsvorschlag ist vollständig neu geschrieben.
+
+### Besprochen und entschieden
+
+Keine neue Entscheidung.
+
+### Annahmen und Vorschläge
+
+- Änderungsvorschlag 1 mit V1 bis V9.
+- Aufteilung von FM-1 in FM-1a und FM-1b als Vorschlag.
+
+### Offene Punkte
+
+1. Freigabe von Änderungsvorschlag 1.
+2. Auslegung von D40 für Fall 2.
+3. Die mathematischen Fragen aus Abschnitt 10 des Prüfberichts.
+4. Die offenen Punkte der vorigen Einträge bestehen weiter.
+
+### Rückfragen und Folgeentscheidungen
+
+- Gilt D40 auch für die zeitlich nicht begrenzte Verzögerung im Fall 2?
+- Soll Änderungsvorschlag 1 in `simulation-entwurf-4.md` übernommen werden?
+
+### Änderungsbedarf an bestehenden Dateien
+
+- `specs/simulation-entwurf-4.md`, 4.5: V1 bis V9.
+- `specs/product-entwurf-4.md`, QA-39, Testziel: Hinweis auf fast streifende Bahnen, nur als Anregung.
+
+### Testergebnisse
+
+Keine Produkttests. Beispiele 3 und 4 wurden mit dem Rechenmodell und mit einer zweiten Rechnung auf 70 Dezimalstellen bestimmt, beide außerhalb des Repositorys.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `b4db0f6`, unverändert).
+4. Vorschläge gekennzeichnet: erfüllt.
+5. Spezifikationen und Entscheidungen unverändert: erfüllt, mit `git` verglichen.
+6. Grenzen und offene Fragen dokumentiert: erfüllt.
+7. Keine Produktentscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach den Rechnungen angelegt, nicht zu Sitzungsbeginn.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält den Prüfbericht, bleibt offen.
