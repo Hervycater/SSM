@@ -51,10 +51,10 @@ Der Projektinhaber hat diese Entscheidungen am 02.01.2027 getroffen. Status alle
 | D34 | TF-05 | Gehaltener Richtungswechsel | Bleibt die Gegenrichtung gedrückt, beschleunigt das Fahrzeug nach vollständigem Abbremsen in die neue Richtung. | `specs/car.md`, 4.3 |
 | D35 | TF-06 | Tempo bei Pause und Abbruch | Die Geschwindigkeit bleibt bei Pause und Abbruch erhalten. | `specs/simulation.md`, 4.7 |
 | D36 | TF-08 | Ausgangsbedingungen für QA | QA prüft mit eindeutigen Ausgangsbedingungen. | `specs/simulation.md`, 4.8 und 7 |
-| D37 | TF-09 | Geschwindigkeitsanzeige | Die Geschwindigkeit wird mit Vorzeichen angezeigt, negative Werte blau, positive gelb. | `specs/ui.md`, 4.6 |
+| D37 | TF-09 | Geschwindigkeitsanzeige | Die Geschwindigkeit wird mit Vorzeichen angezeigt. Die Anzeige ist bei positiven Werten gelb und bei negativen Werten blau hinterlegt. Im Stillstand ist keine farbige Hinterlegung vorgeschrieben. | `specs/ui.md`, 4.6 |
 | D38 | TF-10 | Zeitschritt | Die Simulation rechnet mit einem festen Zeitschritt von 1/60 Sekunde. | `specs/product.md`, 6.3 |
 | D39 | TF-11 | Zugriff für QA | QA-Agenten erhalten lesenden Zugriff und keine Entscheidungsbefugnis. | `specs/ui.md`, 4.9 |
-| D40 | TF-07 | Nachweis der 2-Meter-Regel | Der Nachweis für die berechnete Bewegungsbahn genügt. Ein Forschungsmeilenstein entfällt. | `specs/simulation.md`, 4.5 |
+| D40 | TF-07 | Nachweis der 2-Meter-Regel | Der numerische Nachweis mit hergeleiteter Fehlergrenze für die berechnete Bewegungsbahn genügt für Ausbaustufe 1. Die offene Frage zum exakten Grenzkontakt ist Forschungsmeilenstein FM-1 und ein projektübergreifendes Learning. Sie hält die Umsetzung nicht auf. | `specs/simulation.md`, 4.5 |
 | D41 | TF-05 | Gehaltene Tasten beim Start | Eine beim Klick auf „Start“ schon gehaltene Taste wirkt sofort. Das gilt ebenso bei „Fortsetzen“ und beim Start nach einem Neustart. Nach einem Fokusverlust muss neu gedrückt werden. | `specs/simulation.md`, 4.3 |
 
 TF-12 bestätigt die Mindestauflösung aus D11 und braucht keinen eigenen Eintrag.
