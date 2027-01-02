@@ -2644,7 +2644,7 @@ Keine Produkttests. Ein Textvergleich der Versionen 0.3 und 0.4 ohne TF-Nummern 
 
 ## 2027-01-02_13-50_product-manager_letzte-korrekturen-spezifikationen
 
-**Status:** laufend  
+**Status:** abgeschlossen  
 **Arbeitsauftrag (Wortlaut) und Bezug:**  
 Bezug: Pull Request #9.
 
@@ -2821,4 +2821,105 @@ Bezug: Pull Request #9.
 >
 > **Der Product Manager meldet die Arbeit nach Abschluss zur erneuten Prüfung und Freigabe durch den Projektinhaber. Eine eigenständige Freigabe durch den Product Manager ist ausgeschlossen.**
 
-**Abbruchgrund und nächster Schritt:** In Arbeit. Nächster Schritt: Korrekturen in den drei Dateien `-entwurf-4.md`.
+**Abbruchgrund und nächster Schritt:** Entfällt. Nächster Schritt ist die erneute Prüfung und Freigabe durch den Projektinhaber.
+
+### Erledigt
+
+**1. Vorgenommene Änderungen** (Version 0.4.1, direkt in den drei beauftragten Dateien)
+
+| Datei | Abschnitt | Änderung |
+|---|---|---|
+| `ui-entwurf-4.md` | 4.3 | Anforderung für 1280 × 560 entfernt, Messweise der Fensterfläche benannt |
+| `ui-entwurf-4.md` | 7, Nr. 9 | Kriterium auf 1280 × 720 umgestellt |
+| `product-entwurf-4.md` | 2 | Kennzeichnung `[E: Toleranz]` ergänzt |
+| `product-entwurf-4.md` | 3 | veralteter Hinweis ersetzt; Tabelle stimmt mit `docs/decisions.md` überein |
+| `product-entwurf-4.md` | 6.7, 9.1 | zulässige vorzeitige Auslösung und Genauigkeitsprüfung ergänzt |
+| `product-entwurf-4.md` | QA-26 | nur noch 1280 × 720, drei statt sechs Durchläufe |
+| `product-entwurf-4.md` | QA-27 | Größen 1280 × 720, 1600 × 900, 1440 × 720, 1280 × 720 |
+| `product-entwurf-4.md` | QA-35 | Ausgangslage auf Fensterfläche 1280 × 720 präzisiert, Kriterium unverändert |
+| `product-entwurf-4.md` | QA-39 | Teile d) bis h) zur Fehlergrenze ergänzt |
+| `simulation-entwurf-4.md` | 4.5, Einordnung, Punkt 7 | vorzeitige Auslösung vom exakten Grenzkontakt getrennt |
+| `simulation-entwurf-4.md` | 4.5, Punkt 9 | neu: Entscheidung, Herleitung, Voraussetzungen, Prüfung, Abgrenzung |
+| `simulation-entwurf-4.md` | 7, 8 | Verweise ergänzt |
+
+Jede der drei Dateien listet ihre Korrekturen am Anfang auf.
+
+**2. `road-entwurf-2.md`:** unverändert und inhaltlich weiterhin konsistent.
+
+**3. `car-entwurf-2.md`:** unverändert und inhaltlich weiterhin konsistent. Die Herleitung der Fehlerschranke in 4.6 wurde nachgerechnet.
+
+Beide nennen in Verweisen noch `product-entwurf-2.md`, `simulation-entwurf-2.md` und `ui-entwurf-2.md`. Die Abschnittsnummern stimmen, und `product-entwurf-4.md`, Abschnitt 3 erklärt, dass die Fassungen `-entwurf-4.md` gemeint sind. Notwendig wird eine Korrektur, sobald die endgültigen Dateinamen feststehen: in `road` in Grundlage, 4.1, 4.4 und 5, in `car` in Grundlage, 4.7, 5 und 7.
+
+**4. Fehlergrenze der vorzeitigen Auslösung**
+
+- **Herkunft:** Die Angabe `5 · 10⁻¹³ m` stammt aus den Entwürfen des Product Managers. Der Bericht des Simulations-Agenten zu O1-001 enthält sie nicht.
+- **Ergebnis:** als obere Schranke bestätigt, unter den genannten Voraussetzungen. Die hergeleitete Schranke ist `1,4 · 10⁻¹³ m`; `5 · 10⁻¹³ m` ist die nach oben gerundete Grenze.
+- **Vergleich auf 34 Dezimalstellen:** größte beobachtete vorzeitige Abweichung `1,3 · 10⁻¹⁵ m` in 4.000 zufälligen Schritten und 1.800 Läufen um Umkehrpunkte. Das stützt die Herleitung, ersetzt sie aber nicht.
+- **Voraussetzungen:** Zahlen doppelter Genauigkeit, Formeln aus `car-entwurf-2.md`, 4.6, Annahmen A1 bis A4, Betrachtung je Schritt.
+
+**5. Ergänzung zum Forschungsmeilenstein FM-1**
+
+- Die vorzeitige Auslösung gehört **nicht** zu FM-1. Sie ist begrenzt, prüfbar und akzeptiert.
+- FM-1 umfasst nur den umgekehrten Fall: Der exakte Wert erreicht 2,00 m oder übersteigt es um höchstens `2 · 10⁻¹² m`, und es wird möglicherweise nicht abgebrochen.
+- Die neue Vergleichsrechnung belegt, dass dieser Fall vorkommt: 2 der 1.800 Läufe wurden nicht abgebrochen, obwohl der exakte Wert um bis zu `1,8 · 10⁻¹⁶ m` über 2,00 m lag.
+
+**6. Konsistenzprüfung**
+
+| Frage aus dem Auftrag | Ergebnis |
+|---|---|
+| Verweise auf D1 bis D44 | stimmen |
+| TF-13 bis TF-16 | überall nach der verbindlichen Zuordnung |
+| 1280 × 720 | durchgängig; 1280 × 560 kommt in den maßgeblichen Dateien nicht mehr vor |
+| QA-Fälle | 40 vollständig, 0 teilweise, 0 offen; alle 13 Angaben je Fall vorhanden |
+| Ausgangsbedingungen | für alle 40 Fälle dokumentiert |
+| Übereinstimmung der fünf Dateien | keine inhaltlichen Widersprüche gefunden |
+| Vorschläge und Entscheidungen | unterscheidbar über `[TV]`, `[P]` und `[E]` |
+| Veraltete Verweise | nur Dateinamen in `road` und `car`, siehe oben |
+
+### Besprochen und entschieden
+
+- **Entscheidung des Projektinhabers:** Eine vorzeitige Abbruchauslösung innerhalb der hergeleiteten Fehlergrenze wird unter fünf Bedingungen akzeptiert. D30 bleibt unverändert.
+- Die Mindestauflösung ist 1280 × 720. Kleinere Fenstergrößen müssen nicht unterstützt werden.
+
+### Annahmen und Vorschläge
+
+- „1280 × 720“ wird an der Fensterfläche gemessen, in der die Seite erscheint. Folge: Auf einem Bildschirm mit genau 1280 × 720 ist diese Fläche kleiner, weil Browser und Betriebssystem Platz brauchen. Dafür gibt es dann keine Zusage.
+- QA-35 wurde auf dieselbe Messweise umgestellt, sonst würde dort eine kleinere Fensterfläche verlangt.
+- Die Korrekturen stehen direkt in den Dateien `-entwurf-4.md`, weil der Auftrag diese Dateien nennt.
+
+### Offene Punkte
+
+1. Freigabe der fünf Entwürfe und endgültige Dateinamen (Projektinhaber).
+2. Bestätigung der Messweise für 1280 × 720 durch die Freigabe von TV-25.
+3. Forschungsmeilenstein FM-1 bleibt offen und hält die Umsetzung nicht auf (D40).
+4. Die Entscheidung zur Toleranz hat keine Nummer in `docs/decisions.md`.
+5. `docs/architecture.md` ist noch leer.
+
+**Technische Einschränkungen:** vorzeitiger Abbruch bis `5 · 10⁻¹³ m` unter 2,00 m möglich; exakter Grenzkontakt nicht zuverlässig erkannt; Genauigkeit von Sinus und Kosinus je Browser noch zu prüfen; keine Schranke für die angesammelte Abweichung ganzer Fahrten; nachgewiesen ist das Verfahren, nicht ein Programm.
+
+### Rückfragen und Folgeentscheidungen
+
+Keine, die die Freigabe aufhalten.
+
+### Änderungsbedarf an bestehenden Dateien
+
+- `docs/decisions.md` (Stand `b4db0f6`): keine Abweichung zu den Entwürfen gefunden.
+- README: Dateinamen und Status der fünf Spezifikationen bei der Freigabe anpassen.
+
+### Testergebnisse
+
+Keine Produkttests, weil es keine Anwendung gibt. Geprüft wurden die Dokumente per Skript und die Fehlergrenze mit Rechenmodellen außerhalb des Repositorys.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur drei beauftragte Dateien und dieser Bericht geändert: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt (Stand `b4db0f6`).
+4. Spezifikationen als Entwurf gekennzeichnet: erfüllt.
+5. Ältere Entwürfe, freigegebene Spezifikationen, README und Entscheidungen unverändert: erfüllt.
+6. Einschränkungen und offene Punkte dokumentiert: erfüllt.
+7. Keine Produktentscheidung getroffen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht zu Sitzungsbeginn angelegt, vollständig und committet: erfüllt.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält die Änderungen, bleibt offen, keine eigene Freigabe.

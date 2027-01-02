@@ -1,13 +1,23 @@
 # Technische Spezifikation – Simulation
 
-**Status: ENTWURF – Version 0.4 – NICHT FREIGEGEBEN**
+**Status: ENTWURF – Version 0.4.1 – NICHT FREIGEGEBEN**
 
 **Dokument:** `specs/simulation-entwurf-4.md`  
 **Vorgänger:** `specs/simulation-entwurf-3.md` (Version 0.3), unverändert erhalten  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1  
 **Grundlage:** `specs/product-stufe-1.1.md` (Version 1.1), 5.6, 5.7, 6, 7.2; `docs/decisions.md`, D27 bis D30, D34 bis D36, D40 und D41; Querschnittsregeln in `specs/product-entwurf-4.md`, Abschnitt 6; Geometrie in `specs/road-entwurf-2.md`; Bewegung in `specs/car-entwurf-2.md`. Kennzeichnungen siehe `specs/product-entwurf-4.md`, Abschnitt 2.
 
-## Änderungen gegenüber Version 0.3
+## Korrekturen in Version 0.4.1
+
+Grundlage: Arbeitsauftrag des Projektinhabers vom 02.01.2027, „Letzte Korrekturen“.
+
+| Stelle | Korrektur |
+|---|---|
+| 4.5, Einordnung und Punkt 7 | vorzeitige Auslösung vom exakten Grenzkontakt getrennt |
+| 4.5, Punkt 9 | neu: Entscheidung, Herleitung, Voraussetzungen, Prüfung und Abgrenzung der vorzeitigen Auslösung |
+| 7, 8 | Verweise ergänzt |
+
+## Änderungen von Version 0.3 zu 0.4
 
 Nur die Nummern der Fragen (TF) und die Verweise wurden angepasst. Regeln, Vorschläge, Werte und QA-Fälle sind inhaltlich unverändert. Die inhaltlichen Änderungen von Version 0.2 zu 0.3 stehen in der Vorgängerdatei.
 
@@ -86,8 +96,8 @@ Der Nachweis in diesem Abschnitt ist ein **numerischer Nachweis mit hergeleitete
 | Art | Was sie hier umfasst | Gültigkeit |
 |---|---|---|
 | **A – mathematisch exakt bewiesen** | Hilfssatz über den Bereich zwischen zwei Zeitpunkten; Schranke `M`; Satz, dass das Verfahren den ersten Rasterpunkt mit berechnetem `U ≥ G` findet, sofern die Fehlerschranke gilt | unter den genannten Voraussetzungen ohne Ausnahme |
-| **B – numerisch mit hergeleiteter Fehlergrenze** | Jeder Übertritt von mehr als `2 · 10⁻¹² m` wird erkannt; die Halteposition liegt höchstens `10⁻¹² m` über der Grenze | je Zeitschritt, unter den Annahmen A1 bis A4 |
-| **C – nicht vollständig abgesichert** | Bahnen, deren höchster Wert weniger als `2 · 10⁻¹² m` von 2,00 m entfernt ist, darunter der exakte Grenzkontakt zwischen zwei Prüfzeitpunkten | keine Garantie, siehe Punkte 7 und 8 |
+| **B – numerisch mit hergeleiteter Fehlergrenze** | Jeder Übertritt von mehr als `2 · 10⁻¹² m` wird erkannt; die Halteposition liegt höchstens `10⁻¹² m` über der Grenze; ein vorzeitiger Abbruch liegt höchstens `5 · 10⁻¹³ m` darunter (Punkt 9) | je Zeitschritt, unter den Annahmen A1 bis A4 |
+| **C – nicht vollständig abgesichert** | Bahnen, deren höchster Wert 2,00 m genau erreicht oder um höchstens `2 · 10⁻¹² m` übersteigt, darunter der exakte Grenzkontakt zwischen zwei Prüfzeitpunkten | keine Garantie, siehe Punkte 7 und 8 |
 
 Eine universelle Garantie „jeder Kontakt mit exakt 2,00 m wird erkannt“ wird **nicht** gegeben, weil sie nicht nachgewiesen ist.
 
@@ -209,7 +219,7 @@ Die Reserve `ρ` wird beim Ausschließen eines Bereichs aufgeschlagen. Rundungsf
 | steigt nach dem Kontakt um mehr als `2 · 10⁻¹² m` über 2,00 m | **ja**, nach N1 |
 | berührt genau 2,00 m und sinkt sofort wieder | **nicht zuverlässig.** Beide benachbarten Rasterpunkte können rechnerisch unter 2,00 m liegen; dann läuft die Simulation weiter |
 | übersteigt 2,00 m um höchstens `2 · 10⁻¹² m` und sinkt wieder | **nicht zuverlässig**, aus demselben Grund |
-| bleibt um weniger als `5 · 10⁻¹³ m` unter 2,00 m | Ein Abbruch ist durch Rundung möglich, obwohl der exakte Wert die Grenze nicht erreicht |
+| bleibt um weniger als `5 · 10⁻¹³ m` unter 2,00 m | Ein Abbruch ist durch Rundung möglich, obwohl der exakte Wert die Grenze nicht erreicht. Das ist die akzeptierte vorzeitige Auslösung, siehe Punkt 9 |
 
 Die Antwort auf die Frage, ob ein exakter Grenzkontakt zwischen zwei Prüfzeitpunkten zuverlässig erkannt wird, lautet also: **nein**. Zuverlässig erkannt wird er nur, wenn `d_max` danach um mehr als `2 · 10⁻¹² m` weiter steigt.
 
@@ -231,6 +241,50 @@ Nicht abgesichert sind:
 **Warum eine vollständige Garantie mit diesem Verfahren nicht möglich ist:** Berechnet wird mit Zahlen endlicher Genauigkeit. Liegt der exakte höchste Wert näher an 2,00 m als der Rechenfehler, unterscheidet die Rechnung „genau erreicht“ nicht von „knapp verfehlt“. Mehr Halbierungen oder mehr Nachkommastellen verkleinern dieses Band, beseitigen es aber nicht.
 
 **Forschungsfrage (offen, nicht Teil der Umsetzung von Stufe 1):** Lässt sich für alle Bahnen, auch bei exakter Berührung, entscheiden, ob 2,00 m erreicht wird? Der Arbeitsbericht führt sie als Forschungsmeilenstein FM-1.
+
+#### 9. Akzeptierte vorzeitige Auslösung
+
+**Entscheidung** **[E: Toleranz]**: Der Projektinhaber akzeptiert eine vorzeitige Abbruchauslösung innerhalb der hergeleiteten Fehlergrenze. Das ist eine technische Einschränkung der Umsetzung. Die Produktregel D30 bleibt unverändert: Abbruch bei `d_max(t) ≥ 2,00 m`. Andere oder größere Abweichungen sind damit nicht erlaubt.
+
+**Aussage.** Meldet die Simulation bei `τ*` einen Abbruch, liegt der exakte Wert dort höchstens `5 · 10⁻¹³ m` unter 2,00 m.
+
+**Herleitung.** Ein Abbruch setzt voraus, dass der berechnete Wert `U(τ*) ≥ G` ist (Punkt 2). Nach Punkt 6 weicht `U` vom exakten Wert höchstens um `E` ab. Der exakte Wert ist deshalb mindestens `G − E`. Die Suchauflösung `δ` spielt dabei keine Rolle, weil nur der Wert an diesem einen Punkt zählt.
+
+| Größe | Wert | Art |
+|---|---:|---|
+| hergeleitete Schranke für `E`, Summe aus Punkt 6 | 1,4 · 10⁻¹³ m | numerisch hergeleitet, unter den Voraussetzungen unten |
+| zugelassene Grenze `ρ/2` | 5 · 10⁻¹³ m | gerundet nach oben, rund 3,5-facher Abstand zur hergeleiteten Schranke |
+| größte beobachtete vorzeitige Abweichung | 1,3 · 10⁻¹⁵ m | Messwert aus einer Stichprobe, kein Beweis |
+
+**Prüfung der Angabe `5 · 10⁻¹³ m`.** Die Angabe stammt aus diesem Entwurf, nicht aus dem Bericht des Simulations-Agenten zu O1-001. Sie wurde nicht ungeprüft übernommen: Die Summe in Punkt 6 wurde nachgerechnet, und das Verfahren wurde mit einer zweiten Rechnung auf 34 Dezimalstellen verglichen.
+
+| Vergleichsrechnung | Ergebnis |
+|---|---|
+| 4.000 zufällige Schritte nahe der Grenze, 3.967 Abbrüche einschließlich Starts jenseits der Grenze | größte Abweichung von `U` 1,6 · 10⁻¹⁵ m; frühester Abbruch 1,3 · 10⁻¹⁵ m unter 2,00 m |
+| 1.800 Läufe um 150 Umkehrpunkte nahe 2,00 m | 98 vorzeitige Abbrüche, höchstens 1,0 · 10⁻¹⁵ m darunter; kein Abbruch bei höchsten Werten um `5 · 10⁻¹³ m` oder mehr unter 2,00 m |
+| Sinus und Kosinus an 20.000 Winkeln, Node.js 22 | größter Fehler 9 · 10⁻¹⁷ |
+
+Die Grenze ist damit als obere Schranke bestätigt, soweit die Voraussetzungen gelten. Die tatsächlichen Abweichungen sind viel kleiner.
+
+**Voraussetzungen und Grenzen:**
+
+- Es gelten A1 bis A4. Besonders A4 ist je Umgebung zu prüfen.
+- Gerechnet wird mit Zahlen doppelter Genauigkeit und mit den Formeln aus `car-entwurf-2.md`, 4.6. Eine andere Umsetzung braucht eine eigene Herleitung.
+- Verglichen wird mit der exakten Bahn desselben Schritts ab dem gespeicherten Zustand. Für die über eine ganze Fahrt angesammelte Abweichung gilt die Grenze nicht (G2).
+- Die Grenze ist räumlich. Wie viel früher der Abbruch **zeitlich** liegt, ist nicht einheitlich begrenzt (Punkt 5). Kehrt das Fahrzeug knapp unter 2,00 m um, hätte es die Grenze ohne Abbruch gar nicht erreicht.
+
+**Prüfung durch QA:** QA-39, Teile d) bis h), in `product-entwurf-4.md`, 9.2. Eine Überschreitung von `5 · 10⁻¹³ m` ist ein Befund.
+
+**Abgrenzung zur Forschungsfrage FM-1:**
+
+| | Vorzeitige Auslösung | Exakter Grenzkontakt (FM-1) |
+|---|---|---|
+| Was geschieht | Abbruch, obwohl der exakte Wert knapp unter 2,00 m liegt | möglicherweise kein Abbruch, obwohl der exakte Wert 2,00 m erreicht |
+| Größe | höchstens `5 · 10⁻¹³ m` darunter | Übertritt von höchstens `2 · 10⁻¹² m` |
+| Stand | hergeleitet begrenzt und akzeptiert **[E: Toleranz]** | offen, Forschungsmeilenstein (D40) |
+| Prüfbar | ja, mit klarem Ergebnis | nur festzuhalten, kein Sollwert |
+
+Die Akzeptanz der vorzeitigen Auslösung löst die Forschungsfrage nicht.
 
 #### Rechnerischer Beleg zusätzlich zum Nachweis
 
@@ -380,11 +434,11 @@ Die Werte für F1, F3 bis F6 und F9 wurden mit einem zweiten, unabhängigen Rech
 
 ### Ausgangsbedingungen für QA-Fälle
 
-Ausgangslagen, Abläufe und Sollwerte aller 40 QA-Fälle stehen in `product-entwurf-4.md`, 9.2. Die Prüffälle F1 bis F10 gehören zu QA-39.
+Ausgangslagen, Abläufe und Sollwerte aller 40 QA-Fälle stehen in `product-entwurf-4.md`, 9.2. Die Prüffälle F1 bis F10 gehören zu QA-39. Dort steht auch die Prüfung der Fehlergrenze aus 4.5, Punkt 9.
 
 ## 8. Offene Punkte
 
-- **Forschungsfrage zum exakten Grenzkontakt (FM-1):** offen, siehe 4.5, Punkt 8. Sie hält die Umsetzung der Stufe 1 nicht auf (D40).
+- **Forschungsfrage zum exakten Grenzkontakt (FM-1):** offen, siehe 4.5, Punkte 7 bis 9. Sie hält die Umsetzung der Stufe 1 nicht auf (D40).
 
 Beantwortet sind:
 

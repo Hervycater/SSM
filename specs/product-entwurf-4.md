@@ -1,13 +1,27 @@
 # Technische Spezifikation – Übergreifende Grundlagen
 
-**Status: ENTWURF – Version 0.4 – NICHT FREIGEGEBEN**
+**Status: ENTWURF – Version 0.4.1 – NICHT FREIGEGEBEN**
 
 **Dokument:** `specs/product-entwurf-4.md`  
 **Vorgänger:** `specs/product-entwurf-3.md` (Version 0.3), unverändert erhalten  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1  
 **Grundlage:** `specs/product-stufe-1.1.md` (Version 1.1, freigegeben), `docs/decisions.md` (D1 bis D44), README
 
-## Änderungen gegenüber Version 0.3
+## Korrekturen in Version 0.4.1
+
+Grundlage: Arbeitsauftrag des Projektinhabers vom 02.01.2027, „Letzte Korrekturen“.
+
+| Stelle | Korrektur |
+|---|---|
+| 2 | Kennzeichnung für die Entscheidung zur Toleranz ergänzt |
+| 3 | Hinweis zur Übertragung nach `docs/decisions.md` aktualisiert |
+| 6.7 | zulässige vorzeitige Auslösung und Genauigkeitsprüfung ergänzt |
+| 9.1 | Ablauf der Genauigkeitsprüfung ergänzt |
+| 9.2, QA-26 und QA-27 | Prüfgrößen unterhalb von 1280 × 720 entfernt |
+| 9.2, QA-35 | Fensterfläche 1280 × 720, gleiche Messweise wie QA-26 |
+| 9.2, QA-39 | Prüfungen der Fehlergrenze und der Genauigkeit von Sinus und Kosinus ergänzt |
+
+## Änderungen von Version 0.3 zu 0.4
 
 Nur die Nummern der Fragen (TF) und die Verweise wurden angepasst. Regeln, Vorschläge, Werte und QA-Fälle sind inhaltlich unverändert. Die inhaltlichen Änderungen von Version 0.2 zu 0.3 stehen in der Vorgängerdatei.
 
@@ -30,6 +44,7 @@ Dieses Dokument legt die Regeln fest, die für alle technischen Spezifikationen 
 |---|---|
 | **[P: …]** | Freigegebene Produktregel aus `product-stufe-1.1.md`, mit Abschnitt oder Entscheidung. Verbindlich. |
 | **[E: TF-nn]** | Antwort des Projektinhabers vom 02.01.2027 auf die genannte Frage. Eingetragen als D31 bis D44 in `docs/decisions.md`, TF-01 im Abschnitt „Technischer Rahmen“. Die technische Ausarbeitung dazu wird erst mit der Freigabe dieser Datei verbindlich. |
+| **[E: Toleranz]** | Entscheidung des Projektinhabers im Arbeitsauftrag vom 02.01.2027, „Letzte Korrekturen“, Abschnitt 5: Eine vorzeitige Abbruchauslösung innerhalb der hergeleiteten Fehlergrenze wird akzeptiert. Sie hat keine eigene Nummer in `docs/decisions.md`. |
 | **[TV-nn]** | Technischer Vorschlag. Nicht freigegeben, außer ein Zusatz [E: …] sagt etwas anderes. |
 | **[TF-nn]** | Offene Frage an den Projektinhaber. |
 | **[FOLGERUNG]** | Ergibt sich rechnerisch aus den genannten Regeln und Vorschlägen. |
@@ -48,7 +63,7 @@ Dieses Dokument legt die Regeln fest, die für alle technischen Spezifikationen 
 
 `road-entwurf-2.md` und `car-entwurf-2.md` sind von den Entscheidungen zu TF-14 bis TF-16 nicht betroffen und gelten in Version 0.2 weiter. Nennen sie `product-entwurf-2.md`, `simulation-entwurf-2.md` oder `ui-entwurf-2.md`, ist die Fassung `-entwurf-4.md` gemeint. Die Abschnittsnummern sind gleich.
 
-**Nummern der Fragen:** TF-13 bis TF-16 folgen der Zuordnung des Projektinhabers vom 02.01.2027. In älteren Entwürfen und Berichten gelten noch die früheren Nummern. In `docs/decisions.md` überträgt sie der Projektinhaber (Stand `1c9bfa9`: D42 bis D44 noch mit den früheren Nummern).
+**Nummern der Fragen:** TF-13 bis TF-16 folgen der Zuordnung des Projektinhabers vom 02.01.2027. In älteren Entwürfen und Berichten stehen noch die früheren Nummern. In `docs/decisions.md` ist die neue Zuordnung eingetragen.
 
 | Sachverhalt | Entscheidung | früher | jetzt |
 |---|---|---|---|
@@ -166,7 +181,8 @@ Auswirkung: 1/60 s passt zur üblichen Bildrate. Ein kleinerer Schritt ändert d
 
 **a) Rechentoleranz der Simulation: `ε_sim = 10⁻⁹ m`.** Sie beschreibt, wie genau das Verfahren in `simulation-entwurf-4.md`, 4.5 arbeiten muss:
 
-- Abgebrochen wird nur an einem Punkt der Bewegungsbahn, für den `d_max ≥ 2,00 m` berechnet wurde. Ein Abbruch unter 2,00 m ist unzulässig.
+- Abgebrochen wird nur an einem Punkt der Bewegungsbahn, für den `d_max ≥ 2,00 m` berechnet wurde. Liegt der berechnete Wert darunter, ist ein Abbruch unzulässig.
+- Der exakte Wert darf an diesem Punkt wegen Rechenfehlern höchstens `5 · 10⁻¹³ m` unter 2,00 m liegen. Diese vorzeitige Auslösung ist eine akzeptierte technische Einschränkung der Umsetzung, keine Änderung von D30. **[E: Toleranz]** Herleitung und Bedingungen stehen in `simulation-entwurf-4.md`, 4.5, Punkt 9.
 - An der Halteposition gilt `2,00 m ≤ d_max ≤ 2,00 m + ε_sim`. Ausnahme: Ein Prüfstart (`simulation-entwurf-4.md`, 4.8) kann schon jenseits von 2,00 m beginnen.
 - Ein kurzer Übertritt, dessen höchster Wert 2,00 m um mehr als `ε_sim` übersteigt, muss erkannt werden.
 - Für niedrigere Übertritte und für eine exakte Berührung zwischen zwei Prüfzeitpunkten wird nichts zugesichert. Das vorgeschlagene Verfahren erreicht tatsächlich `2 · 10⁻¹² m`; Herleitung und Grenzen stehen in `simulation-entwurf-4.md`, 4.5.
@@ -180,6 +196,8 @@ Auswirkung: 1/60 s passt zur üblichen Bildrate. Ein kleinerer Schritt ändert d
 | Geschwindigkeit | 10⁻⁶ m/s | wie Position |
 | Drehrate | 10⁻⁶ rad/s gegenüber der Formel; 0,05°/s gegenüber den gerundeten Tabellenwerten | Tabelle in 5.5 der Produktspezifikation ist auf 0,1°/s gerundet |
 | Zeitpunkt innerhalb eines Schritts | 10⁻⁶ s | bei langsamer Annäherung wirkt sich ein Positionsfehler stärker auf die Zeit aus |
+
+**Genauigkeitsprüfung:** Die Grenze von `5 · 10⁻¹³ m` wird nicht mit den Prüftoleranzen aus b) geprüft, sondern in QA-39 mit einer Vergleichsrechnung von mindestens 30 Dezimalstellen.
 
 **Prüfregel für 2,00 m:** QA berechnet `d_max` aus den ungerundeten Zustandsfeldern und den Ecken nach `car-entwurf-2.md`, 4.2, nie aus gerundeten Anzeigen.
 
@@ -220,6 +238,7 @@ Dieser Abschnitt legt für QA-01 bis QA-40 fest, womit ein Prüfschritt beginnt,
 - `ready` als Simulationszustand heißt: Der Zustand gilt vor dem ersten Befehl der Durchführung. In S folgt auf jeden Prüfstart zuerst `start`, auch wenn es nicht eigens genannt ist.
 - „n Schritte `forward`“ heißt: `setInput` mit `forward = true` und allen anderen Feldern `false`, dann n-mal `step`. „Ohne Eingabe“ heißt: alle fünf Felder `false`.
 - Längen stehen in m, Winkel in rad, Tempo in m/s, sofern nichts anderes angegeben ist. Sollwerte sind auf sechs Nachkommastellen gerundet; verglichen wird mit 6.7.
+- **Genauigkeitsprüfung:** Ausgangslage und Tempo zu Beginn des letzten Schritts und `τ*` als exakte Zahlen übernehmen. Aus ihnen die Bahn nach `car-entwurf-2.md`, 4.3 bis 4.6 mit mindestens 30 Dezimalstellen neu berechnen, die Position mit einer Quadratur, deren eigener Fehler unter `10⁻²⁰ m` liegt. Daraus `d_max` bei `τ*` bestimmen. Weil ein Lauf hier aus einem einzigen Schritt besteht, ist `τ* = abort.time`.
 - **Abbruchfahrt links:** in A0 W und A drücken und halten, dann „Start“ klicken. Gehaltene Tasten wirken ab dem ersten Schritt **[E: TF-13]**, deshalb ist das Ergebnis auch im Browser genau festgelegt: Abbruch links nach 113 vollen Schritten und 10,267508 ms, `t = 1,893601 s`, `x = 7,045421`, `y = 4,857433`, `θ = 1,066084`, `v = 9,468004`. `offRoad` ist ab dem Ende von Schritt 99 `true`. Mit W und D entsteht das Spiegelbild, **Abbruchfahrt rechts**.
 - „Nicht relevant“ steht, wo eine Angabe das Ergebnis nicht beeinflusst.
 
@@ -761,9 +780,9 @@ Teil 2, Anfahren (`x = 0`, `v = +5`, keine Eingabe, linke Seite):
 | Simulationszeit | `t = 0`, `stepCount = 0` |
 | Simulationszustand | `ready` |
 | Zufalls-Seed | Nicht relevant, weil Stufe 1 keinen Zufall enthält; 0 verwenden |
-| Testdurchführung | 1. Aktuelle stabile Version von Chrome, Firefox und Edge am Prüftag öffnen; Versionen und Betriebssystem im Prüfbericht notieren. 2. Je Browser bei 100 % Zoom a) auf einem Bildschirm mit 1280 × 720 maximiert und b) mit einer Fensterfläche von 1280 × 560 CSS-Pixeln öffnen. 3. Je Fall „Start“, W, „Pause“, „Fortsetzen“, „Neustart“ bedienen. |
+| Testdurchführung | 1. Aktuelle stabile Version von Chrome, Firefox und Edge am Prüftag öffnen; Versionen und Betriebssystem im Prüfbericht notieren. 2. Je Browser bei 100 % Zoom mit einer Fensterfläche von 1280 × 720 CSS-Pixeln öffnen. 3. Je Browser „Start“, W, „Pause“, „Fortsetzen“, „Neustart“ bedienen. |
 | Erwartetes Ergebnis | Fahransicht, vier Schaltflächen, Tastenbelegung, Zustand, Tempo und Richtung sind vollständig sichtbar und bedienbar. |
-| Bestehenskriterium | Bestanden, wenn in allen sechs Fällen kein Element abgeschnitten oder nur durch Scrollen erreichbar ist und alle Bedienschritte wirken. |
+| Bestehenskriterium | Bestanden, wenn in allen drei Browsern kein Element abgeschnitten oder nur durch Scrollen erreichbar ist und alle Bedienschritte wirken. |
 | Prüfebene und Stand | B; vollständig spezifiziert |
 
 #### QA-27 – Fenstergröße während der Fahrt
@@ -780,7 +799,7 @@ Teil 2, Anfahren (`x = 0`, `v = +5`, keine Eingabe, linke Seite):
 | Simulationszeit | `t = 0`, `stepCount = 0` |
 | Simulationszustand | `ready` |
 | Zufalls-Seed | Nicht relevant, weil Stufe 1 keinen Zufall enthält; 0 verwenden |
-| Testdurchführung | 1. W halten, „Start“ klicken. 2. Nach mindestens 4 s das Fenster nacheinander auf Fensterflächen von 1280 × 560, 1600 × 900 und 1280 × 720 CSS-Pixel bringen und jeweils den Zustand lesen. 3. Löst die Änderung einen Fokusverlust aus, gilt QA-25; der Durchlauf wird wiederholt. |
+| Testdurchführung | 1. Mit einer Fensterfläche von 1280 × 720 CSS-Pixeln beginnen, W halten, „Start“ klicken. 2. Nach mindestens 4 s das Fenster nacheinander auf Fensterflächen von 1600 × 900, 1440 × 720 und 1280 × 720 CSS-Pixel bringen und jeweils den Zustand lesen. 3. Löst die Änderung einen Fokusverlust aus, gilt QA-25; der Durchlauf wird wiederholt. |
 | Erwartetes Ergebnis | Maßstab und Fahransicht passen sich an. Die Fahrt läuft ohne Sprung weiter, im Stand `v = 20`, `y = 0`. |
 | Bestehenskriterium | Bestanden, wenn für jede Ablesung mit `stepCount = n ≥ 240` gilt: `x = 40 + (n − 240) / 3`, `y = 0`, `v = 20` innerhalb der Toleranzen aus 6.7, und die Ansicht in jeder Größe vollständig ist. |
 | Prüfebene und Stand | B; vollständig spezifiziert |
@@ -932,7 +951,7 @@ Teil 2, Anfahren (`x = 0`, `v = +5`, keine Eingabe, linke Seite):
 | Simulationszeit | `t = 0`, `stepCount = 0` |
 | Simulationszustand | `ready` |
 | Zufalls-Seed | Nicht relevant, weil Stufe 1 keinen Zufall enthält; 0 verwenden |
-| Testdurchführung | 1. Anwendung auf einem Bildschirm mit 1280 × 720 Pixeln im maximierten Browserfenster bei 100 % Zoom öffnen. 2. Den angezeigten Text Zeichen für Zeichen mit ui 4.1 vergleichen und die Sichtbarkeit prüfen. 3. Sichtbarkeit in „Läuft“, „Pausiert“ und nach einer Abbruchfahrt links (9.1) in „Abgebrochen“ erneut prüfen. |
+| Testdurchführung | 1. Anwendung bei 100 % Zoom mit einer Fensterfläche von 1280 × 720 CSS-Pixeln öffnen. 2. Den angezeigten Text Zeichen für Zeichen mit ui 4.1 vergleichen und die Sichtbarkeit prüfen. 3. Sichtbarkeit in „Läuft“, „Pausiert“ und nach einer Abbruchfahrt links (9.1) in „Abgebrochen“ erneut prüfen. |
 | Erwartetes Ergebnis | Alle fünf Belegungen sind ohne Scrollen oder Aufklappen sichtbar: W/↑ Vorwärts, S/↓ Rückwärts, A/← Links, D/→ Rechts, Leertaste Bremsen. |
 | Bestehenskriterium | Bestanden, wenn der Text in allen vier Zuständen vollständig ist und kein Teil abgeschnitten oder verdeckt ist. Die Verständlichkeit wird nicht subjektiv bewertet. |
 | Prüfebene und Stand | B; vollständig spezifiziert |
@@ -1000,18 +1019,28 @@ Teil 2, Anfahren (`x = 0`, `v = +5`, keine Eingabe, linke Seite):
 |---|---|
 | QA-ID | QA-39 |
 | Zugehörige Anforderung | P1-010; simulation 4.5 |
-| Testziel | Der Abbruch erfolgt am ersten Zeitpunkt, auch bei kurzem Übertritt. |
-| Ausgangsposition | `x = 0`; a) `y = 5,35`; b) `y = 5,93525`; c) `y = 5,9351` |
-| Ausrichtung | a) +0,5; b) +0,205; c) +0,205 rad |
-| Geschwindigkeit | a) +10 m/s; b) und c) +8 m/s |
+| Testziel | Der Abbruch erfolgt am ersten Zeitpunkt, auch bei kurzem Übertritt, und nicht früher als die hergeleitete Fehlergrenze erlaubt. |
+| Ausgangsposition | `x = 0`; a) `y = 5,35`; b) `y = 5,93525`; c) `y = 5,9351`; d) bis f) siehe Tabelle unter diesem Fall; g) und h) siehe Durchführung |
+| Ausrichtung | a) +0,5; b) +0,205; c) bis f) +0,205 rad; g) siehe Durchführung |
+| Geschwindigkeit | a) +10 m/s; b) bis f) +8 m/s; g) siehe Durchführung |
 | Tastenstatus | Keine Eingabe aktiv |
 | Simulationszeit | `t = 0`, `stepCount = 0` |
 | Simulationszustand | `ready` |
-| Zufalls-Seed | Nicht relevant, weil Stufe 1 keinen Zufall enthält; 0 verwenden |
-| Testdurchführung | 1. a) ein Schritt `forward`+`left` (Prüffall F1). 2. b) ein Schritt `forward`+`right` (F5: am Schrittende läge `d_max` bei 1,999762). 3. c) Gegenprobe, ein Schritt `forward`+`right` (F9: höchster Wert 1,999927). 4. Ergänzend alle weiteren Prüffälle F1 bis F10 aus `simulation-entwurf-4.md`, 7 ausführen. |
-| Erwartetes Ergebnis | a) Abbruch bei `τ* = 8,921750 ms`, `x = 0,078327`, `y = 5,393129`, `θ = 0,506636`. b) Abbruch bei `τ* = 1,325515 ms`, `x = 0,010388`, `y = 5,937404`, `θ = 0,203959`. c) kein Abbruch, `stepCount = 1`. |
-| Bestehenskriterium | Bestanden, wenn a) und b) `aborted` mit `stepCount = 0` ergeben, das nachgerechnete `d_max` bei 2,00 m ± 10⁻⁶ m liegt, Lage und Zeitpunkt innerhalb der Toleranzen aus 6.7 stimmen, c) `running` bleibt und F1 bis F10 ihre Sollwerte liefern. |
+| Zufalls-Seed | Für die Simulation nicht relevant; 0 verwenden. Für die Zufallsschritte in g) Startwert 1 des Testgenerators, im Prüfbericht notieren |
+| Testdurchführung | 1. a) ein Schritt `forward`+`left` (Prüffall F1). 2. b) ein Schritt `forward`+`right` (F5: am Schrittende läge `d_max` bei 1,999762). 3. c) Gegenprobe, ein Schritt `forward`+`right` (F9: höchster Wert 1,999927). 4. Ergänzend alle weiteren Prüffälle F1 bis F10 aus `simulation-entwurf-4.md`, 7 ausführen. 5. d) bis f) je ein Schritt `forward`+`right`. 6. g) Genauigkeitsprüfung nach 9.1 für alle Abbrüche aus a), b), e), F1 bis F6 und für mindestens 1.000 zufällig erzeugte Schritte nahe der Grenze. 7. h) In jeder unterstützten Umgebung `Math.sin` und `Math.cos` an mindestens 10.000 Winkeln zwischen −π und π mit Werten auf mindestens 30 Dezimalstellen vergleichen. |
+| Erwartetes Ergebnis | a) Abbruch bei `τ* = 8,921750 ms`, `x = 0,078327`, `y = 5,393129`, `θ = 0,506636`. b) Abbruch bei `τ* = 1,325515 ms`, `x = 0,010388`, `y = 5,937404`, `θ = 0,203959`. c) kein Abbruch, `stepCount = 1`. d) kein Abbruch. e) Abbruch. f) beides zulässig. g) Der exakte Wert von `d_max` bei `τ*` liegt höchstens `5 · 10⁻¹³ m` unter und höchstens `10⁻¹² m` über 2,00 m. h) Abweichung höchstens `10⁻¹⁵`. |
+| Bestehenskriterium | Bestanden, wenn a) und b) `aborted` mit `stepCount = 0` ergeben, das nachgerechnete `d_max` bei 2,00 m ± 10⁻⁶ m liegt, Lage und Zeitpunkt innerhalb der Toleranzen aus 6.7 stimmen, c) `running` bleibt, F1 bis F10 ihre Sollwerte liefern, d) `running` bleibt, e) `aborted` ergibt und g) und h) ohne Ausnahme eingehalten sind. f) wird nur festgehalten, weil der exakte Grenzkontakt Forschungsfrage FM-1 ist (D40). |
 | Prüfebene und Stand | S; vollständig spezifiziert |
+
+Grenzlagen für d) bis f), jeweils `x = 0`. Das Fahrzeug nähert sich der Grenze und kehrt nach rund 6,418 ms um. Die exakte Grenzlage ist `y = 5,935172507374188926…`, berechnet mit 34 Dezimalstellen.
+
+| Variante | `y` zu Beginn, genau so eingeben | exakter höchster Wert gegenüber 2,00 m | Erwartung |
+|---|---:|---:|---|
+| d) unter der erlaubten Abweichung | 5,9351725073731885 | −1,0 · 10⁻¹² m | kein Abbruch |
+| e) über der Erkennungsschwelle | 5,935172507377189 | +3,0 · 10⁻¹² m | Abbruch |
+| f) Grenzkontakt im Rahmen der Zahlendarstellung | 5,9351725073741886 | −4 · 10⁻¹⁶ m | Abbruch oder kein Abbruch |
+
+Zufällige Schritte in g): `θ` gleichverteilt von −π bis π, `v` von −5 bis +20, alle Kombinationen der fünf Eingaben. `y` wird so gewählt, dass die äußerste Ecke zu einem zufälligen Zeitpunkt im Schritt 2,00 m erreicht. Gewertet werden nur Schritte mit `τ* > 0`, weil ein Start jenseits der Grenze ausgenommen ist.
 
 #### QA-40 – Drehung um den Mittelpunkt
 

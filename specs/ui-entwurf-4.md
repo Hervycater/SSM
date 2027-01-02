@@ -1,13 +1,22 @@
 # Technische Spezifikation – Oberfläche
 
-**Status: ENTWURF – Version 0.4 – NICHT FREIGEGEBEN**
+**Status: ENTWURF – Version 0.4.1 – NICHT FREIGEGEBEN**
 
 **Dokument:** `specs/ui-entwurf-4.md`  
 **Vorgänger:** `specs/ui-entwurf-3.md` (Version 0.3), unverändert erhalten  
 **Geltungsbereich:** DriveSim, Ausbaustufe 1  
 **Grundlage:** `specs/product-stufe-1.1.md` (Version 1.1), 4.1, 5.8, 5.9, 6, 7; `docs/decisions.md`, D37 bis D39; Schnittstelle in `specs/simulation-entwurf-4.md`, Abschnitt 5; Querschnittsregeln in `specs/product-entwurf-4.md`, Abschnitt 6. Kennzeichnungen siehe `specs/product-entwurf-4.md`, Abschnitt 2.
 
-## Änderungen gegenüber Version 0.3
+## Korrekturen in Version 0.4.1
+
+Grundlage: Arbeitsauftrag des Projektinhabers vom 02.01.2027, „Letzte Korrekturen“.
+
+| Stelle | Korrektur |
+|---|---|
+| 4.3 | zusätzliche Anforderung unterhalb von 1280 × 720 entfernt; Messweise der Fensterfläche benannt |
+| 7, Nr. 9 | Kriterium auf 1280 × 720 umgestellt |
+
+## Änderungen von Version 0.3 zu 0.4
 
 Nur die Nummern der Fragen (TF) und die Verweise wurden angepasst. Regeln, Vorschläge, Werte und QA-Fälle sind inhaltlich unverändert. Die inhaltlichen Änderungen von Version 0.2 zu 0.3 stehen in der Vorgängerdatei.
 
@@ -84,13 +93,13 @@ Mindestgröße 1280 × 720, Anpassung an die Fenstergröße. **[P: 7.1, D11]**
 
 - `+x` zeigt nach oben, `+y` nach links. Die Front zeigt im Ausgangszustand nach oben, ein Lenken nach links bewegt sie nach links.
 - In Längsrichtung bleibt das Fahrzeug in der Bildmitte; die Straße läuft durch. Seitlich bleibt die Fahrbahnmitte in der Bildmitte; das Fahrzeug bewegt sich sichtbar über die Spuren und darüber hinaus.
-- Die Mindestauflösung ist 1280 × 720 Pixel. **[P: 7.1]** **[E: TF-12]** Auf einem Bildschirm dieser Größe belegen Browser und Betriebssystem einen Teil der Höhe. Damit die Zusage in jedem Fall hält, muss die Oberfläche schon ab einer nutzbaren Fensterfläche von 1280 × 560 CSS-Pixeln vollständig sichtbar und bedienbar sein.
+- Die Mindestauflösung ist 1280 × 720 Pixel. **[P: 7.1]** **[E: TF-12]** Ab dieser Größe muss die Oberfläche vollständig sichtbar und bedienbar sein. Kleinere Fenstergrößen müssen nicht unterstützt werden.
+- Gemessen wird die Fensterfläche, also der Bereich im Browser, in dem die Seite erscheint, in CSS-Pixeln bei 100 % Zoom. Diese Messweise ist Teil des Vorschlags TV-25.
 - Die Fahransicht ist so breit wie das Fenster; 120 px der Höhe gehören Anzeigen und Schaltflächen.
-- Maßstab in Pixel je Meter: `min(Breite / 32, Höhe / 40)` der Fahransicht. Bei einer Fensterfläche von 1280 × 720 sind das 15 px/m, das Fahrzeug ist dann 68 × 26 px groß. Bei 1280 × 560 sind es 11 px/m und 50 × 19 px. Sichtbar sind immer 40 m Straße in der Länge. Damit ist seitlich immer mehr als der Bereich bis zur Abbruchgrenze (±7,25 m) sichtbar.
+- Maßstab in Pixel je Meter: `min(Breite / 32, Höhe / 40)` der Fahransicht. Bei einer Fensterfläche von 1280 × 720 sind das 15 px/m, das Fahrzeug ist dann 68 × 26 px groß. Sichtbar sind immer 40 m Straße in der Länge. Damit ist seitlich immer mehr als der Bereich bis zur Abbruchgrenze (±7,25 m) sichtbar.
 - Außengrenzen: durchgezogene Linien. Innere Markierungen: gestrichelt, 4 m Strich und 8 m Lücke, fest an `x` gebunden, damit die Bewegung erkennbar ist. Gezeichnet wird nur der sichtbare Bereich; ein Ende der Straße gibt es dabei nicht.
 - Die Abbruchgrenze wird nicht eingezeichnet, weil die Produktspezifikation das nicht verlangt.
 - Die Zeichenfläche berücksichtigt `devicePixelRatio`. Eine Größenänderung ändert nur Maßstab und Zeichenfläche und sendet keinen Befehl. **[P: 7.1]**
-- Unterhalb einer Fensterfläche von 1280 × 560 gibt es keine Zusage.
 
 ### 4.4 Schaltflächen
 
@@ -209,7 +218,7 @@ Die Oberfläche ändert nur die Anzeige und ihre eigene Liste gedrückter Tasten
 6. Schaltflächen nach 4.4, per Maus bedienbar; die Leertaste löst keine aus. (QA-21 bis QA-23, QA-28)
 7. Markierung und Meldungen nach 4.5, an beiden Seiten, im genauen Wortlaut. (QA-20, QA-31)
 8. Anzeigen nach 4.6 und 4.7, darunter gelbe Hinterlegung vorwärts, blaue rückwärts und unveränderter Wert in Pause und Abbruch. (QA-29, QA-30)
-9. Vollständig sichtbar und bedienbar auf einem Bildschirm mit 1280 × 720 und ab einer Fensterfläche von 1280 × 560 in Chrome, Firefox und Edge; Größenänderung während der Fahrt ohne Einfluss auf die Simulation. (QA-26, QA-27)
+9. Vollständig sichtbar und bedienbar ab einer Fensterfläche von 1280 × 720 in Chrome, Firefox und Edge; Größenänderung während der Fahrt ohne Einfluss auf die Simulation. (QA-26, QA-27)
 10. Angezeigte Werte stimmen nach Umrechnung und Rundung mit `drivesim.getState()` überein. (QA-37)
 
 ## 8. Offene Punkte
