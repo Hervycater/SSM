@@ -1791,3 +1791,102 @@ Keine Tests implementiert oder ausgeführt. Zur Prüfung der Formeln hat der Pro
 9. Bericht vollständig und committet: erfüllt. Abweichung: Er wurde erst nach den fünf Entwürfen angelegt, nicht zu Sitzungsbeginn. Der Stand wurde nach jeder Datei committet.
 10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
 11. Pull Request: von `agent/product-manager` nach `main` eröffnet.
+
+## 2027-01-02_12-36_product-manager_antworten-tf-einarbeiten
+
+**Status:** abgeschlossen  
+**Arbeitsauftrag (Wortlaut) und Bezug:**  
+Bezug: Entwürfe `specs/product.md`, `road.md`, `car.md`, `simulation.md`, `ui.md` (Version 0.1) in Pull Request #9; `specs/product-stufe-1.1.md` (Version 1.1, freigegeben); `main`, Commit `d10e390`. Wortlaut des Projektinhabers:
+
+> Zusammenfassung der getroffenen Entscheidungen
+>
+> | Punkt | Ergebnis |
+> |---|---|
+> | TF-01 | D1–D26 zusätzlich in docs/decisions.md; README-Technikrahmen für Stufe 1 verbindlich |
+> | TF-02 | offRoad erst bei tatsächlichem Herausragen des Fahrzeugrechtecks |
+> | TF-03 | Fahrzeug- und Spurmaße als Vorschlag des Product-Managers |
+> | TF-04 | Rückwärtslenkung relativ zur Fahrtrichtung |
+> | TF-05 | Gehaltener Richtungswechsel nach vollständigem Abbremsen |
+> | TF-06 | Geschwindigkeit bei Pause und Abbruch erhalten |
+> | TF-07 | Vollständiger Nachweis der 2-m-Regel; andernfalls Forschungsmeilenstein und projektübergreifendes Learning |
+> | TF-08 | Eindeutige QA-Ausgangsbedingungen |
+> | TF-09 | Vorzeichenbehaftete Geschwindigkeit; Blau für negativ, Gelb für positiv |
+> | TF-10 | Fester Simulationszeitschritt von 1/60 s |
+> | TF-11 | QA-Agenten erhalten lesenden Zugriff, keine Entscheidungsbefugnis |
+> | TF-12 | Mindestauflösung 1280 × 720 Pixel |
+
+Der Koordinator des Projekts hat gebeten, die Antworten in die Entwürfe in Pull Request #9 einzuarbeiten.
+
+**Abbruchgrund und nächster Schritt:** Entfällt.
+
+### Erledigt
+
+- Antworten mit Version 1.1 abgeglichen: kein Widerspruch.
+- Alle fünf Entwürfe angepasst. Antworten sind mit `[E: TF-nn]` gekennzeichnet.
+- Nachweis zur 2-Meter-Regel ergänzt: Rechenfehler hergeleitet, Verfahren für die berechnete Bahn vollständig bewiesen, Reichweite benannt (`simulation.md`, 4.5; `car.md`, 4.6).
+- Ausgangsbedingungen für QA-05, QA-06, QA-08 bis QA-14, QA-20, QA-33 und QA-34 ergänzt (`simulation.md`, 7).
+- Eintragstext für `docs/decisions.md` mit D1 bis D26, technischem Rahmen und neuen Entscheidungen erstellt. Er liegt in der Projektbibliothek als `docs/entscheidungen-d1-bis-d26-und-stufe-1.md`.
+- Geänderte Dateien im Repository: die fünf Entwürfe und diese Berichtsdatei.
+
+### Besprochen und entschieden
+
+- **Entscheidung TF-01 bis TF-04, TF-06, TF-08 bis TF-12:** wie im Wortlaut, eingearbeitet.
+- **Entscheidung TF-05:** Der gehaltene Richtungswechsel ist beantwortet. Die gestellte Frage nach Tasten, die beim Klick auf „Start“, „Fortsetzen“ oder „Neustart“ schon gedrückt sind, ist es nicht.
+- **Entscheidung TF-07:** Verlangt ist ein vollständiger Nachweis, sonst ein Forschungsmeilenstein und ein projektübergreifendes Learning. Ob der vorgelegte Nachweis genügt, bewertet der Projektinhaber.
+
+### Annahmen und Vorschläge
+
+- **Annahme zur Zuständigkeit:** Die Entwürfe in einem offenen, nicht zusammengeführten Pull Request dürfen überarbeitet werden. Nach der Zusammenführung ändert sie nur der Projektinhaber. Die Version bleibt 0.1, weil sie noch nie auf `main` stand.
+- **Annahme zu TF-03:** Die vorgeschlagenen Maße werden übernommen.
+- **Annahme zu TF-04:** „Relativ zur Fahrtrichtung“ entspricht TV-14. Eine Linkseingabe ergibt rückwärts in Fahrtrichtung gesehen eine Rechtskurve. Die umgekehrte Lesart widerspräche 5.5, Punkt 3 der Produktspezifikation.
+- **Annahme zu TF-09:** Blau und Gelb gelten für die Zahl in der Geschwindigkeitsanzeige, nicht für das Fahrzeug. Das Fahrzeug ist deshalb im Normalfall jetzt weiß statt blau.
+- **Vorschläge zu TF-09:** Rundung auf ganze km/h und Weiß für 0 km/h; dazu enthält die Antwort nichts.
+- **Vorschlag zu TF-10:** Auf zu langsamen Rechnern läuft die Simulation langsamer. Das folgt nicht zwingend aus der Antwort, passt aber zum festen Zeitschritt.
+- **Vorschlag zu TF-12:** Die Oberfläche muss schon ab einer Fensterfläche von 1280 × 560 vollständig bedienbar sein. Damit gilt die Zusage auch auf einem Bildschirm mit 1280 × 720, auf dem Browser und Betriebssystem Platz belegen.
+
+**Ergebnis zu TF-07.** Bewiesen ist: Für die Bahn, die die Simulation berechnet, findet das Verfahren den ersten Zeitpunkt des Übertritts auf einem Zeitraster von rund 1,6 · 10⁻⁸ s oder stellt richtig fest, dass es keinen gibt. Nicht erreichbar ist eine fehlerfreie Aussage über die gedachte, unendlich genaue Bahn, wenn deren höchster Wert weniger als 2 · 10⁻¹² m von 2,00 m entfernt ist. Der Nachweis setzt voraus, dass Sinus und Kosinus der Laufzeitumgebung ausreichend genau sind (A4); das ist je Browser zu prüfen. Der Product Manager hält den Nachweis für ausreichend, weil D28 sich auf die berechnete Bewegungstrajektorie bezieht.
+
+**Vorsorglicher Textvorschlag, falls der Nachweis nicht genügt:**
+
+> **Forschungsmeilenstein F1 – Nachweis an der Abbruchgrenze.** Frage: Lässt sich auch für Bahnen, die 2,00 m im Abstand von weniger als 2 · 10⁻¹² m berühren, ein fehlerfreier Abbruch nachweisen? Ansätze: Rechnen mit gesicherten Schranken (Intervallarithmetik), höhere Genauigkeit oder eine Regel für den nicht entscheidbaren Bereich. Ergebnis: Bericht mit Empfehlung. Bis dahin gilt die Rechentoleranz von 10⁻⁹ m.
+
+> **Learning, projektübergreifend.** Eine Produktregel mit exakter Zahlengrenze braucht von Anfang an drei Angaben: auf welche berechnete Größe sie sich bezieht, wie genau gerechnet wird und welche Abweichung die Prüfung akzeptiert. Ohne diese Angaben ist „exakt“ am Computer nicht prüfbar.
+
+Das Learning gehört in den Bericht des Assistenten und wird dort nicht vom Product Manager eingetragen.
+
+### Offene Punkte
+
+- TF-05 (Restfrage) und die Bewertung zu TF-07 sind offen.
+- Alle fünf Dateien bleiben Entwürfe. Die Tabelle der Vorschläge und die QA-Zuordnung im vorigen Eintrag geben den Stand vor den Antworten wieder. Seitdem sind die dort unter TF-02 bis TF-04, TF-06 und TF-08 bis TF-12 genannten Festlegungen beantwortet. Kein Prüfschritt ist mehr durch eine offene Frage blockiert; ausführbar werden sie mit der Freigabe der Dateien.
+- Nächster Schritt: Restfragen beantworten, `docs/decisions.md` ergänzen, Pull Request #9 prüfen und die fünf Dateien freigeben. Danach folgt der Auftrag für `docs/architecture.md`.
+
+### Rückfragen und Folgeentscheidungen
+
+1. **Zu klären – `simulation.md`, TF-05:** Wirkt eine Taste sofort, die beim Klick auf „Start“, „Fortsetzen“ oder „Neustart“ schon gedrückt ist? Vorschlag: ja.
+2. **Zu klären – `simulation.md`, TF-07:** Genügt der Nachweis für die berechnete Bahn, oder soll der Forschungsmeilenstein angelegt werden? Vorschlag: genügt.
+
+### Änderungsbedarf an bestehenden Dateien
+
+Nur Vorschläge; keine dieser Dateien wurde geändert.
+
+- `docs/decisions.md`: Eintragstext aus der Projektbibliothek am Ende anfügen.
+- `README.md`: Der Abschnitt „Technischer Rahmen“ trägt den Status Vorschlag. Nach dem Eintrag in `docs/decisions.md` passt „Verbindlich für Ausbaustufe 1“.
+- `README.md`, Freigabetabelle: nach Freigabe die fünf Dateien mit Version, Status und Datum eintragen.
+
+### Testergebnisse
+
+Keine Tests implementiert oder ausgeführt. Die neuen Ausgangslagen für QA-20 und die Zahlen der Fehlerabschätzung wurden außerhalb des Repositorys nachgerechnet.
+
+### Selbstprüfung
+
+1. Arbeitsauftrag im Bericht: erfüllt.
+2. Nur im eigenen Schreibbereich geschrieben: erfüllt.
+3. `main` zu Sitzungsbeginn gemergt: erfüllt; seit dem vorigen Eintrag unverändert.
+4. Neue Spezifikationen als Entwurf gekennzeichnet: erfüllt.
+5. Bestehende Spezifikationen auf `main` unverändert: erfüllt; zu den Entwürfen siehe Annahme.
+6. Widersprüche, Lücken und offene Fragen dokumentiert: erfüllt.
+7. Entscheidungen nur vorgeschlagen: erfüllt.
+8. Fremde Rollenanweisungen: nicht gelesen.
+9. Bericht vollständig und committet: erfüllt. Er wurde nach der Überarbeitung angelegt, nicht zu Sitzungsbeginn.
+10. Folgesitzung kann ohne undokumentierten Kontext weiterarbeiten: erfüllt.
+11. Pull Request: #9 enthält die Überarbeitung.
